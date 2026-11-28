@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -617,7 +617,8 @@
    "imdb_id": "tt0113703",
    "imdb": 7.9,
    "letterboxd": 4.2,
-   "letterboxd_url": "https://letterboxd.com/film/love-letter/"
+   "letterboxd_url": "https://letterboxd.com/film/love-letter/",
+   "runtime": 117
   },
   "54898": {
    "title": "The Green Ray",
@@ -1422,7 +1423,8 @@
    "imdb_id": "tt35231039",
    "imdb": 7.5,
    "letterboxd": 3.9,
-   "letterboxd_url": "https://letterboxd.com/film/kokuho/"
+   "letterboxd_url": "https://letterboxd.com/film/kokuho/",
+   "runtime": 174
   },
   "1379486": {
    "title": "Victorian Psycho",
@@ -1472,7 +1474,7 @@
    "title": "Focker-in-Law",
    "year": 2026,
    "imdb_id": "tt34966140",
-   "imdb": 6.0,
+   "imdb": 6.1,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/focker-in-law/",
    "runtime": 105
@@ -1675,7 +1677,7 @@
    "title": "Maatrubhumi:  May War Rest in Peace",
    "year": 2026,
    "imdb_id": "tt27610832",
-   "runtime": null,
+   "runtime": 152,
    "imdb": null,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
@@ -1845,7 +1847,7 @@
    "title": "Rascal Does Not Dream of a Dear Friend",
    "year": 2026,
    "imdb_id": "tt39927807",
-   "imdb": 9.3,
+   "imdb": 9.4,
    "letterboxd": 3.7,
    "letterboxd_url": "https://letterboxd.com/film/rascal-does-not-dream-of-a-dear-friend/",
    "runtime": 118
