@@ -281,6 +281,18 @@ def test_afa_screenings_with_venue_and_sold_out(http, monkeypatch):
     assert "event_informations.location_name" in afa.FIELDS
 
 
+def test_sfs_skips_past_screenings():
+    # One run (2026-11-27) got past events as well: films whose screenings are over aren't listed.
+    def ev(start, film_id):
+        return {"start_time": start, "name": f"SFS Somerset: {film_id}", "films": [{"id": film_id, "name": film_id}]}
+
+    events = [ev("2026-10-01T11:30:00.000Z", "past"), ev("2026-10-29T10:00:00.000Z", "started"),
+              ev("2026-10-01T11:30:00.000Z", "again"), ev("2026-11-05T11:30:00.000Z", "again")]
+    items = {i.id: i for i in items_from_events(events, datetime(2026, 10, 29, 12, tzinfo=timezone.utc))}
+    assert set(items) == {"started", "again"}
+    assert [s["start"] for s in items["again"].sessions] == ["2026-11-05T19:30"]
+
+
 def test_sfs_screenings_in_singapore_time_with_venue_and_note():
     events = [
         {"start_time": "2026-11-07T08:00:00.000Z", "name": "SFS Spotlight: Roman Holiday (Members-Only)",
