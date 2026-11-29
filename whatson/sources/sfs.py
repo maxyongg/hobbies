@@ -20,6 +20,7 @@ from .html import clean
 SITE = "https://www.singaporefilmsociety.com/"
 EVENTS = "https://events.singaporefilmsociety.com"
 NOW_DAYS = 7
+STARTED = timedelta(hours=3)  # a screening that started longer ago than this is over
 
 
 def note(event_name: str, film_name: str) -> str | None:
@@ -42,6 +43,8 @@ def items_from_events(events: list[dict], now: datetime) -> list[Item]:
             start = datetime.fromisoformat(ev["start_time"].replace("Z", "+00:00"))
         except (KeyError, ValueError):
             start = None
+        if start and start < now - STARTED:
+            continue  # the page sometimes loads past events too (2026-11-27: 29 films with no screening left)
         showing = "now" if start and start <= now + timedelta(days=NOW_DAYS) else "soon"
         series = clean(ev.get("name")).split(":")[0] if ":" in (ev.get("name") or "") else None
         for film in ev.get("films") or []:
