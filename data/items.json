@@ -23,6 +23,151 @@
  },
  "items": [
   {
+   "source": "filmhouse",
+   "id": "260",
+   "title": "Tokyo Godfathers",
+   "url": "https://filmhouse.sg/film/260/tokyo-godfathers",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/1dpCdlHn9kgfbIqsyx7tQhNR7xGBimZpzQEv7pUOSLU.jpg",
+   "release_date": null,
+   "tags": [
+    "Coming soon"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "1062",
+   "title": "Asterix: The Kingdom of Nubia",
+   "url": "https://shaw.sg/movie-details/1062",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1062-Poster-1789354746956",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "1798",
+   "title": "Les Miserables [FRE]",
+   "url": "https://shaw.sg/movie-details/1798",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1798-Poster-1792984622352",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "1841",
+   "title": "We are Aliens [JPN]",
+   "url": "https://shaw.sg/movie-details/1841",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1841-Poster-1791969656125",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "1842",
+   "title": "Parallel Tales [FRE]",
+   "url": "https://shaw.sg/movie-details/1842",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1842-Poster-1789356260736",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "1851",
+   "title": "Another Day [FRE]",
+   "url": "https://shaw.sg/movie-details/1851",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1851-Poster-1787908092135",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "1852",
+   "title": "Violette [FRE]",
+   "url": "https://shaw.sg/movie-details/1852",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1852-Poster-1792398674443",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "1891",
+   "title": "The Phantom of The Opera [FRE]",
+   "url": "https://shaw.sg/movie-details/1891",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1891-Poster-1791170161653",
+   "release_date": null,
+   "tags": [
+    "Now Showing",
+    "Ending Soon"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-11-30T04:31:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
    "source": "gv",
    "id": "7537",
    "title": "Fans' Screening - Dune: Part Three",
@@ -492,7 +637,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-24T17:55:12+08:00",
    "listed": true,
@@ -1389,7 +1534,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-10T15:18:31+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1402,7 +1547,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2094-Poster-1795159352091",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -2017,7 +2163,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2092-Poster-1793692226083",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -4788,7 +4935,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5184,11 +5331,11 @@
    "release_date": null,
    "tags": [],
    "showing": "now",
-   "on_sale": null,
+   "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "filmhouse",
@@ -5605,8 +5752,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -5739,7 +5885,8 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon"
+    "Ending Soon",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -5830,7 +5977,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1877-Poster-1792982959653",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -5942,8 +6090,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6337,8 +6484,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6380,7 +6526,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -60,6 +60,7 @@
   "filmhouse:256": "258480",
   "filmhouse:258": "331482",
   "filmhouse:259": "562",
+  "filmhouse:260": "13398",
   "filmhouse:268": "121",
   "filmhouse:269": "122",
   "filmhouse:270": "1286656",
@@ -210,6 +211,7 @@
   "sfs:6b04f231d129d53aad77d3a7": "1559680",
   "sfs:6b054c93044a13db3f243f56": "1021848",
   "sfs:6b079f646c4d53f7fd2edf65": "1630206",
+  "shaw:1062": "1084728",
   "shaw:1363": "1117898",
   "shaw:1377": "1477104",
   "shaw:1401": "1379486",
@@ -230,6 +232,7 @@
   "shaw:1794": "1408207",
   "shaw:1795": "1629051",
   "shaw:1796": "1497464",
+  "shaw:1798": "1241803",
   "shaw:1806": "1433583",
   "shaw:1808": "467914",
   "shaw:1812": "1437511",
@@ -241,7 +244,11 @@
   "shaw:1828": "1503762",
   "shaw:1833": "1400940",
   "shaw:1835": "1170608",
+  "shaw:1841": "1496928",
+  "shaw:1842": "1157869",
   "shaw:1843": "1088548",
+  "shaw:1851": "1507877",
+  "shaw:1852": "1421967",
   "shaw:1869": "1260649",
   "shaw:1874": "1294189",
   "shaw:1875": "1193550",
@@ -249,6 +256,7 @@
   "shaw:1881": "1078446",
   "shaw:1882": "1300926",
   "shaw:1890": "1319525",
+  "shaw:1891": "1430841",
   "shaw:1892": "1384758",
   "shaw:1894": "791523",
   "shaw:1900": "1567605",
@@ -551,6 +559,15 @@
    "letterboxd": 3.7,
    "letterboxd_url": "https://letterboxd.com/film/funny-face/",
    "runtime": 103
+  },
+  "13398": {
+   "title": "Tokyo Godfathers",
+   "year": 2003,
+   "imdb_id": "tt0388473",
+   "runtime": 92,
+   "imdb": 7.8,
+   "letterboxd": 4.3,
+   "letterboxd_url": "https://letterboxd.com/film/tokyo-godfathers/"
   },
   "15283": {
    "title": "Pom Poko",
@@ -967,7 +984,7 @@
    "title": "We Are All Strangers",
    "year": 2026,
    "imdb_id": "tt13848364",
-   "imdb": 7.2,
+   "imdb": 7.1,
    "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/we-are-all-strangers/",
    "runtime": 157
@@ -978,7 +995,8 @@
    "imdb_id": "tt32086077",
    "imdb": 7.0,
    "letterboxd": 3.9,
-   "letterboxd_url": "https://letterboxd.com/film/all-we-imagine-as-light/"
+   "letterboxd_url": "https://letterboxd.com/film/all-we-imagine-as-light/",
+   "runtime": 118
   },
   "950028": {
    "title": "The Invite",
@@ -1067,6 +1085,15 @@
    "letterboxd_url": "https://letterboxd.com/film/a-talent-for-murder-2026/",
    "runtime": 106
   },
+  "1084728": {
+   "title": "Asterix: The Kingdom of Nubia",
+   "year": 2026,
+   "imdb_id": "tt32243339",
+   "runtime": 86,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
+  },
   "1088548": {
    "title": "Bitter Christmas",
    "year": 2026,
@@ -1097,7 +1124,7 @@
    "title": "Street Fighter",
    "year": 2026,
    "imdb_id": "tt27419420",
-   "imdb": 6.1,
+   "imdb": 6.0,
    "letterboxd": 2.8,
    "letterboxd_url": "https://letterboxd.com/film/street-fighter-2026/",
    "runtime": 120
@@ -1128,6 +1155,15 @@
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/a-feeling-of-music-playing/",
    "runtime": 28
+  },
+  "1157869": {
+   "title": "Parallel Tales",
+   "year": 2026,
+   "imdb_id": "tt36646880",
+   "runtime": 139,
+   "imdb": 5.9,
+   "letterboxd": 3.0,
+   "letterboxd_url": "https://letterboxd.com/film/parallel-tales/"
   },
   "1170608": {
    "title": "Dune: Part Three",
@@ -1222,6 +1258,15 @@
    "imdb": 8.0,
    "letterboxd": 3.4,
    "letterboxd_url": "https://letterboxd.com/film/jailer-2-2026/"
+  },
+  "1241803": {
+   "title": "Les Misérables",
+   "year": 2026,
+   "imdb_id": "tt35518109",
+   "runtime": 178,
+   "imdb": 7.1,
+   "letterboxd": 3.5,
+   "letterboxd_url": "https://letterboxd.com/film/les-miserables-2026/"
   },
   "1248437": {
    "title": "King Of Hawkers",
@@ -1474,7 +1519,7 @@
    "title": "Focker-in-Law",
    "year": 2026,
    "imdb_id": "tt34966140",
-   "imdb": 6.1,
+   "imdb": 6.2,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/focker-in-law/",
    "runtime": 105
@@ -1500,7 +1545,7 @@
    "title": "Fjord",
    "year": 2026,
    "imdb_id": "tt35410859",
-   "imdb": 7.6,
+   "imdb": 7.5,
    "letterboxd": 3.7,
    "letterboxd_url": "https://letterboxd.com/film/fjord-2026/",
    "runtime": 147
@@ -1550,6 +1595,15 @@
    "letterboxd_url": "https://letterboxd.com/film/blood-ties-2025-3/",
    "runtime": 119
   },
+  "1421967": {
+   "title": "Violette",
+   "year": 2026,
+   "imdb_id": "tt29122074",
+   "runtime": 132,
+   "imdb": 7.8,
+   "letterboxd": 3.5,
+   "letterboxd_url": "https://letterboxd.com/film/violette-2026/"
+  },
   "1422041": {
    "title": "LA BOLA NEGRA",
    "year": 2026,
@@ -1576,6 +1630,15 @@
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/mojoku-hilang/",
    "runtime": 139
+  },
+  "1430841": {
+   "title": "The Phantom of the Opera",
+   "year": 2026,
+   "imdb_id": "tt37740990",
+   "runtime": 134,
+   "imdb": 5.9,
+   "letterboxd": 3.0,
+   "letterboxd_url": "https://letterboxd.com/film/the-phantom-of-the-opera-2026/"
   },
   "1432596": {
    "title": "Palestine 36",
@@ -1660,7 +1723,7 @@
    "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "year": 2026,
    "imdb_id": "tt36408401",
-   "imdb": 7.9,
+   "imdb": 7.8,
    "letterboxd": 3.6,
    "letterboxd_url": "https://letterboxd.com/film/the-further-mis-adventures-of-cliff-booth/",
    "runtime": 141
@@ -1727,6 +1790,15 @@
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
+  "1496928": {
+   "title": "We Are Aliens",
+   "year": 2026,
+   "imdb_id": "tt41830798",
+   "runtime": 117,
+   "imdb": 7.6,
+   "letterboxd": 3.9,
+   "letterboxd_url": "https://letterboxd.com/film/we-are-aliens-2026/"
+  },
   "1497464": {
    "title": "Gatto",
    "year": 2027,
@@ -1763,6 +1835,15 @@
    "letterboxd_url": "https://letterboxd.com/film/sense-and-sensibility-2026/",
    "runtime": 132
   },
+  "1507877": {
+   "title": "Another Day",
+   "year": 2026,
+   "imdb_id": "tt38584405",
+   "runtime": 120,
+   "imdb": 7.0,
+   "letterboxd": 3.5,
+   "letterboxd_url": "https://letterboxd.com/film/another-day-2026/"
+  },
   "1509659": {
    "title": "Badak",
    "year": 2025,
@@ -1777,7 +1858,7 @@
    "year": 2026,
    "imdb_id": "tt37539573",
    "runtime": 142,
-   "imdb": null,
+   "imdb": 9.1,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
@@ -2093,7 +2174,7 @@
    "title": "You Can See Everything",
    "year": 2026,
    "imdb_id": "tt45368240",
-   "imdb": 8.9,
+   "imdb": 8.8,
    "letterboxd": 4.6,
    "letterboxd_url": "https://letterboxd.com/film/you-can-see-everything/",
    "runtime": 175
@@ -2185,6 +2266,10 @@
    "tmdb": 499556,
    "checked": "2026-11-14"
   },
+  "another day": {
+   "tmdb": 1507877,
+   "checked": "2026-11-30"
+  },
   "appa kutty": {
    "tmdb": 1680033,
    "checked": "2026-11-06"
@@ -2200,6 +2285,10 @@
   "ashes and sighs": {
    "tmdb": null,
    "checked": "2026-11-28"
+  },
+  "asterix the kingdom of nubia": {
+   "tmdb": 1084728,
+   "checked": "2026-11-30"
   },
   "avengers doomsday": {
    "tmdb": 1003596,
@@ -2621,6 +2710,10 @@
    "tmdb": null,
    "checked": "2026-11-26"
   },
+  "les miserables": {
+   "tmdb": 1241803,
+   "checked": "2026-11-30"
+  },
   "little women": {
    "tmdb": 331482,
    "checked": "2026-11-19"
@@ -2756,6 +2849,10 @@
   "paradise lost": {
    "tmdb": 1584855,
    "checked": "2026-10-30"
+  },
+  "parallel tales": {
+   "tmdb": 1157869,
+   "checked": "2026-11-30"
   },
   "paris texas": {
    "tmdb": 655,
@@ -3021,6 +3118,10 @@
    "tmdb": 1555810,
    "checked": "2026-10-30"
   },
+  "the phantom of the opera": {
+   "tmdb": 1430841,
+   "checked": "2026-11-30"
+  },
   "the rocky horror picture show": {
    "tmdb": 36685,
    "checked": "2026-10-30"
@@ -3081,6 +3182,10 @@
    "tmdb": 76406,
    "checked": "2026-11-10"
   },
+  "tokyo godfathers": {
+   "tmdb": 13398,
+   "checked": "2026-11-30"
+  },
   "traces of justice": {
    "tmdb": 1439171,
    "checked": "2026-11-06"
@@ -3108,6 +3213,14 @@
   "violent night 2": {
    "tmdb": 1078446,
    "checked": "2026-10-30"
+  },
+  "violette": {
+   "tmdb": 1421967,
+   "checked": "2026-11-30"
+  },
+  "we are aliens": {
+   "tmdb": 1496928,
+   "checked": "2026-11-30"
   },
   "we are all strangers": {
    "tmdb": 884692,
