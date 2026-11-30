@@ -23,6 +23,42 @@
  },
  "items": [
   {
+   "source": "gv",
+   "id": "7535",
+   "title": "Project SEKAI COLORFUL LIVE 6th – Crossing – Live Viewing",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7535",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7535.jpg",
+   "release_date": null,
+   "tags": [
+    "Japanese"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-11-30T16:22:50+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "2118",
+   "title": "The DUNE Trilogy IMAX Marathon",
+   "url": "https://shaw.sg/movie-details/2118",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2118-Poster-1795682249012",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-11-30T16:22:50+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "filmhouse",
    "id": "260",
    "title": "Tokyo Godfathers",
@@ -49,14 +85,14 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1062-Poster-1789354746956",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Advance Sales"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-11-30T04:31:36+08:00",
    "listed": true,
    "alert": "sent",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "shaw",
@@ -283,7 +319,7 @@
    "title": "Train [TAM]",
    "url": "https://shaw.sg/movie-details/2124",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2124-Poster-1795666850749",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2124-Poster-1796026398976",
    "release_date": null,
    "tags": [
     "Coming Soon"
@@ -337,7 +373,7 @@
    "title": "Flashdance (1983) (4K)",
    "url": "https://shaw.sg/movie-details/2128",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2128-Poster-1795679104248",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2128-Poster-1796022751212",
    "release_date": null,
    "tags": [
     "Coming Soon"
@@ -1351,7 +1387,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-13T14:45:49+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1889,7 +1925,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-05T14:46:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1908,7 +1944,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-05T14:46:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1943,7 +1979,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-05T14:46:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -6011,7 +6047,7 @@
    "title": "The Angry Birds Movie 3",
    "url": "https://shaw.sg/movie-details/1882",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1882-Poster-1786693731873",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1882-Poster-1796021630901",
    "release_date": null,
    "tags": [
     "Coming Soon"
