@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -211,6 +211,7 @@
   "sfs:6b04f231d129d53aad77d3a7": "1559680",
   "sfs:6b054c93044a13db3f243f56": "1021848",
   "sfs:6b079f646c4d53f7fd2edf65": "1630206",
+  "sfs:6b0e2cc31cdd8b116551eb99": "575089",
   "shaw:1062": "1084728",
   "shaw:1363": "1117898",
   "shaw:1377": "1477104",
@@ -293,6 +294,7 @@
   "shaw:2113": "693134",
   "shaw:2116": "1533928",
   "shaw:2117": "438631",
+  "shaw:2121": "1630030",
   "shaw:2126": "1404362",
   "shaw:2128": "535"
  },
@@ -547,7 +549,7 @@
    "year": 1983,
    "imdb_id": "tt0085933",
    "imdb": 7.2,
-   "letterboxd": 4.0,
+   "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/merry-christmas-mr-lawrence/",
    "runtime": 124
   },
@@ -845,6 +847,15 @@
    "imdb": null,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/permata-di-perlimbahan/"
+  },
+  "575089": {
+   "title": "One Second",
+   "year": 2020,
+   "imdb_id": "tt8959680",
+   "runtime": 104,
+   "imdb": 7.1,
+   "letterboxd": 3.6,
+   "letterboxd_url": "https://letterboxd.com/film/one-second-2020/"
   },
   "615121": {
    "title": "The Thomas Crown Affair",
@@ -1264,7 +1275,7 @@
    "year": 2026,
    "imdb_id": "tt35518109",
    "runtime": 178,
-   "imdb": 7.1,
+   "imdb": 7.2,
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/les-miserables-2026/"
   },
@@ -1378,7 +1389,7 @@
    "year": 2026,
    "imdb_id": "tt32557122",
    "imdb": null,
-   "letterboxd": 3.1,
+   "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/the-angry-birds-movie-3/",
    "runtime": 96
   },
@@ -1386,8 +1397,8 @@
    "title": "The Hunger Games: Sunrise on the Reaping",
    "year": 2026,
    "imdb_id": "tt32558705",
-   "imdb": 7.5,
-   "letterboxd": 4.0,
+   "imdb": 7.4,
+   "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
    "runtime": 158
   },
@@ -1574,7 +1585,7 @@
    "imdb_id": "tt34491649",
    "runtime": 115,
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 2.7,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
   "1411529": {
@@ -1858,7 +1869,7 @@
    "year": 2026,
    "imdb_id": "tt37539573",
    "runtime": 142,
-   "imdb": 8.9,
+   "imdb": 8.8,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
@@ -1902,7 +1913,7 @@
    "year": 2026,
    "imdb_id": "tt38077943",
    "imdb": 6.7,
-   "letterboxd": 3.1,
+   "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/hexed-2026/",
    "runtime": 103
   },
@@ -2183,7 +2194,7 @@
    "title": "Detective Conan: The Counterfeit Case of Ultra 30",
    "year": 2026,
    "imdb_id": "tt46656123",
-   "imdb": 5.6,
+   "imdb": 5.5,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/detective-conan-the-counterfeit-case-of-ultra/",
    "runtime": 93
@@ -2825,6 +2836,10 @@
   "once upon a time in the middle east": {
    "tmdb": 1391021,
    "checked": "2026-10-30"
+  },
+  "one second": {
+   "tmdb": 575089,
+   "checked": "2026-12-02"
   },
   "other mommy": {
    "tmdb": 1400837,

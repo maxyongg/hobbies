@@ -23,6 +23,42 @@
  },
  "items": [
   {
+   "source": "sfs",
+   "id": "6b0e2cc31cdd8b116551eb99",
+   "title": "One Second",
+   "url": "https://events.singaporefilmsociety.com/films/6b0e2cc31cdd8b116551eb99",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/728af3ea5de82dab4cc62c0f62950f92.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-02T10:29:36+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "2121",
+   "title": "Demon Agent (M)",
+   "url": "https://shaw.sg/movie-details/2121",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2121-Poster-1796091917411",
+   "release_date": null,
+   "tags": [
+    "Advance Sales"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-02T10:29:36+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
    "source": "gv",
    "id": "7535",
    "title": "Project SEKAI COLORFUL LIVE 6th – Crossing – Live Viewing",
@@ -234,12 +270,12 @@
     "English",
     "NC16"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -250,14 +286,15 @@
    "poster": "https://media.gv.com.sg/imagesresize/img7540.jpg",
    "release_date": null,
    "tags": [
-    "Japanese"
+    "Japanese",
+    "PG"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -268,14 +305,15 @@
    "poster": "https://media.gv.com.sg/imagesresize/img8495.jpg",
    "release_date": null,
    "tags": [
-    "Hindi"
+    "Hindi",
+    "NC16"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -288,12 +326,12 @@
    "tags": [
     "Hindi"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "sfs",
@@ -432,7 +470,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-25T16:34:28+08:00",
    "listed": true,
@@ -581,12 +619,12 @@
     "Mandarin",
     "PG13"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-24T17:55:12+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -597,14 +635,15 @@
    "poster": "https://media.gv.com.sg/imagesresize/img4528.jpg",
    "release_date": null,
    "tags": [
-    "Mandarin"
+    "Mandarin",
+    "NC16"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-24T17:55:12+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -764,7 +803,7 @@
     "English",
     "PG"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T15:16:30+08:00",
    "listed": true,
@@ -905,7 +944,7 @@
    "title": "The Beekeeper 2",
    "url": "https://shaw.sg/movie-details/1748",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1748-Poster-1795065244042",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1748-Poster-1796100042664",
    "release_date": null,
    "tags": [
     "Coming Soon"
@@ -1126,7 +1165,9 @@
    "type": "film",
    "poster": "https://static-a.eventive.org/7e3d8fed056bc91d31668caf41dfb274.jpg?w=300",
    "release_date": null,
-   "tags": [],
+   "tags": [
+    "SFS Somerset"
+   ],
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-17T15:55:38+08:00",
@@ -1567,10 +1608,10 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-11-10T15:18:31+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1584,6 +1625,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -1602,8 +1644,6 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2075-Poster-1791775675775",
    "release_date": null,
    "tags": [
-    "Now Showing",
-    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -1752,7 +1792,7 @@
     "Japanese",
     "PG"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
    "listed": true,
@@ -2770,12 +2810,12 @@
     "English",
     "M18"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -5301,7 +5341,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6468,7 +6508,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6557,12 +6597,13 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2084-Poster-1792740488170",
    "release_date": null,
    "tags": [
-    "Top Movies"
+    "Now Showing",
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
