@@ -23,6 +23,115 @@
  },
  "items": [
   {
+   "source": "gv",
+   "id": "1488",
+   "title": "The Angry Birds Movie 3",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1488",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1488.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-03T15:20:37+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "1493",
+   "title": "Remain",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1493",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1493.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-03T15:20:37+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "1494",
+   "title": "K-Pop: The Debut",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1494",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1494.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-03T15:20:37+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "1495",
+   "title": "Disney And Pixar's Gatto",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1495",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1495.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-03T15:20:37+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "7532",
+   "title": "2026-2027 & TEAM CONCERT TOUR 'Mark on You'",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7532",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7532.jpg",
+   "release_date": null,
+   "tags": [
+    "Japanese"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-03T15:20:37+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "1347",
+   "title": "Remain",
+   "url": "https://shaw.sg/movie-details/1347",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1347-Poster-1792051344442",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-03T15:20:37+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "sfs",
    "id": "6b0e2cc31cdd8b116551eb99",
    "title": "One Second",
@@ -49,9 +158,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2121-Poster-1796091917411",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-02T10:29:36+08:00",
    "listed": true,
@@ -121,9 +230,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1062-Poster-1789354746956",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-30T04:31:36+08:00",
    "listed": true,
@@ -235,7 +344,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-30T04:31:36+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -324,7 +433,8 @@
    "poster": "https://media.gv.com.sg/imagesresize/img8496.jpg",
    "release_date": null,
    "tags": [
-    "Hindi"
+    "Hindi",
+    "NC16"
    ],
    "showing": "now",
    "on_sale": true,
@@ -1168,7 +1278,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-11-17T15:55:38+08:00",
    "listed": true,
@@ -1833,7 +1943,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2169,7 +2279,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-03T22:15:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -2240,6 +2350,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -2387,7 +2498,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-30T20:56:32+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2643,7 +2754,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -3244,7 +3355,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -3396,7 +3507,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -3870,7 +3981,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -4963,7 +5074,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5225,7 +5336,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5527,9 +5638,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1410-Poster-1793785181229",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
@@ -5696,6 +5807,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -5758,7 +5870,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6054,6 +6166,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -6072,9 +6185,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1881-Poster-1786683801975",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
@@ -6677,7 +6790,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -106,9 +106,13 @@
   "gv:1479": "615121",
   "gv:1480": "791523",
   "gv:1481": "1300968",
+  "gv:1488": "1300926",
   "gv:1489": "1170608",
   "gv:1490": "1003596",
   "gv:1492": "1286656",
+  "gv:1493": "1425859",
+  "gv:1494": "1517333",
+  "gv:1495": "1497464",
   "gv:2475": "822653",
   "gv:2476": "1196901",
   "gv:2477": "1411529",
@@ -213,6 +217,7 @@
   "sfs:6b079f646c4d53f7fd2edf65": "1630206",
   "sfs:6b0e2cc31cdd8b116551eb99": "575089",
   "shaw:1062": "1084728",
+  "shaw:1347": "1425859",
   "shaw:1363": "1117898",
   "shaw:1377": "1477104",
   "shaw:1401": "1379486",
@@ -549,7 +554,7 @@
    "year": 1983,
    "imdb_id": "tt0085933",
    "imdb": 7.2,
-   "letterboxd": 3.9,
+   "letterboxd": 4.0,
    "letterboxd_url": "https://letterboxd.com/film/merry-christmas-mr-lawrence/",
    "runtime": 124
   },
@@ -1102,7 +1107,7 @@
    "imdb_id": "tt32243339",
    "runtime": 86,
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
   },
   "1088548": {
@@ -1135,7 +1140,7 @@
    "title": "Street Fighter",
    "year": 2026,
    "imdb_id": "tt27419420",
-   "imdb": 6.0,
+   "imdb": 5.9,
    "letterboxd": 2.7,
    "letterboxd_url": "https://letterboxd.com/film/street-fighter-2026/",
    "runtime": 120
@@ -1531,7 +1536,7 @@
    "year": 2026,
    "imdb_id": "tt34966140",
    "imdb": 6.3,
-   "letterboxd": 3.1,
+   "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/focker-in-law/",
    "runtime": 105
   },
@@ -1585,7 +1590,7 @@
    "imdb_id": "tt34491649",
    "runtime": 115,
    "imdb": null,
-   "letterboxd": 2.7,
+   "letterboxd": 2.6,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
   "1411529": {
@@ -1641,6 +1646,15 @@
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/mojoku-hilang/",
    "runtime": 139
+  },
+  "1425859": {
+   "title": "Remain",
+   "year": 2027,
+   "imdb_id": "tt35621542",
+   "runtime": null,
+   "imdb": null,
+   "letterboxd": 3.5,
+   "letterboxd_url": "https://letterboxd.com/film/remain-2026-1/"
   },
   "1430841": {
    "title": "The Phantom of the Opera",
@@ -1869,7 +1883,7 @@
    "year": 2026,
    "imdb_id": "tt37539573",
    "runtime": 142,
-   "imdb": 8.8,
+   "imdb": 8.6,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
@@ -1880,6 +1894,15 @@
    "imdb": 8.7,
    "letterboxd": 4.2,
    "letterboxd_url": "https://letterboxd.com/film/baththa/"
+  },
+  "1517333": {
+   "title": "K-POP: The Debut",
+   "year": 2027,
+   "imdb_id": "tt8992304",
+   "runtime": null,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": "https://letterboxd.com/film/k-pop-the-debut/"
   },
   "1523431": {
    "title": "Kopitiam Days",
@@ -2204,6 +2227,10 @@
   "2026": {
    "tmdb": null,
    "checked": "2026-11-26"
+  },
+  "2026 2027 and team concert tour mark on you": {
+   "tmdb": null,
+   "checked": "2026-12-03"
   },
   "9 temples to heaven": {
    "tmdb": 1046304,
@@ -2685,6 +2712,10 @@
    "tmdb": 1260649,
    "checked": "2026-10-30"
   },
+  "k pop the debut": {
+   "tmdb": 1517333,
+   "checked": "2026-12-03"
+  },
   "king of hawkers": {
    "tmdb": 1248437,
    "checked": "2026-11-10"
@@ -2719,7 +2750,7 @@
   },
   "larc en ciel 35th lanniversary tour live viewing": {
    "tmdb": null,
-   "checked": "2026-11-26"
+   "checked": "2026-12-03"
   },
   "les miserables": {
    "tmdb": 1241803,
@@ -2755,7 +2786,7 @@
   },
   "mayan": {
    "tmdb": null,
-   "checked": "2026-11-26"
+   "checked": "2026-12-03"
   },
   "merry christmas mr lawrence": {
    "tmdb": 11948,
@@ -2807,7 +2838,7 @@
   },
   "nausicaa of the valley of the wind": {
    "tmdb": null,
-   "checked": "2026-11-26"
+   "checked": "2026-12-03"
   },
   "nayyi navelli": {
    "tmdb": 1654581,
@@ -2831,7 +2862,7 @@
   },
   "om chapter 1 udhiram the blood wood": {
    "tmdb": null,
-   "checked": "2026-11-26"
+   "checked": "2026-12-03"
   },
   "once upon a time in the middle east": {
    "tmdb": 1391021,
@@ -2936,6 +2967,10 @@
   "rascal does not dream of a dear friend": {
    "tmdb": 1553200,
    "checked": "2026-11-07"
+  },
+  "remain": {
+   "tmdb": 1425859,
+   "checked": "2026-12-03"
   },
   "remember": {
    "tmdb": 1710024,
@@ -3187,7 +3222,7 @@
   },
   "the violinist an exclusive tedxsingapore community screening q and a": {
    "tmdb": null,
-   "checked": "2026-11-26"
+   "checked": "2026-12-03"
   },
   "the weight": {
    "tmdb": 1433583,
@@ -3215,7 +3250,7 @@
   },
   "train": {
    "tmdb": null,
-   "checked": "2026-11-26"
+   "checked": "2026-12-03"
   },
   "udta teer": {
    "tmdb": 1375156,
