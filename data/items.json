@@ -530,7 +530,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -594,7 +594,7 @@
    "title": "Flashdance (1983) (4K)",
    "url": "https://shaw.sg/movie-details/2128",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2128-Poster-1796367923779",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2128-Poster-1796372549160",
    "release_date": null,
    "tags": [
     "Advance Sales"
@@ -1080,7 +1080,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-19T15:27:50+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -1497,7 +1497,7 @@
    "tags": [
     "Screening"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-14T03:42:20+08:00",
    "listed": true,
@@ -1519,7 +1519,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-14T03:42:20+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -1740,7 +1740,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-10T15:18:31+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1883,7 +1883,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -4199,7 +4199,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
@@ -6839,8 +6839,7 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2087-Poster-1793326433665",
    "release_date": null,
    "tags": [
-    "Now Showing",
-    "Ending Soon"
+    "Now Showing"
    ],
    "showing": "now",
    "on_sale": true,

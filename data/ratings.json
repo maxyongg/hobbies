@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -1080,7 +1080,7 @@
    "title": "Violent Night 2",
    "year": 2026,
    "imdb_id": "tt32432428",
-   "imdb": null,
+   "imdb": 6.2,
    "letterboxd": 2.8,
    "letterboxd_url": "https://letterboxd.com/film/violent-night-2/",
    "runtime": 110
@@ -1108,7 +1108,7 @@
    "imdb_id": "tt32243339",
    "runtime": 86,
    "imdb": null,
-   "letterboxd": 3.3,
+   "letterboxd": 3.2,
    "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
   },
   "1088548": {
@@ -1591,7 +1591,7 @@
    "imdb_id": "tt34491649",
    "runtime": 115,
    "imdb": null,
-   "letterboxd": 2.6,
+   "letterboxd": 2.7,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
   "1411529": {
@@ -1617,7 +1617,7 @@
    "year": 2026,
    "imdb_id": "tt29122074",
    "runtime": 132,
-   "imdb": 7.8,
+   "imdb": 7.7,
    "letterboxd": 3.4,
    "letterboxd_url": "https://letterboxd.com/film/violette-2026/"
   },
@@ -1625,7 +1625,7 @@
    "title": "LA BOLA NEGRA",
    "year": 2026,
    "imdb_id": "tt35511966",
-   "imdb": 8.2,
+   "imdb": 8.1,
    "letterboxd": 4.5,
    "letterboxd_url": "https://letterboxd.com/film/la-bola-negra/",
    "runtime": 159
@@ -1813,7 +1813,7 @@
    "imdb_id": "tt38840418",
    "runtime": 150,
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 3.4,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
   "1496928": {
@@ -1884,7 +1884,7 @@
    "year": 2026,
    "imdb_id": "tt37539573",
    "runtime": 142,
-   "imdb": 8.5,
+   "imdb": 8.4,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
@@ -2209,7 +2209,7 @@
    "title": "You Can See Everything",
    "year": 2026,
    "imdb_id": "tt45368240",
-   "imdb": 8.8,
+   "imdb": 8.7,
    "letterboxd": 4.6,
    "letterboxd_url": "https://letterboxd.com/film/you-can-see-everything/",
    "runtime": 175
