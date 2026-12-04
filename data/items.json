@@ -24,6 +24,79 @@
  "items": [
   {
    "source": "gv",
+   "id": "1482",
+   "title": "Gold Class® Dining Set: Marvel Studios’ Avengers: Doomsday",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1482",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1482.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-04T15:56:10+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "1486",
+   "title": "Deluxe Dine-In Set: Marvel Studios’ Avengers: Doomsday",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1486",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1486.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-04T15:56:10+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "1491",
+   "title": "Marvel Studios’ Avengers: Doomsday (Atmos)",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1491",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1395.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-04T15:56:10+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "7539",
+   "title": "Godzilla Minus Zero/minus Color",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7539",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7539.jpg",
+   "release_date": null,
+   "tags": [
+    "Japanese",
+    "PG13"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-04T15:56:10+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
    "id": "1488",
    "title": "The Angry Birds Movie 3",
    "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1488",
@@ -470,14 +543,14 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2124-Poster-1796026398976",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Now Showing"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
    "alert": "sent",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "shaw",
@@ -521,17 +594,17 @@
    "title": "Flashdance (1983) (4K)",
    "url": "https://shaw.sg/movie-details/2128",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2128-Poster-1796022751212",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2128-Poster-1796367923779",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Advance Sales"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
    "alert": "sent",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "filmhouse",
@@ -1371,7 +1444,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-14T03:42:20+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2600,11 +2673,11 @@
     "English"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -5284,7 +5357,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5656,14 +5729,14 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1633-Poster-1795768242295",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Advance Sales"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "shaw",
@@ -6766,9 +6839,10 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2087-Poster-1793326433665",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing",
+    "Ending Soon"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
