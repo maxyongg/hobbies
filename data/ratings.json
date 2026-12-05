@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -921,7 +921,7 @@
    "title": "Ah Girl",
    "year": 2026,
    "imdb_id": "tt35683770",
-   "imdb": null,
+   "imdb": 7.2,
    "letterboxd": 3.8,
    "letterboxd_url": "https://letterboxd.com/film/ah-girl/",
    "runtime": 99
@@ -1178,7 +1178,7 @@
    "year": 2026,
    "imdb_id": "tt36646880",
    "runtime": 139,
-   "imdb": 5.9,
+   "imdb": 6.0,
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/parallel-tales/"
   },
@@ -1571,8 +1571,8 @@
    "title": "Scene",
    "year": 2026,
    "imdb_id": "tt38192494",
-   "imdb": 8.1,
-   "letterboxd": 4.0,
+   "imdb": 8.0,
+   "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/scene-2026/",
    "runtime": 149
   },
@@ -1617,7 +1617,7 @@
    "year": 2026,
    "imdb_id": "tt29122074",
    "runtime": 132,
-   "imdb": 7.7,
+   "imdb": 7.6,
    "letterboxd": 3.4,
    "letterboxd_url": "https://letterboxd.com/film/violette-2026/"
   },
@@ -1813,7 +1813,7 @@
    "imdb_id": "tt38840418",
    "runtime": 150,
    "imdb": null,
-   "letterboxd": 3.4,
+   "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
   "1496928": {
@@ -1884,7 +1884,7 @@
    "year": 2026,
    "imdb_id": "tt37539573",
    "runtime": 142,
-   "imdb": 8.4,
+   "imdb": 8.3,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
