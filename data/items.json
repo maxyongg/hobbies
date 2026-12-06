@@ -23,6 +23,24 @@
  },
  "items": [
   {
+   "source": "filmhouse",
+   "id": "274",
+   "title": "The Last Sunset by Dawn Ng",
+   "url": "https://filmhouse.sg/film/274/the-last-sunset-by-dawn-ng",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/Zm0UkAyW5uM6sFl_zAwlZkkEtm62lQm2-A9TAMR2tw4.jpg",
+   "release_date": null,
+   "tags": [
+    "Coming soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-06T15:33:07+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "gv",
    "id": "1482",
    "title": "Gold Class® Dining Set: Marvel Studios’ Avengers: Doomsday",
@@ -656,7 +674,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-25T16:34:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1369,10 +1387,10 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-11-17T15:55:38+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "quiet",
    "sale_alert": "skip"
   },
