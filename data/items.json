@@ -34,11 +34,11 @@
     "Coming soon"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-12-06T15:33:07+08:00",
    "listed": true,
    "alert": "sent",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "gv",
@@ -561,7 +561,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2124-Poster-1796026398976",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -1369,7 +1370,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-17T15:55:38+08:00",
    "listed": true,
@@ -1826,8 +1827,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -1901,7 +1901,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2290,8 +2290,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -2589,7 +2588,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-30T20:56:32+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -5165,7 +5164,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5341,7 +5340,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5375,7 +5374,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5443,7 +5442,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5595,7 +5594,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5677,7 +5676,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5729,7 +5728,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1410-Poster-1793785181229",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6164,8 +6164,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6276,7 +6275,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1881-Poster-1786683801975",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6350,8 +6350,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon",
-    "Top Movies"
+    "Ending Soon"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6802,7 +6801,8 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon"
+    "Ending Soon",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,

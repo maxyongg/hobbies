@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -1080,7 +1080,7 @@
    "title": "Violent Night 2",
    "year": 2026,
    "imdb_id": "tt32432428",
-   "imdb": 6.2,
+   "imdb": 6.4,
    "letterboxd": 2.8,
    "letterboxd_url": "https://letterboxd.com/film/violent-night-2/",
    "runtime": 110
@@ -1107,7 +1107,7 @@
    "year": 2026,
    "imdb_id": "tt32243339",
    "runtime": 86,
-   "imdb": null,
+   "imdb": 6.4,
    "letterboxd": 3.2,
    "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
   },
@@ -1767,7 +1767,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": null,
+   "imdb": 7.8,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1812,7 +1812,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": null,
+   "imdb": 9.4,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -2947,7 +2947,7 @@
   },
   "ponyo on the cliff by the sea": {
    "tmdb": null,
-   "checked": "2026-11-28"
+   "checked": "2026-12-07"
   },
   "prahaar the untold story of ujjwal nikam": {
    "tmdb": 1081010,
@@ -2955,7 +2955,7 @@
   },
   "project sekai colorful live 6th crossing live viewing": {
    "tmdb": null,
-   "checked": "2026-11-30"
+   "checked": "2026-12-07"
   },
   "puella magi madoka magica the movie walpurgisnach rising": {
    "tmdb": 822653,
@@ -3119,7 +3119,7 @@
   },
   "the dune trilogy": {
    "tmdb": null,
-   "checked": "2026-11-30"
+   "checked": "2026-12-07"
   },
   "the execution": {
    "tmdb": null,
