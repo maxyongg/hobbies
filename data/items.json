@@ -1920,7 +1920,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -2249,7 +2249,7 @@
    "title": "The Odyssey",
    "url": "https://shaw.sg/movie-details/1787",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1787-Poster-1782454716275",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1787-Poster-1796613650595",
    "release_date": null,
    "tags": [
     "Now Showing",
@@ -3052,7 +3052,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -3388,7 +3388,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
