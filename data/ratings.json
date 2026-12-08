@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -1107,7 +1107,7 @@
    "year": 2026,
    "imdb_id": "tt32243339",
    "runtime": 86,
-   "imdb": 6.4,
+   "imdb": 6.5,
    "letterboxd": 3.2,
    "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
   },
@@ -1422,7 +1422,7 @@
    "year": 2026,
    "imdb_id": "tt34463935",
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 3.2,
    "letterboxd_url": "https://letterboxd.com/film/takluk-2-op-daulat/",
    "runtime": 122
   },
@@ -1536,7 +1536,7 @@
    "title": "Focker-in-Law",
    "year": 2026,
    "imdb_id": "tt34966140",
-   "imdb": 6.3,
+   "imdb": 6.4,
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/focker-in-law/",
    "runtime": 105
@@ -1767,7 +1767,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": 7.8,
+   "imdb": 8.7,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1812,7 +1812,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 9.4,
+   "imdb": 9.2,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -1884,7 +1884,7 @@
    "year": 2026,
    "imdb_id": "tt37539573",
    "runtime": 142,
-   "imdb": 8.3,
+   "imdb": 8.2,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
@@ -2379,7 +2379,7 @@
   },
   "bts world tour arirang in jakarta live viewing": {
    "tmdb": null,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "bts world tour arirang in kaohsiung live viewing": {
    "tmdb": null,

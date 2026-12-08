@@ -966,14 +966,14 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1794-Poster-1795158867029",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Advance Sales"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-11-21T04:19:54+08:00",
    "listed": true,
    "alert": "sent",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "gv",
