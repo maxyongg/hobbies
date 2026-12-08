@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -302,6 +302,7 @@
   "shaw:2117": "438631",
   "shaw:2121": "1630030",
   "shaw:2126": "1404362",
+  "shaw:2127": "1697911",
   "shaw:2128": "535"
  },
  "films": {
@@ -885,7 +886,7 @@
    "title": "Ramayana: Rise of a Legend",
    "year": 2026,
    "imdb_id": "tt27988879",
-   "imdb": 8.2,
+   "imdb": 8.1,
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/ramayana-rise-of-a-legend/",
    "runtime": 195
@@ -965,7 +966,7 @@
    "title": "Wildwood",
    "year": 2026,
    "imdb_id": "tt2056785",
-   "imdb": 8.6,
+   "imdb": 8.5,
    "letterboxd": 4.4,
    "letterboxd_url": "https://letterboxd.com/film/wildwood-2026/",
    "runtime": 132
@@ -1107,7 +1108,7 @@
    "year": 2026,
    "imdb_id": "tt32243339",
    "runtime": 86,
-   "imdb": 6.5,
+   "imdb": 6.4,
    "letterboxd": 3.2,
    "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
   },
@@ -1141,7 +1142,7 @@
    "title": "Street Fighter",
    "year": 2026,
    "imdb_id": "tt27419420",
-   "imdb": 5.9,
+   "imdb": 5.8,
    "letterboxd": 2.7,
    "letterboxd_url": "https://letterboxd.com/film/street-fighter-2026/",
    "runtime": 120
@@ -1248,7 +1249,7 @@
    "imdb_id": "tt38907401",
    "runtime": 173,
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/yeh-prem-mol-liya/"
   },
   "1212310": {
@@ -1571,9 +1572,9 @@
    "title": "Scene",
    "year": 2026,
    "imdb_id": "tt38192494",
-   "imdb": 8.0,
+   "imdb": 7.9,
    "letterboxd": 3.9,
-   "letterboxd_url": "https://letterboxd.com/film/scene-2026/",
+   "letterboxd_url": "https://letterboxd.com/film/scene-2025/",
    "runtime": 149
   },
   "1404362": {
@@ -1590,8 +1591,8 @@
    "year": 2026,
    "imdb_id": "tt34491649",
    "runtime": 115,
-   "imdb": null,
-   "letterboxd": 2.7,
+   "imdb": 5.8,
+   "letterboxd": 2.6,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
   "1411529": {
@@ -1812,7 +1813,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 9.2,
+   "imdb": 9.1,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -2151,6 +2152,15 @@
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/appa-kutty/",
    "runtime": 134
+  },
+  "1697911": {
+   "title": "Drummer Boy",
+   "year": 2026,
+   "imdb_id": "tt10098420",
+   "runtime": 129,
+   "imdb": 7.7,
+   "letterboxd": 2.9,
+   "letterboxd_url": "https://letterboxd.com/film/drummer-boy/"
   },
   "1710024": {
    "title": "Remember",
@@ -2548,6 +2558,10 @@
   "drones": {
    "tmdb": 1716531,
    "checked": "2026-10-30"
+  },
+  "drummer boy": {
+   "tmdb": 1697911,
+   "checked": "2026-12-09"
   },
   "dune": {
    "tmdb": 438631,

@@ -23,6 +23,24 @@
  },
  "items": [
   {
+   "source": "shaw",
+   "id": "2127",
+   "title": "Drummer Boy",
+   "url": "https://shaw.sg/movie-details/2127",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2127-Poster-1796704370551",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-09T02:26:21+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "filmhouse",
    "id": "274",
    "title": "The Last Sunset by Dawn Ng",
@@ -49,7 +67,8 @@
    "poster": "https://media.gv.com.sg/imagesresize/img1482.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
    "showing": "soon",
    "on_sale": true,
@@ -67,7 +86,8 @@
    "poster": "https://media.gv.com.sg/imagesresize/img1486.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
    "showing": "soon",
    "on_sale": true,
@@ -85,9 +105,10 @@
    "poster": "https://media.gv.com.sg/imagesresize/img1395.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-04T15:56:10+08:00",
    "listed": true,
@@ -106,7 +127,7 @@
     "Japanese",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-04T15:56:10+08:00",
    "listed": true,
@@ -354,7 +375,7 @@
    "title": "We are Aliens [JPN]",
    "url": "https://shaw.sg/movie-details/1841",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1841-Poster-1791969656125",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1841-Poster-1796705151145",
    "release_date": null,
    "tags": [
     "Coming Soon"
@@ -984,9 +1005,10 @@
    "poster": "https://media.gv.com.sg/imagesresize/img1471.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T15:16:30+08:00",
    "listed": true,
@@ -1042,7 +1064,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T04:38:09+08:00",
    "listed": true,
@@ -1061,7 +1083,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T04:38:09+08:00",
    "listed": true,
@@ -1080,7 +1102,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T04:38:09+08:00",
    "listed": true,
@@ -1250,7 +1272,8 @@
    "poster": "https://media.gv.com.sg/imagesresize/img7533.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
    "showing": "soon",
    "on_sale": true,
@@ -1268,9 +1291,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2113-Poster-1794977521547",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-18T15:28:30+08:00",
    "listed": true,
@@ -1286,9 +1309,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2117-Poster-1794975336413",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-18T15:28:30+08:00",
    "listed": true,
@@ -1388,7 +1411,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-17T15:55:38+08:00",
    "listed": true,
@@ -1733,7 +1756,7 @@
    "title": "California Schemin'",
    "url": "https://shaw.sg/movie-details/1875",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1875-Poster-1794303709810",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1875-Poster-1796704887781",
    "release_date": null,
    "tags": [
     "Coming Soon"
@@ -1832,7 +1855,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-10T15:18:31+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -1845,6 +1868,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2075-Poster-1791775675775",
    "release_date": null,
    "tags": [
+    "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -1885,7 +1910,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2687,9 +2712,10 @@
    "poster": "https://media.gv.com.sg/imagesresize/img1395.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
@@ -2727,7 +2753,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
@@ -3197,9 +3223,10 @@
    "poster": "https://media.gv.com.sg/imagesresize/img1471.jpg",
    "release_date": null,
    "tags": [
-    "English"
+    "English",
+    "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
@@ -5340,7 +5367,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6553,7 +6580,7 @@
    "title": "Marvel Studios' Avengers: Doomsday (2D | INFINITY VISION)",
    "url": "https://shaw.sg/movie-details/2034",
    "type": "film",
-   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2034-Poster-1795768220165",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2034-Poster-1796718813176",
    "release_date": null,
    "tags": [
     "Advance Sales"
@@ -6711,7 +6738,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6800,8 +6827,6 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2084-Poster-1792740488170",
    "release_date": null,
    "tags": [
-    "Now Showing",
-    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
