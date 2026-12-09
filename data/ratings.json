@@ -114,6 +114,7 @@
   "gv:1493": "1425859",
   "gv:1494": "1517333",
   "gv:1495": "1497464",
+  "gv:1496": "1520592",
   "gv:2475": "822653",
   "gv:2476": "1196901",
   "gv:2477": "1411529",
@@ -293,6 +294,7 @@
   "shaw:2089": "1402181",
   "shaw:2091": "1300968",
   "shaw:2092": "1765072",
+  "shaw:2093": "1375441",
   "shaw:2094": "1457866",
   "shaw:2099": "1680033",
   "shaw:2105": "13320",
@@ -300,10 +302,14 @@
   "shaw:2113": "693134",
   "shaw:2116": "1533928",
   "shaw:2117": "438631",
+  "shaw:2119": "621304",
   "shaw:2121": "1630030",
   "shaw:2126": "1404362",
   "shaw:2127": "1697911",
-  "shaw:2128": "535"
+  "shaw:2128": "535",
+  "shaw:2135": "1480503",
+  "shaw:2136": "1517333",
+  "shaw:2137": "1297467"
  },
  "films": {
   "55": {
@@ -1480,6 +1486,15 @@
    "letterboxd_url": "https://letterboxd.com/film/udta-teer/",
    "runtime": 137
   },
+  "1375441": {
+   "title": "Primetime",
+   "year": 2026,
+   "imdb_id": "tt34206385",
+   "runtime": 110,
+   "imdb": 6.8,
+   "letterboxd": 3.6,
+   "letterboxd_url": "https://letterboxd.com/film/primetime-2026/"
+  },
   "1379266": {
    "title": "Kokuho",
    "year": 2025,
@@ -1905,6 +1920,15 @@
    "imdb": null,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/k-pop-the-debut/"
+  },
+  "1520592": {
+   "title": "River",
+   "year": 2027,
+   "imdb_id": "tt33085567",
+   "runtime": 93,
+   "imdb": 6.8,
+   "letterboxd": 3.5,
+   "letterboxd_url": "https://letterboxd.com/film/river-2026-1/"
   },
   "1523431": {
    "title": "Kopitiam Days",
@@ -2967,6 +2991,10 @@
    "tmdb": 1081010,
    "checked": "2026-10-30"
   },
+  "primetime": {
+   "tmdb": 1375441,
+   "checked": "2026-12-09"
+  },
   "project sekai colorful live 6th crossing live viewing": {
    "tmdb": null,
    "checked": "2026-12-07"
@@ -3010,6 +3038,10 @@
   "resident evil": {
    "tmdb": 1423191,
    "checked": "2026-10-30"
+  },
+  "river": {
+   "tmdb": 1520592,
+   "checked": "2026-12-09"
   },
   "rocky": {
    "tmdb": 1366,
