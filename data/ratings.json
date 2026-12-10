@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -303,6 +303,7 @@
   "shaw:2116": "1533928",
   "shaw:2117": "438631",
   "shaw:2119": "621304",
+  "shaw:2120": "1520592",
   "shaw:2121": "1630030",
   "shaw:2124": "1213227",
   "shaw:2126": "1404362",
@@ -1115,7 +1116,7 @@
    "year": 2026,
    "imdb_id": "tt32243339",
    "runtime": 86,
-   "imdb": 6.4,
+   "imdb": 6.5,
    "letterboxd": 3.2,
    "letterboxd_url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/"
   },
@@ -1195,7 +1196,7 @@
    "year": 2026,
    "imdb_id": "tt31378509",
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 4.0,
    "letterboxd_url": "https://letterboxd.com/film/dune-part-three/",
    "runtime": 150
   },
@@ -1272,7 +1273,7 @@
    "year": 2026,
    "imdb_id": "tt27192640",
    "runtime": 147,
-   "imdb": 6.4,
+   "imdb": 6.5,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/train-2026/"
   },
@@ -1616,7 +1617,7 @@
    "year": 2026,
    "imdb_id": "tt34491649",
    "runtime": 115,
-   "imdb": 5.8,
+   "imdb": 6.0,
    "letterboxd": 2.6,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
@@ -1722,7 +1723,7 @@
    "title": "How to Rob a Bank",
    "year": 2026,
    "imdb_id": "tt35866986",
-   "imdb": 6.5,
+   "imdb": 6.4,
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/how-to-rob-a-bank-2026/",
    "runtime": 122
@@ -1793,7 +1794,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": 8.7,
+   "imdb": 8.5,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1838,7 +1839,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 9.1,
+   "imdb": 9.0,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -1911,7 +1912,7 @@
    "imdb_id": "tt37539573",
    "runtime": 142,
    "imdb": 8.2,
-   "letterboxd": null,
+   "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/gunmaaster-g9/"
   },
   "1515692": {
@@ -2192,7 +2193,7 @@
    "year": 2026,
    "imdb_id": "tt10098420",
    "runtime": 129,
-   "imdb": 7.7,
+   "imdb": 7.6,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/drummer-boy/"
   },
@@ -2262,7 +2263,7 @@
    "title": "Detective Conan: The Counterfeit Case of Ultra 30",
    "year": 2026,
    "imdb_id": "tt46656123",
-   "imdb": 5.5,
+   "imdb": 5.6,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/detective-conan-the-counterfeit-case-of-ultra/",
    "runtime": 93
@@ -2383,7 +2384,7 @@
   },
   "avengers endgame x doomsday marathon": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "bachelor party deux": {
    "tmdb": 1533928,
@@ -2543,11 +2544,11 @@
   },
   "deluxe dine in set dune part three": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "deluxe dine in set marvel studios avengers doomsday": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "demon agent": {
    "tmdb": 1630030,
@@ -2691,15 +2692,23 @@
   },
   "godzilla minus zero minus color": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "gold class dining set dune part three": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "gold class dining set marvel studios avengers doomsday": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
+  },
+  "gold class festive set dune part three": {
+   "tmdb": null,
+   "checked": "2026-12-11"
+  },
+  "gold class festive set marvel studios avengers doomsday": {
+   "tmdb": null,
+   "checked": "2026-12-11"
   },
   "gunmaaster g9": {
    "tmdb": 1510775,
@@ -3091,7 +3100,7 @@
   },
   "shaw silver screen supper club when harry met sally countdown": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "singapore dreaming": {
    "tmdb": 73650,
@@ -3187,7 +3196,7 @@
   },
   "the fellow who rejected college": {
    "tmdb": null,
-   "checked": "2026-12-04"
+   "checked": "2026-12-11"
   },
   "the further mis adventures of cliff booth": {
    "tmdb": 1457866,

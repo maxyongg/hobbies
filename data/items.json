@@ -24,6 +24,62 @@
  "items": [
   {
    "source": "gv",
+   "id": "1484",
+   "title": "Gold Class® Festive Set: Marvel Studios’ Avengers: Doomsday",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1484",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1484.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG13"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-11T06:44:01+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "1485",
+   "title": "Gold Class® Festive Set: Dune: Part Three",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1485",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1485.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG13"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-11T06:44:01+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "2120",
+   "title": "River",
+   "url": "https://shaw.sg/movie-details/2120",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2120-Poster-1796871956536",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-11T06:44:01+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
    "id": "1496",
    "title": "River",
    "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1496",
@@ -693,6 +749,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -711,9 +768,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2125-Poster-1796783213621",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
    "listed": true,
@@ -734,7 +791,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-26T16:22:34+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": null
   },
@@ -1048,7 +1105,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-24T17:55:12+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1385,7 +1442,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-18T15:28:30+08:00",
    "listed": true,
@@ -2020,7 +2077,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-06T14:46:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -3958,7 +4015,7 @@
    "tags": [
     "English"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
