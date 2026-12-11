@@ -153,6 +153,7 @@
   "gv:4526": "1316347",
   "gv:4527": "1710024",
   "gv:4528": "1630206",
+  "gv:4529": "1480276",
   "gv:7490": "1586876",
   "gv:7491": "1586876",
   "gv:7509": "1591675",
@@ -1816,6 +1817,15 @@
    "letterboxd_url": "https://letterboxd.com/film/shaun-the-sheep-the-beast-of-mossy-bottom/",
    "runtime": 81
   },
+  "1480276": {
+   "title": "Inherit",
+   "year": 2026,
+   "imdb_id": "tt36948856",
+   "runtime": 128,
+   "imdb": 6.4,
+   "letterboxd": 3.0,
+   "letterboxd_url": "https://letterboxd.com/film/inherit-2026/"
+  },
   "1480503": {
    "title": "CoComelon: The Movie",
    "year": 2027,
@@ -2642,6 +2652,10 @@
    "tmdb": null,
    "checked": "2026-11-28"
   },
+  "family day the angry birds movie 3": {
+   "tmdb": null,
+   "checked": "2026-12-11"
+  },
   "fatherland": {
    "tmdb": 1437696,
    "checked": "2026-10-30"
@@ -2761,6 +2775,10 @@
   "ikatan darah": {
    "tmdb": 1421155,
    "checked": "2026-10-30"
+  },
+  "inherit": {
+   "tmdb": 1480276,
+   "checked": "2026-12-11"
   },
   "itam a sun bear story": {
    "tmdb": 1679026,

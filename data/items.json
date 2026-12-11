@@ -24,6 +24,44 @@
  "items": [
   {
    "source": "gv",
+   "id": "4529",
+   "title": "Inherit",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/4529",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img4529.jpg",
+   "release_date": null,
+   "tags": [
+    "Thai",
+    "M18"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-11T23:06:53+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "7541",
+   "title": "Family Day: The Angry Birds Movie 3",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7541",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7541.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-11T23:06:53+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
    "id": "1484",
    "title": "Gold Class® Festive Set: Marvel Studios’ Avengers: Doomsday",
    "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1484",
@@ -1123,7 +1161,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-23T11:59:58+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "sent"
   },
@@ -1709,7 +1747,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-14T03:42:20+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -4410,7 +4448,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
@@ -5870,7 +5908,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
