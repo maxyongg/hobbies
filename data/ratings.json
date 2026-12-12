@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -940,7 +940,7 @@
    "title": "The Violinist",
    "year": 2026,
    "imdb_id": "tt30388264",
-   "imdb": 7.2,
+   "imdb": 7.3,
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/the-violinist-2026/",
    "runtime": 114
@@ -1091,7 +1091,7 @@
    "year": 2026,
    "imdb_id": "tt32432428",
    "imdb": 6.4,
-   "letterboxd": 2.8,
+   "letterboxd": 2.7,
    "letterboxd_url": "https://letterboxd.com/film/violent-night-2/",
    "runtime": 110
   },
@@ -1274,7 +1274,7 @@
    "year": 2026,
    "imdb_id": "tt27192640",
    "runtime": 147,
-   "imdb": 6.5,
+   "imdb": 6.4,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/train-2026/"
   },
@@ -1388,7 +1388,7 @@
    "year": 2026,
    "imdb_id": "tt11995650",
    "imdb": 8.2,
-   "letterboxd": 3.8,
+   "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/i-play-rocky/",
    "runtime": 128
   },
@@ -1564,7 +1564,7 @@
    "title": "Focker-in-Law",
    "year": 2026,
    "imdb_id": "tt34966140",
-   "imdb": 6.4,
+   "imdb": 6.3,
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/focker-in-law/",
    "runtime": 105
@@ -1581,7 +1581,7 @@
    "title": "Clayface",
    "year": 2026,
    "imdb_id": "tt34890576",
-   "imdb": 7.4,
+   "imdb": 7.3,
    "letterboxd": 3.7,
    "letterboxd_url": "https://letterboxd.com/film/clayface/",
    "runtime": 109
@@ -1618,7 +1618,7 @@
    "year": 2026,
    "imdb_id": "tt34491649",
    "runtime": 115,
-   "imdb": 6.0,
+   "imdb": 6.1,
    "letterboxd": 2.6,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
@@ -1645,7 +1645,7 @@
    "year": 2026,
    "imdb_id": "tt29122074",
    "runtime": 132,
-   "imdb": 7.6,
+   "imdb": 7.3,
    "letterboxd": 3.4,
    "letterboxd_url": "https://letterboxd.com/film/violette-2026/"
   },
@@ -1682,8 +1682,8 @@
    "imdb_id": "tt35621542",
    "runtime": null,
    "imdb": null,
-   "letterboxd": null,
-   "letterboxd_url": "https://letterboxd.com/film/remain-2027/"
+   "letterboxd": 3.5,
+   "letterboxd_url": "https://letterboxd.com/film/remain-2026-1/"
   },
   "1430841": {
    "title": "The Phantom of the Opera",
@@ -1724,7 +1724,7 @@
    "title": "How to Rob a Bank",
    "year": 2026,
    "imdb_id": "tt35866986",
-   "imdb": 6.4,
+   "imdb": 6.3,
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/how-to-rob-a-bank-2026/",
    "runtime": 122
@@ -1795,7 +1795,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": 8.5,
+   "imdb": 8.4,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1849,7 +1849,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 9.0,
+   "imdb": 8.9,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -1858,7 +1858,7 @@
    "year": 2026,
    "imdb_id": "tt41830798",
    "runtime": 117,
-   "imdb": 7.6,
+   "imdb": 7.7,
    "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/we-are-aliens-2026/"
   },
@@ -2203,7 +2203,7 @@
    "year": 2026,
    "imdb_id": "tt10098420",
    "runtime": 129,
-   "imdb": 7.6,
+   "imdb": 7.4,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/drummer-boy/"
   },
@@ -2273,7 +2273,7 @@
    "title": "Detective Conan: The Counterfeit Case of Ultra 30",
    "year": 2026,
    "imdb_id": "tt46656123",
-   "imdb": 5.6,
+   "imdb": 5.5,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/detective-conan-the-counterfeit-case-of-ultra/",
    "runtime": 93
