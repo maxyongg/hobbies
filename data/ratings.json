@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
@@ -1082,7 +1082,7 @@
    "year": 2026,
    "imdb_id": "tt37740247",
    "runtime": 140,
-   "imdb": 6.5,
+   "imdb": 6.6,
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/9-temples-to-heaven/"
   },
@@ -1539,7 +1539,7 @@
    "year": 2027,
    "imdb_id": "tt34512981",
    "imdb": null,
-   "letterboxd": null,
+   "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/ice-age-boiling-point/",
    "runtime": 103
   },
@@ -1795,7 +1795,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": 8.4,
+   "imdb": 8.3,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1803,7 +1803,7 @@
    "title": "All of a Sudden",
    "year": 2026,
    "imdb_id": "tt36834996",
-   "imdb": 7.9,
+   "imdb": 7.8,
    "letterboxd": 4.2,
    "letterboxd_url": "https://letterboxd.com/film/all-of-a-sudden-2026/",
    "runtime": 197
@@ -1849,7 +1849,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 8.9,
+   "imdb": 9.0,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -1858,7 +1858,7 @@
    "year": 2026,
    "imdb_id": "tt41830798",
    "runtime": 117,
-   "imdb": 7.7,
+   "imdb": 7.6,
    "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/we-are-aliens-2026/"
   },
@@ -2203,7 +2203,7 @@
    "year": 2026,
    "imdb_id": "tt10098420",
    "runtime": 129,
-   "imdb": 7.4,
+   "imdb": 7.3,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/drummer-boy/"
   },
@@ -2264,7 +2264,7 @@
    "title": "You Can See Everything",
    "year": 2026,
    "imdb_id": "tt45368240",
-   "imdb": 8.7,
+   "imdb": 8.6,
    "letterboxd": 4.6,
    "letterboxd_url": "https://letterboxd.com/film/you-can-see-everything/",
    "runtime": 175
@@ -2273,7 +2273,7 @@
    "title": "Detective Conan: The Counterfeit Case of Ultra 30",
    "year": 2026,
    "imdb_id": "tt46656123",
-   "imdb": 5.5,
+   "imdb": 5.6,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/detective-conan-the-counterfeit-case-of-ultra/",
    "runtime": 93
@@ -3034,7 +3034,7 @@
   },
   "project sekai colorful live 6th crossing live viewing": {
    "tmdb": null,
-   "checked": "2026-12-07"
+   "checked": "2026-12-14"
   },
   "puella magi madoka magica the movie walpurgisnach rising": {
    "tmdb": 822653,
@@ -3202,7 +3202,7 @@
   },
   "the dune trilogy": {
    "tmdb": null,
-   "checked": "2026-12-07"
+   "checked": "2026-12-14"
   },
   "the execution": {
    "tmdb": null,
