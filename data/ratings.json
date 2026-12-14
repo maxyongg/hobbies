@@ -219,6 +219,7 @@
   "sfs:6b054c93044a13db3f243f56": "1021848",
   "sfs:6b079f646c4d53f7fd2edf65": "1630206",
   "sfs:6b0e2cc31cdd8b116551eb99": "575089",
+  "sfs:6b1febe28512314d53250a4e": "1088548",
   "shaw:1062": "1084728",
   "shaw:1347": "1425859",
   "shaw:1363": "1117898",
@@ -300,7 +301,9 @@
   "shaw:2099": "1680033",
   "shaw:2105": "13320",
   "shaw:2106": "438631",
+  "shaw:2111": "693134",
   "shaw:2113": "693134",
+  "shaw:2115": "438631",
   "shaw:2116": "1533928",
   "shaw:2117": "438631",
   "shaw:2119": "621304",
@@ -312,7 +315,9 @@
   "shaw:2128": "535",
   "shaw:2135": "1480503",
   "shaw:2136": "1517333",
-  "shaw:2137": "1297467"
+  "shaw:2137": "1297467",
+  "shaw:2138": "1401586",
+  "shaw:2139": "1718699"
  },
  "films": {
   "55": {
@@ -1127,7 +1132,8 @@
    "imdb_id": "tt28088049",
    "imdb": 6.3,
    "letterboxd": 3.1,
-   "letterboxd_url": "https://letterboxd.com/film/bitter-christmas/"
+   "letterboxd_url": "https://letterboxd.com/film/bitter-christmas/",
+   "runtime": 111
   },
   "1089598": {
    "title": "Dunhuang Warriors",
@@ -1594,6 +1600,15 @@
    "letterboxd": 3.7,
    "letterboxd_url": "https://letterboxd.com/film/fjord-2026/",
    "runtime": 147
+  },
+  "1401586": {
+   "title": "Sonic the Hedgehog 4",
+   "year": 2027,
+   "imdb_id": "tt16744566",
+   "runtime": null,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": "https://letterboxd.com/film/sonic-the-hedgehog-4/"
   },
   "1402181": {
    "title": "Scene",
@@ -3123,6 +3138,10 @@
   "singapore dreaming": {
    "tmdb": 73650,
    "checked": "2026-11-14"
+  },
+  "sonic the hedgehog 4": {
+   "tmdb": 1401586,
+   "checked": "2026-12-14"
   },
   "spider man brand new day": {
    "tmdb": 969681,
