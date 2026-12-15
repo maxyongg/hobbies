@@ -8,7 +8,7 @@ Every 6 hours a GitHub Actions job:
 
 1. Checks the listings of **Filmhouse**, **Shaw Theatres**, the **Asian Film Archive**, **Golden Village** and the **Singapore Film Society** (SFS Somerset).
 2. Compares them with every film it has seen before (`data/items.json`).
-3. For each new film at Filmhouse, Shaw or AFA: sends a push via [ntfy](https://ntfy.sh) and shows it in the iOS widget ([Scriptable](https://scriptable.app)).
+3. For each new film at Filmhouse, Shaw or AFA: sends a push via [ntfy](https://ntfy.sh) and shows it in the **Cinema** widget of the Claude iPhone app.
 4. Looks up **IMDb** and **Letterboxd** ratings for each film (matched by title through [TMDb](https://www.themoviedb.org); refreshed daily) for the web app and widget.
 5. Publishes the web app: **Now showing** and **Coming soon** across all six (one card per film, with its ratings and a link to each cinema showing it), plus **New** listings. Films at Filmhouse, AFA and SFS also show their **screening times** (each links to book); for the chains, tap the cinema.
 
@@ -25,7 +25,7 @@ Live at **https://maxyongg.github.io/hobbies/**. Run it on demand from Actions �
 1. **Workflows** in `.github/workflows/`: `update.yml` (every 6 h) and `ci.yml` (tests; live dry run on non-`main` pushes).
 2. **Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 3. **Alerts:** repo secret `NTFY_TOPIC` = the topic subscribed to in the ntfy app (Settings → Secrets and variables → Actions). Optional: `NTFY_TOKEN` secret and `NTFY_SERVER` variable for a self-hosted or protected server.
-4. **Widget:** follow the comment at the top of [`site/widget.js`](site/widget.js) (published at https://maxyongg.github.io/hobbies/widget.js). Re-paste it into Scriptable when it changes.
+4. **Widget (2026-12-15):** a Claude widget, "Cinema" (claude.ai artifact `a860d63b-fb97-4442-9a5e-b2c5ec62f708`). In the Claude iPhone app (iOS 26.4 or later), add Claude's "Widgets" to the Home Screen and choose Cinema. It reads `data/items.json` and `data/ratings.json` from raw.githubusercontent.com about hourly. [`widget/`](widget/) keeps a copy of its source; the artifact is the live version. It replaced the Scriptable widget.
 5. **Ratings (2026-10-30):** repo secret `TMDB_API_KEY` (free TMDb API key), passed to `update.yml` and the `ci.yml` live job.
 
 ## Wrong rating?
