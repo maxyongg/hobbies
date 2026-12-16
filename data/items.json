@@ -23,6 +23,42 @@
  },
  "items": [
   {
+   "source": "sfs",
+   "id": "6a55e51528cb17b5dee41f72",
+   "title": "The Fellow Who Rejected College",
+   "url": "https://events.singaporefilmsociety.com/films/6a55e51528cb17b5dee41f72",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/cfa28b54bd8ce6c693def294eae0d401.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-16T16:34:03+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "sfs",
+   "id": "6b21f172007344e44c9955b5",
+   "title": "Flashdance",
+   "url": "https://events.singaporefilmsociety.com/films/6b21f172007344e44c9955b5",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/981a883d04f5d6c20e5da7118739256d.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Spotlight"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-16T16:34:03+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
    "source": "afa",
    "id": "let-me-hear-it-barefoot-2021",
    "title": "Let Me Hear It Barefoot (2021, Riho Kudo)",
@@ -129,7 +165,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-15T21:56:33+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -165,7 +201,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-14T22:04:55+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -183,7 +219,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-14T22:04:55+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -201,7 +237,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-14T22:04:55+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -219,7 +255,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-14T22:04:55+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -313,7 +349,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-11T06:44:01+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -349,7 +385,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -367,7 +403,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -385,7 +421,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -403,7 +439,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -421,7 +457,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -439,7 +475,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T02:26:21+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -642,7 +678,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-03T15:20:37+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -715,7 +751,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-30T16:22:50+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "sent"
   },
@@ -770,7 +806,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-30T04:31:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -788,7 +824,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-30T04:31:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -806,7 +842,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-30T04:31:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -842,7 +878,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-30T04:31:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -1379,7 +1415,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-21T04:19:54+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -1582,7 +1618,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-19T15:27:50+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -2170,7 +2206,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-11T03:44:39+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
@@ -2689,7 +2725,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-05T03:46:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -4610,13 +4646,12 @@
    "poster": "https://static-a.eventive.org/3f50053d20de323b5d96d37b1f084a44.jpg?w=300",
    "release_date": null,
    "tags": [
-    "SFS Somerset",
-    "SFS Spotlight"
+    "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6224,7 +6259,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6413,7 +6448,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": null
   },
@@ -6470,7 +6505,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6603,7 +6638,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6616,8 +6651,7 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1835-Poster-1793244230073",
    "release_date": null,
    "tags": [
-    "Now Showing",
-    "Ending Soon"
+    "Now Showing"
    ],
    "showing": "now",
    "on_sale": true,
@@ -6658,7 +6692,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": null
   },
@@ -6734,7 +6768,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": null
   },
@@ -6771,7 +6805,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": null
   },
