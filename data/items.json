@@ -17,8 +17,8 @@
    "last_error": null
   },
   "shaw": {
-   "consecutive_failures": 0,
-   "last_error": null
+   "consecutive_failures": 1,
+   "last_error": "from_browser: TimeoutError: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://shaw.sg/movie\", waiting until \"load\"\n"
   }
  },
  "items": [
