@@ -372,7 +372,9 @@ function render() {
     const parts = [];
     for (const [day, list] of days) parts.push(el("h2", {}, dayLabel(day)), el("div", { class: "grid" }, ...list.map(itemCard)));
     feed.replaceChildren(...(parts.length ? parts
-      : [el("p", { class: "empty" }, "Nothing new since tracking began. New listings appear here (and as alerts).")]));
+      : [el("p", { class: "empty" }, state.newDays
+        ? `Nothing new in the last ${state.newDays} days. New listings appear here (and as alerts).`
+        : "Nothing new since tracking began. New listings appear here (and as alerts).")]));
     return;
   }
 
@@ -991,11 +993,20 @@ async function main() {
   const search = document.getElementById("search");
   search.addEventListener("input", () => { state.query = search.value; render(); });
 
-  const [items, status, ratings, showtimes] = await Promise.allSettled(
-    ["data/items.json", "data/status.json", "data/ratings.json", "data/showtimes.json"].map(getJSON));
-  state.items = items.status === "fulfilled" ? items.value.items || [] : [];
+  // live.json: films listed now, new ones from the last 30 days, and their ratings (whatson/live.py).
+  // If a run didn't write it, fall back to the full history in items.json and ratings.json.
+  const [live, status, showtimes] = await Promise.allSettled(
+    ["data/live.json", "data/status.json", "data/showtimes.json"].map(getJSON));
+  if (live.status === "fulfilled") {
+    state.items = live.value.items || [];
+    state.ratings = live.value.ratings || null;
+    state.newDays = live.value.new_days;
+  } else {
+    const [items, ratings] = await Promise.allSettled(["data/items.json", "data/ratings.json"].map(getJSON));
+    state.items = items.status === "fulfilled" ? items.value.items || [] : [];
+    state.ratings = ratings.status === "fulfilled" ? ratings.value : null;
+  }
   state.status = status.status === "fulfilled" ? status.value : null;
-  state.ratings = ratings.status === "fulfilled" ? ratings.value : null;
   state.showtimes = showtimes.status === "fulfilled" ? showtimes.value : null;
   document.getElementById("checked").textContent = state.status ? `Checked ${ago(state.status.checked)}` : "Not checked yet";
   render();
