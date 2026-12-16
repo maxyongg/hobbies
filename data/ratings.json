@@ -1,9 +1,11 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
+  "afa:let-me-hear-it-barefoot-2021": "893845",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
   "afa:raja-bersiong-fanged-king-1963": "249101",
+  "afa:remembering-every-night-2023": "1073853",
   "afa:rerun-an-elephant-sitting-still": "499556",
   "afa:rerun-jonas-mekas": "130824",
   "afa:rerun-singapore-dreaming": "73650",
@@ -14,9 +16,11 @@
   "afa:sgiff-2026-macho-dancer-1988": "170924",
   "afa:sgiff-2026-my-name-aint-suzie-1985": "187021",
   "afa:sultan-mahmood-mangkat-di-julang-the-passing-of-sultan-mahmood-1961": "286237",
+  "afa:the-cockpit-2015": "612385",
   "filmhouse:108": "129",
   "filmhouse:127": "1370096",
   "filmhouse:144": "950028",
+  "filmhouse:158": "884692",
   "filmhouse:168": "76",
   "filmhouse:180": "965150",
   "filmhouse:182": "976893",
@@ -220,6 +224,7 @@
   "sfs:6b079f646c4d53f7fd2edf65": "1630206",
   "sfs:6b0e2cc31cdd8b116551eb99": "575089",
   "sfs:6b1febe28512314d53250a4e": "1088548",
+  "sfs:6b21f172007344e44c9955b5": "535",
   "shaw:1062": "1084728",
   "shaw:1347": "1425859",
   "shaw:1363": "1117898",
@@ -878,6 +883,15 @@
    "letterboxd": 3.6,
    "letterboxd_url": "https://letterboxd.com/film/one-second-2020/"
   },
+  "612385": {
+   "title": "THE COCKPIT",
+   "year": 2015,
+   "imdb_id": "tt4697724",
+   "runtime": 64,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "615121": {
    "title": "The Thomas Crown Affair",
    "year": 2027,
@@ -980,7 +994,7 @@
    "title": "Wildwood",
    "year": 2026,
    "imdb_id": "tt2056785",
-   "imdb": 8.5,
+   "imdb": 8.4,
    "letterboxd": 4.4,
    "letterboxd_url": "https://letterboxd.com/film/wildwood-2026/",
    "runtime": 132
@@ -1020,6 +1034,15 @@
    "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/we-are-all-strangers/",
    "runtime": 157
+  },
+  "893845": {
+   "title": "Let Me Hear It Barefoot",
+   "year": 2021,
+   "imdb_id": "tt15371196",
+   "runtime": 127,
+   "imdb": 6.4,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "927547": {
    "title": "All We Imagine as Light",
@@ -1091,6 +1114,15 @@
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/9-temples-to-heaven/"
   },
+  "1073853": {
+   "title": "Remembering Every Night",
+   "year": 2024,
+   "imdb_id": "tt26255928",
+   "runtime": 116,
+   "imdb": 6.1,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1078446": {
    "title": "Violent Night 2",
    "year": 2026,
@@ -1130,7 +1162,7 @@
    "title": "Bitter Christmas",
    "year": 2026,
    "imdb_id": "tt28088049",
-   "imdb": 6.3,
+   "imdb": 6.2,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/bitter-christmas/",
    "runtime": 111
@@ -1810,7 +1842,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": 8.3,
+   "imdb": 8.2,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1864,7 +1896,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 9.0,
+   "imdb": 9.1,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -2218,7 +2250,7 @@
    "year": 2026,
    "imdb_id": "tt10098420",
    "runtime": 129,
-   "imdb": 7.3,
+   "imdb": 7.2,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/drummer-boy/"
   },
@@ -2449,7 +2481,7 @@
   },
   "bts world tour arirang in jakarta live viewing": {
    "tmdb": null,
-   "checked": "2026-12-08"
+   "checked": "2026-12-15"
   },
   "bts world tour arirang in kaohsiung live viewing": {
    "tmdb": null,
@@ -2859,6 +2891,10 @@
    "tmdb": 1241803,
    "checked": "2026-11-30"
   },
+  "let me hear it barefoot": {
+   "tmdb": 893845,
+   "checked": "2026-12-15"
+  },
   "little women": {
    "tmdb": 331482,
    "checked": "2026-11-19"
@@ -3083,6 +3119,10 @@
    "tmdb": 1710024,
    "checked": "2026-11-19"
   },
+  "remembering every night": {
+   "tmdb": 1073853,
+   "checked": "2026-12-15"
+  },
   "rerun december 2026": {
    "tmdb": null,
    "checked": "2026-11-28"
@@ -3215,6 +3255,10 @@
    "tmdb": 902,
    "checked": "2026-10-30"
   },
+  "the cockpit": {
+   "tmdb": 612385,
+   "checked": "2026-12-15"
+  },
   "the colour of pomegranates": {
    "tmdb": 26302,
    "checked": "2026-11-14"
@@ -3327,6 +3371,10 @@
    "tmdb": 759524,
    "checked": "2026-11-28"
   },
+  "the storytellers": {
+   "tmdb": null,
+   "checked": "2026-12-15"
+  },
   "the thomas crown affair": {
    "tmdb": 615121,
    "checked": "2026-10-30"
@@ -3354,6 +3402,10 @@
   "three girls walk into a bar": {
    "tmdb": 1196901,
    "checked": "2026-11-06"
+  },
+  "tochka masterclass with hwang young chang": {
+   "tmdb": null,
+   "checked": "2026-12-15"
   },
   "tokyo ga": {
    "tmdb": 76406,

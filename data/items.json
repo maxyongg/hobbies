@@ -17,11 +17,158 @@
    "last_error": null
   },
   "shaw": {
-   "consecutive_failures": 0,
-   "last_error": null
+   "consecutive_failures": 1,
+   "last_error": "from_browser: TimeoutError: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://shaw.sg/movie\", waiting until \"load\"\n"
   }
  },
  "items": [
+  {
+   "source": "sfs",
+   "id": "6a55e51528cb17b5dee41f72",
+   "title": "The Fellow Who Rejected College",
+   "url": "https://events.singaporefilmsociety.com/films/6a55e51528cb17b5dee41f72",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/cfa28b54bd8ce6c693def294eae0d401.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-16T16:34:03+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "sfs",
+   "id": "6b21f172007344e44c9955b5",
+   "title": "Flashdance",
+   "url": "https://events.singaporefilmsociety.com/films/6b21f172007344e44c9955b5",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/981a883d04f5d6c20e5da7118739256d.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Spotlight"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-16T16:34:03+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "afa",
+   "id": "let-me-hear-it-barefoot-2021",
+   "title": "Let Me Hear It Barefoot (2021, Riho Kudo)",
+   "url": "https://asianfilmarchive.org/event-calendar/let-me-hear-it-barefoot-2021/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/let-me-hear-it-barefoot.jpg",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Everyday soundscapes"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-15T21:56:33+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "afa",
+   "id": "remembering-every-night-2023",
+   "title": "Remembering Every Night (2023, Yui Kiyohara)",
+   "url": "https://asianfilmarchive.org/event-calendar/remembering-every-night-2023/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/Remembering-Every-Night_still1.jpg",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Everyday soundscapes"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-15T21:56:33+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "afa",
+   "id": "the-cockpit-2015",
+   "title": "The Cockpit (2015)",
+   "url": "https://asianfilmarchive.org/event-calendar/the-cockpit-2015/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/THECOCKPIT_still1.png",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Everyday soundscapes"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-15T21:56:33+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "afa",
+   "id": "the-storytellers-2013",
+   "title": "The Storytellers (2013, Ko Sakai, Ryusuke Hamaguchi)",
+   "url": "https://asianfilmarchive.org/event-calendar/the-storytellers-2013/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/storytellers-1.jpg",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Everyday soundscapes"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-15T21:56:33+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "afa",
+   "id": "tochka-2009",
+   "title": "Tochka (2009, Hiroyuki Matsumura) + masterclass with Hwang Young-chang",
+   "url": "https://asianfilmarchive.org/event-calendar/tochka-2009/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/TOCHKA.jpg",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Everyday soundscapes"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-15T21:56:33+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "filmhouse",
+   "id": "158",
+   "title": "We Are All Strangers",
+   "url": "https://filmhouse.sg/film/158/we-are-all-strangers",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/SY8jBcD9yU15LbUJ6ku6aTi6E0OVzCC8QOTo2tdReqo.jpg",
+   "release_date": null,
+   "tags": [],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-15T21:56:33+08:00",
+   "listed": false,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
   {
    "source": "sfs",
    "id": "6b1febe28512314d53250a4e",
@@ -54,7 +201,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-14T22:04:55+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -72,7 +219,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-14T22:04:55+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -362,7 +509,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-04T15:56:10+08:00",
    "listed": true,
@@ -381,7 +528,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-04T15:56:10+08:00",
    "listed": true,
@@ -510,7 +657,7 @@
    "tags": [
     "Japanese"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-03T15:20:37+08:00",
    "listed": true,
@@ -599,9 +746,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2118-Poster-1795682249012",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-30T16:22:50+08:00",
    "listed": false,
@@ -766,7 +913,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-27T16:33:37+08:00",
    "listed": true,
@@ -900,7 +1047,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "sent"
   },
@@ -936,7 +1083,7 @@
    "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "sent"
   },
@@ -1343,7 +1490,7 @@
    "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-11-20T15:16:30+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2578,7 +2725,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-05T03:46:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2802,7 +2949,7 @@
    "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-11-03T22:15:30+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2950,7 +3097,7 @@
    "title": "Minotaur",
    "url": "https://filmhouse.sg/film/239/minotaur",
    "type": "film",
-   "poster": "https://cdn.taposapp.com/poster/600x900/-fpsCBItj1ugevHdkajlQa9MJQKKB_PmZwjbmSXX7Eg.jpg",
+   "poster": "https://cdn.taposapp.com/poster/600x900/GhCVy8Ux9Fi8kxXumtdXyghH_y6xA95r30fWte0DTEY.jpg",
    "release_date": null,
    "tags": [],
    "showing": "now",
@@ -4499,13 +4646,12 @@
    "poster": "https://static-a.eventive.org/3f50053d20de323b5d96d37b1f084a44.jpg?w=300",
    "release_date": null,
    "tags": [
-    "SFS Somerset",
-    "SFS Spotlight"
+    "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -5662,7 +5808,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6075,7 +6221,7 @@
    "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "sent"
   },
@@ -6113,7 +6259,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6359,7 +6505,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6492,7 +6638,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6505,12 +6651,12 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1835-Poster-1793244230073",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6884,7 +7030,7 @@
    "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },

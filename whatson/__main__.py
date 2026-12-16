@@ -11,7 +11,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import notify, ratings, runner
+from . import live, notify, ratings, runner
 from .http import Http
 from .sources import SOURCES
 from .store import Store
@@ -48,6 +48,8 @@ def main(argv=None) -> int:
                         showtimes_path=args.data.with_name("showtimes.json"),
                         enrich=lambda s: ratings.update(s, http, args.data.with_name("ratings.json"),
                                                         dry_run=args.dry_run))
+    if not args.dry_run:
+        live.write(args.data.with_name("live.json"), store, args.data.with_name("ratings.json"), status["checked"])
     # Non-zero only if every source failed, so one flaky site doesn't fail the workflow.
     return 0 if any(s["ok"] for s in status["sources"].values()) else 1
 
