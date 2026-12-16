@@ -98,6 +98,11 @@ a { color: inherit; }
 /* Film grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
 h2 + .grid { margin-top: 0; }
+/* iPhone Duo unfolded (about 626pt portrait, 890pt landscape) and small tablets: an even number of
+   columns, so no poster sits on the fold (Apple's guidance for the Duo). Wider screens fill freely. */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
   display: flex; flex-direction: column;
