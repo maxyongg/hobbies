@@ -19,7 +19,7 @@ App name: **cinema** (renamed from whats-on-sg on 2026-10-29). The Python packag
 
 1. **Hosting/scheduler:** GitHub Actions cron (every 6 h) runs the scrapers, commits `data/items.json`, deploys `site/` to GitHub Pages.
 2. **Alerts:** ntfy.sh push (topic in repo secret `NTFY_TOPIC`), plus an iOS widget reading the Pages JSON.
-3. **Widget:** a Claude-app Home Screen widget, artifact "Cinema" (https://claude.ai/artifact/MnwWgDf5VnpeHGgWiEJ5tK), made 2026-12-15; it replaced the Scriptable script, whose code was removed on 2026-12-16 (Max asked). `widget/claude/` mirrors it; the artifact is the live copy; change it only with the iphone-widget-builder skill.
+3. **Widget:** a Claude-app Home Screen widget, artifact "Cinema" (https://claude.ai/artifact/MnwWgDf5VnpeHGgWiEJ5tK), made 2026-12-15; it replaced the Scriptable script, whose code was removed on 2026-12-16 (Max asked). `widget/claude/` mirrors it; the artifact is the live copy; change it only with the iphone-widget-builder skill. Taps (2026-12-16, Max asked): a film opens its page at the cinema; everything else (head line, count, day bars, week tally, empty state) opens the cinema site instead of the Claude app. The refresh button still refreshes, and Lock Screen widgets still open Claude (they take no links).
 4. **Language:** Python (requests + BeautifulSoup; Playwright for Shaw).
 5. **Shaw scope:** alert on every new title.
 6. **Web app (2026-10-29):** tabs Now showing / Coming soon / New. One card per film, merged across cinemas by normalised title (in `site/app.js`), with a link per cinema for times and booking.
@@ -68,6 +68,7 @@ Behaviour: "new" = `(source, id)` never seen. First successful fetch of a source
 
 ## Next steps
 
+1. Ask Max whether tapping the Cinema widget now opens the site (small: the whole film opens its cinema page).
 1. Ask Max whether the Cinema widget still shows films after the switch to `live.json` (he may need to tap Allow on its card in the Claude app).
 1. Fitness repo privacy: Max chose to keep it public for now (2026-12-16) and asked for a non-GitHub-Pages option later (suggested: Cloudflare Pages from a private repo, behind Cloudflare Access).
 1. Ask Max to add a ticket again on his iPhone with the rebuilt page (day/time wheels, swipe back to cancel, attaching a screenshot), plus "Add to calendar" (does iOS offer to add the .ics?) and Back up. Suggest he uses the site from one place (a Home Screen web app has its own storage, separate from Safari) and backs up now and then.

@@ -2,6 +2,7 @@
 // Data: github.com/maxyongg/hobbies, published by its GitHub Action about twice a day as data/live.json on the
 // cinema site (films listed now and new ones from the last 30 days, with their ratings). Replaces the old Scriptable widget.
 // Look: a printed programme on cobalt. Each film leads with its cinema tag; the tags of the newest day's films are yellow.
+// Taps: a film opens its page at the cinema; the rest of the widget opens the cinema site (not the Claude app).
 const SITE = "https://maxyongg.github.io/hobbies/";
 const DATA = SITE + "data/live.json";
 const CINEMAS = { filmhouse: "Filmhouse", shaw: "Shaw", afa: "AFA" };   // the cinemas that send alerts
@@ -46,6 +47,7 @@ const hm = m => [Math.floor(m / 60) ? Math.floor(m / 60) + "h" : "", m % 60 ? (m
 const one = (v, locale) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
 const plain = s => s.split(/\s+[(\[]/)[0].trim() || s;   // "The Cockpit (2015)" -> "The Cockpit": small and medium, large shows it all
 const marks = (f, locale) => [f.imdb && "IMDb " + one(f.imdb, locale), f.lb && "LB " + one(f.lb, locale)].filter(Boolean).join(" · ");   // "IMDb 8.4 · LB 4.4"
+const site = (...kids) => Link(SITE, ...kids);   // what is not a film opens the cinema site
 
 // The days: new films on each of the last 7 days (the last is today), by cinema, and the newest day that had any.
 const week = ctx => {
@@ -69,9 +71,9 @@ const bars = (ctx, wk, w, h) => { const most = Math.max(1, ...wk.days), bw = 12,
 
 // Rows. small: 1 film a page, its title, then tag and state. medium: 3 a page, 1 line each. large and up: the whole title, then tag, state, runtime and ratings.
 const smallRow = (ctx, wk, f, h) => { const name = plain(f.title), lines = s => Math.floor((h - 18) / (s * 1.2)), size = [17, 15, 13].find(s => need(name.length, 122, s) <= lines(s)) || 13;
-  return VStack({ align: "leading", spacing: 0, height: h, maxWidth: "infinity" },
+  return Link(f.url, VStack({ align: "leading", spacing: 0, height: h, maxWidth: "infinity" },
     t(name, size, "semibold", { lineLimit: lines(size), lineGap: 0, ...LEFT }), Spacer({ minLength: 2 }),
-    HStack({ spacing: 6, height: 16 }, tag(f, fresh(ctx, wk, f)), state(f))); };
+    HStack({ spacing: 6, height: 16 }, tag(f, fresh(ctx, wk, f)), state(f)))); };
 const midRow = (ctx, wk, f, h) => Link(f.url, HStack({ spacing: 7, height: h, maxWidth: "infinity" },
   tag(f, fresh(ctx, wk, f), { width: 42, textAlign: "leading", frameAlign: "leading" }), t(plain(f.title), 13, "semibold", LEFT), state(f)));
 const bigRow = (ctx, wk, f, h) => { const r = marks(f, ctx.locale), on = fresh(ctx, wk, f), d = dayOf(ctx.now, ctx.timeZone) - dayOf(f.at, ctx.timeZone);
@@ -107,23 +109,23 @@ widget = {
   render(ctx) {
     const f = ctx.family, H = ctx.height, films = ctx.state.films || [], wk = week(ctx);
     const base = { ...root, spacing: 0, align: "leading" };
-    if (!films.length) return VStack(base, Icon("film-slate", { font: 40, style: "duotone", color: ink, fill: accent, label: "Cinema" }), Spacer(),
-      t(ctx.loadError ? "No films now" : "Loading films", f === "small" ? 17 : 20, "semibold", { lineLimit: 2, ...LEFT }), t("Filmhouse, Shaw and AFA", 13, "regular", { color: gray, lineLimit: 2, padding: { top: 4 }, ...LEFT }));
-    const n = wk.head < 0 ? 0 : wk.days[wk.head], again = round("arrow-clockwise", "Refresh", "refresh", {}, { frameAlign: "trailing" });
+    if (!films.length) return VStack(base, site(VStack({ align: "leading", spacing: 0, ...FULL }, Icon("film-slate", { font: 40, style: "duotone", color: ink, fill: accent, label: "Cinema" }), Spacer(),
+      t(ctx.loadError ? "No films now" : "Loading films", f === "small" ? 17 : 20, "semibold", { lineLimit: 2, ...LEFT }), t("Filmhouse, Shaw and AFA", 13, "regular", { color: gray, lineLimit: 2, padding: { top: 4 }, ...LEFT }))));
+    const n = wk.head < 0 ? 0 : wk.days[wk.head];
     if (f === "small") return VStack({ ...base, padding: { horizontal: 4 } }, List({ id: "films", spacing: 0 },
-      Header({ height: 32 }, t(n ? n + (wk.head === 6 ? " today" : " new") : "Latest", 15, "semibold", LEFT)), films.map(x => smallRow(ctx, wk, x, H - 64))));
+      Header({ height: 32 }, site(t(n ? n + (wk.head === 6 ? " today" : " new") : "Latest", 15, "semibold", { height: 32, ...LEFT }))), films.map(x => smallRow(ctx, wk, x, H - 64))));
     if (f === "medium") return ZStack({ ...base, padding: { horizontal: 4 }, align: "topTrailing" }, List({ id: "films", spacing: 0 },
-      Header({ height: 32, padding: { trailing: 32 } }, t(n ? n + " new " + headWord(ctx, wk) : "Latest films", 15, "semibold", { minScale: 0.8, ...LEFT })),
-      films.map(x => midRow(ctx, wk, x, (H - 64) / 3))), again);
+      Header({ height: 32, padding: { trailing: 32 } }, site(t(n ? n + " new " + headWord(ctx, wk) : "Latest films", 15, "semibold", { minScale: 0.8, height: 32, ...LEFT }))),
+      films.map(x => midRow(ctx, wk, x, (H - 64) / 3))), round("arrow-clockwise", "Refresh", "refresh", {}, { frameAlign: "trailing" }));
     // large and extraLarge: the newest day's count beside the week's 7 bars, extraLarge adds the week by cinema, then the films.
     const xl = f === "extraLarge", rest = H - 40 - 54 - 12 - 24 - (xl ? 54 : 0), rows = Math.max(1, Math.floor(rest / (xl ? 70 : 56))), h = Math.floor(rest / rows);
-    const tally = HStack({ spacing: 8, padding: { top: 16 } }, [["This week", count(wk.total, "film")], ...Object.keys(CINEMAS).map(c => [CINEMAS[c], wk.by[c] + " new"])].map(([label, value]) =>
-      VStack({ align: "leading", spacing: 4, maxWidth: "infinity", frameAlign: "leading" }, t(label, 13, "regular", { color: gray }), t(value, 15, "semibold", { contentTransition: "numericText" }))));
+    const tally = site(HStack({ spacing: 8, padding: { top: 16 } }, [["This week", count(wk.total, "film")], ...Object.keys(CINEMAS).map(c => [CINEMAS[c], wk.by[c] + " new"])].map(([label, value]) =>
+      VStack({ align: "leading", spacing: 4, maxWidth: "infinity", frameAlign: "leading" }, t(label, 13, "regular", { color: gray }), t(value, 15, "semibold", { contentTransition: "numericText" })))));
     return VStack(base,
       HStack({ align: "top", spacing: 12, height: 54 },
-        VStack({ align: "leading", spacing: 2, ...LEFT }, t(n ? "New " + headWord(ctx, wk) : "This week", 15, "regular", { color: gray }),
+        site(HStack({ align: "top", spacing: 12, maxWidth: "infinity" }, VStack({ align: "leading", spacing: 2, ...LEFT }, t(n ? "New " + headWord(ctx, wk) : "This week", 15, "regular", { color: gray }),
           t(count(n, "film"), 28, "bold", { contentTransition: "numericText", accentable: true })),
-        bars(ctx, wk, 130, 30), round("arrow-clockwise", "Refresh", "refresh", {}, { frameAlign: "topTrailing" })),
+          bars(ctx, wk, 130, 30))), round("arrow-clockwise", "Refresh", "refresh", {}, { frameAlign: "topTrailing" })),
       xl ? tally : null,
       VStack({ padding: { top: 12 }, ...FULL }, List({ id: "films", spacing: 0 }, films.map(x => bigRow(ctx, wk, x, h)))));
   },
