@@ -1,8 +1,8 @@
 {
- "skill": "c088a724.7f2a8feb",
+ "skill": "c088a724.b762fa52",
  "harness": "1.1",
  "name": "Cinema",
- "prompt": "update and improve the widget to work through claude natively and delete the scriptable widget. The widget it replaces showed the newest films listed at Filmhouse, Shaw and the Asian Film Archive (Singapore) from the cinema app's data (github.com/maxyongg/hobbies), with cinema, runtime and IMDb and Letterboxd ratings, each film opening its page. Count new films per day, not per week. Medium shows more films at once (4 if possible, titles may be shortened) with the additional info (cinema, status). A completely different design. Read the smaller live.json from the cinema site instead of items.json and ratings.json.",
+ "prompt": "update and improve the widget to work through claude natively and delete the scriptable widget. The widget it replaces showed the newest films listed at Filmhouse, Shaw and the Asian Film Archive (Singapore) from the cinema app's data (github.com/maxyongg/hobbies), with cinema, runtime and IMDb and Letterboxd ratings, each film opening its page. Count new films per day, not per week. Medium shows more films at once (4 if possible, titles may be shortened) with the additional info (cinema, status). A completely different design. Read the smaller live.json from the cinema site instead of items.json and ratings.json. Make it so that the widget opens the website on press instead of the Claude app.",
  "look": {
   "level": 3,
   "style": "Programme sheet",
