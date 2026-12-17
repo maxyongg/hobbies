@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:let-me-hear-it-barefoot-2021": "893845",
@@ -72,6 +72,7 @@
   "filmhouse:271": "1156189",
   "filmhouse:272": "795811",
   "filmhouse:273": "1156125",
+  "filmhouse:275": "957457",
   "filmhouse:85": "313369",
   "gv:1332": "1117898",
   "gv:1392": "1248832",
@@ -1063,6 +1064,15 @@
    "letterboxd_url": "https://letterboxd.com/film/the-invite-2026/",
    "runtime": 107
   },
+  "957457": {
+   "title": "Moonage Daydream",
+   "year": 2022,
+   "imdb_id": "tt9883832",
+   "runtime": 135,
+   "imdb": 7.6,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "965150": {
    "title": "Aftersun",
    "year": 2022,
@@ -1244,7 +1254,7 @@
    "title": "Dune: Part Three",
    "year": 2026,
    "imdb_id": "tt31378509",
-   "imdb": null,
+   "imdb": 8.0,
    "letterboxd": 4.0,
    "letterboxd_url": "https://letterboxd.com/film/dune-part-three/",
    "runtime": 150
@@ -1568,7 +1578,7 @@
    "title": "Victorian Psycho",
    "year": 2026,
    "imdb_id": "tt34374553",
-   "imdb": 6.3,
+   "imdb": 6.2,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/victorian-psycho/",
    "runtime": 102
@@ -1852,7 +1862,7 @@
    "year": 2026,
    "imdb_id": "tt27610832",
    "runtime": 152,
-   "imdb": 8.2,
+   "imdb": 8.1,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/maatrubhumi-may-war-rest-in-peace/"
   },
@@ -1906,7 +1916,7 @@
    "year": 2026,
    "imdb_id": "tt38840418",
    "runtime": 150,
-   "imdb": 9.1,
+   "imdb": 9.0,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
@@ -2451,7 +2461,7 @@
   },
   "avengers endgame x doomsday marathon": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "bachelor party deux": {
    "tmdb": 1533928,
@@ -2611,11 +2621,11 @@
   },
   "deluxe dine in set dune part three": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "deluxe dine in set marvel studios avengers doomsday": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "demon agent": {
    "tmdb": 1630030,
@@ -2711,7 +2721,7 @@
   },
   "family day the angry birds movie 3": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "fatherland": {
    "tmdb": 1437696,
@@ -2767,19 +2777,19 @@
   },
   "gold class dining set dune part three": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "gold class dining set marvel studios avengers doomsday": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "gold class festive set dune part three": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "gold class festive set marvel studios avengers doomsday": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "gunmaaster g9": {
    "tmdb": 1510775,
@@ -2960,6 +2970,10 @@
   "mookuthi amman 2 mahasakthi": {
    "tmdb": null,
    "checked": "2026-12-01"
+  },
+  "moonage daydream": {
+   "tmdb": 957457,
+   "checked": "2026-12-18"
   },
   "moonlight": {
    "tmdb": 376867,
@@ -3183,7 +3197,7 @@
   },
   "shaw silver screen supper club when harry met sally countdown": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "singapore dreaming": {
    "tmdb": 73650,
@@ -3287,7 +3301,7 @@
   },
   "the fellow who rejected college": {
    "tmdb": null,
-   "checked": "2026-12-11"
+   "checked": "2026-12-18"
   },
   "the further mis adventures of cliff booth": {
    "tmdb": 1457866,
