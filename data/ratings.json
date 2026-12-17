@@ -58,6 +58,7 @@
   "filmhouse:247": "747509",
   "filmhouse:248": "1366",
   "filmhouse:249": "15283",
+  "filmhouse:252": "975511",
   "filmhouse:253": "120",
   "filmhouse:254": "4977",
   "filmhouse:255": "11948",
@@ -1078,6 +1079,15 @@
    "letterboxd": 4.0,
    "letterboxd_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
    "runtime": 145
+  },
+  "975511": {
+   "title": "The Return",
+   "year": 2024,
+   "imdb_id": "tt19861162",
+   "runtime": 116,
+   "imdb": 6.3,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "976893": {
    "title": "Perfect Days",
@@ -3342,6 +3352,10 @@
   "the phantom of the opera": {
    "tmdb": 1430841,
    "checked": "2026-11-30"
+  },
+  "the return": {
+   "tmdb": 975511,
+   "checked": "2026-12-17"
   },
   "the rocky horror picture show": {
    "tmdb": 36685,

@@ -23,6 +23,22 @@
  },
  "items": [
   {
+   "source": "filmhouse",
+   "id": "252",
+   "title": "The Return",
+   "url": "https://filmhouse.sg/film/252/the-return",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/WTt7l4RRtI0WPNAdJbQw1aut53fI_G4wdMNEJf1p6xk.jpg",
+   "release_date": null,
+   "tags": [],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-17T21:05:15+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
    "source": "sfs",
    "id": "6a55e51528cb17b5dee41f72",
    "title": "The Fellow Who Rejected College",
@@ -3084,7 +3100,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-30T13:49:59+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
