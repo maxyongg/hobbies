@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:let-me-hear-it-barefoot-2021": "893845",
@@ -1193,7 +1193,7 @@
    "title": "Avengers: Doomsday",
    "year": 2026,
    "imdb_id": "tt21357150",
-   "imdb": null,
+   "imdb": 7.0,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/avengers-doomsday/",
    "runtime": 165
@@ -1345,7 +1345,7 @@
    "title": "Dune: Part Three",
    "year": 2026,
    "imdb_id": "tt31378509",
-   "imdb": 8.0,
+   "imdb": 7.9,
    "letterboxd": 4.0,
    "letterboxd_url": "https://letterboxd.com/film/dune-part-three/",
    "runtime": 150
@@ -1669,7 +1669,7 @@
    "title": "Victorian Psycho",
    "year": 2026,
    "imdb_id": "tt34374553",
-   "imdb": 6.2,
+   "imdb": 6.1,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/victorian-psycho/",
    "runtime": 102
@@ -1739,7 +1739,7 @@
    "title": "Fjord",
    "year": 2026,
    "imdb_id": "tt35410859",
-   "imdb": 7.5,
+   "imdb": 7.4,
    "letterboxd": 3.7,
    "letterboxd_url": "https://letterboxd.com/film/fjord-2026/",
    "runtime": 147
@@ -1776,7 +1776,7 @@
    "year": 2026,
    "imdb_id": "tt34491649",
    "runtime": 115,
-   "imdb": 6.0,
+   "imdb": 5.9,
    "letterboxd": 2.5,
    "letterboxd_url": "https://letterboxd.com/film/zero-ad-the-birth-of-christ/"
   },
