@@ -28,7 +28,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     /// Firebase has its address for this iPhone (at every launch, and when it changes).
     nonisolated func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard fcmToken != nil else { return }
-        Task { @MainActor in AppModel.shared.notifications.syncTopics() }
+        Task { @MainActor in
+            Push.ready = true
+            AppModel.shared.notifications.syncTopics()
+        }
     }
 
     /// The scheduled run has published new listings: look at them for Want to See.

@@ -30,8 +30,8 @@ enum Push {
     static var available: Bool { FirebaseApp.app() != nil }
 
     /// Whether Firebase has its own address for this iPhone, which comes after Apple's
-    /// (AppDelegate); topics can only be changed from then on.
-    static var ready: Bool { available && Messaging.messaging().fcmToken != nil }
+    /// (AppDelegate's MessagingDelegate sets it); topics can only be changed from then on.
+    static var ready = false
 
     static func set(_ topic: String, on: Bool) {
         guard ready else { return }
