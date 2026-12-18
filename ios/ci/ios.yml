@@ -41,7 +41,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref || github.ref }}
 
@@ -54,9 +54,19 @@ jobs:
       - name: Test
         run: |
           set -o pipefail
-          xcodebuild test -project Cinema.xcodeproj -scheme Cinema \
-            -destination 'platform=iOS Simulator,name=iPhone 17' \
+          # Any iPhone simulator this Mac has (some runners come without the one we'd name).
+          udid=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[]
+            | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid // empty' || true)
+          if [ -z "$udid" ]; then
+            echo "::warning::No iPhone simulator on this runner: the tests were compiled but not run."
+            xcodebuild build-for-testing -project Cinema.xcodeproj -scheme Cinema \
+              -destination 'generic/platform=iOS Simulator' -quiet
+            exit 0
+          fi
+          xcodebuild test -project Cinema.xcodeproj -scheme Cinema -destination "id=$udid" \
             -resultBundlePath "$RUNNER_TEMP/tests.xcresult" -quiet
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" --compact \
+            | jq -r '"Tests: \(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped"' | tee -a "$GITHUB_STEP_SUMMARY" || true
 
       - name: Archive and upload to TestFlight
         if: env.ASC_KEY_ID != '' && (github.event_name != 'workflow_dispatch' || inputs.upload)
