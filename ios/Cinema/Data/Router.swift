@@ -11,6 +11,8 @@ final class Router {
     var request: OpenRequest?
     /// Tickets to show the saved e-ticket of, once their page is open.
     var eticket: String?
+    /// A tapped notification's link, for RootView to open (AppModel.open).
+    var link: URL?
 }
 
 /// cinema://open?tab=new&film=<key>, …?tab=tickets&ticket=<id>&eticket=1 (see DeepLink).

@@ -3,36 +3,36 @@ import WidgetKit
 
 @main
 struct CinemaApp: App {
-    @State private var catalog = Catalog()
-    @State private var personal: Personal
-    @State private var router = Router()
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    private let model = AppModel.shared
     @Environment(\.scenePhase) private var scenePhase
-
-    init() {
-        // Room for posters, so scrolling back doesn't fetch them again.
-        URLCache.shared = URLCache(memoryCapacity: 32 << 20, diskCapacity: 256 << 20)
-        // Lists from 1.0/1.1 move to where the widget can read them, before they're opened.
-        Storage.moveOldLists()
-        _personal = State(initialValue: Personal())
-    }
 
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environment(catalog)
-                .environment(personal)
-                .environment(router)
+                .environment(model.catalog)
+                .environment(model.personal)
+                .environment(model.router)
+                .environment(model.notifications)
                 .task {
-                    catalog.loadCache()
-                    await catalog.refresh()
+                    await model.catalog.refresh()
+                    await model.notifications.askIfUndecided()
                 }
                 // The widget shows the same listings and lists: redraw it when they change.
-                .onChange(of: catalog.lastRefresh) { WidgetCenter.shared.reloadAllTimelines() }
-                .onChange(of: personal.tickets) { WidgetCenter.shared.reloadAllTimelines() }
-                .onChange(of: personal.want) { WidgetCenter.shared.reloadAllTimelines() }
+                // New listings: anything new for Want to See?
+                .onChange(of: model.catalog.lastRefresh) {
+                    WidgetCenter.shared.reloadAllTimelines()
+                    Task { await model.checkWant() }
+                }
+                .onChange(of: model.personal.tickets) { WidgetCenter.shared.reloadAllTimelines() }
+                .onChange(of: model.personal.want) { WidgetCenter.shared.reloadAllTimelines() }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await catalog.refreshIfStale() } }
+            if phase == .active { Task { await model.catalog.refreshIfStale() } }
+            if phase == .background { model.scheduleRefresh() }
+        }
+        .backgroundTask(.appRefresh(AppModel.refreshTask)) {
+            await AppModel.backgroundRefresh()
         }
     }
 }
@@ -71,10 +71,11 @@ struct RootView: View {
         .minimizingTabBar()
         .onOpenURL { url in
             // From the widget: switch tab; that tab's SplitTab opens the film or tickets.
-            guard let request = OpenRequest(url: url) else { return }
-            tab = request.tab
-            router.request = request
+            if OpenRequest(url: url) != nil { open(url) }
         }
+        // From a notification (AppModel.open): a film, a tab, or a web page.
+        .onChange(of: router.link) { openLink() }
+        .onAppear { openLink() }
         .sheet(item: $router.editor) { draft in
             TicketEditor(draft: draft)
         }
@@ -83,6 +84,23 @@ struct RootView: View {
         } message: {
             Text(personal.saveError ?? "")
         }
+    }
+}
+
+extension RootView {
+    private func openLink() {
+        guard let url = router.link else { return }
+        router.link = nil
+        open(url)
+    }
+
+    private func open(_ url: URL) {
+        guard let request = OpenRequest(url: url) else {
+            Browser.open(url)
+            return
+        }
+        tab = request.tab
+        router.request = request
     }
 }
 

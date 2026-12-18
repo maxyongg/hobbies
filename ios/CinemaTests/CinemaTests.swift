@@ -221,3 +221,83 @@ final class FlowLayoutTests: XCTestCase {
         XCTAssertEqual(flow.arrange(sizes: tags, width: 100).frames[1].origin, CGPoint(x: 0, y: 24))
     }
 }
+
+/// Want to See notifications: news only, once, and never for a film's first sighting.
+@MainActor
+final class WantWatchTests: XCTestCase {
+    func testWhatCountsAsNews() {
+        let names = ["filmhouse": "Filmhouse", "shaw": "Shaw"]
+        var new = WantWatch.Seen(cinemas: ["shaw", "filmhouse"], now: ["shaw"], onSale: ["filmhouse"])
+        new.screenings = ["filmhouse|2099-01-02T21:15", "filmhouse|2099-01-03T13:30", "filmhouse|2099-01-04T13:30",
+                          "filmhouse|2099-01-05T13:30", "filmhouse|2001-01-01T10:00"]
+        let lines = WantWatch.lines(old: WantWatch.Seen(), new: new, names: names, now: "2026-12-18T12:00")
+        XCTAssertEqual(lines.count, 4)
+        XCTAssertEqual(lines[0], "Now showing at Shaw")
+        XCTAssertEqual(lines[1], "Coming soon to Filmhouse")
+        XCTAssertEqual(lines[2], "Tickets on sale at Filmhouse")
+        XCTAssertTrue(lines[3].hasPrefix("4 new screenings: "), lines[3])  // the past one doesn't count
+        XCTAssertTrue(lines[3].hasSuffix(" and 1 more"), lines[3])
+        XCTAssertEqual(WantWatch.lines(old: new, new: new, names: names, now: "2026-12-18T12:00"), [])
+    }
+
+    func testWhatIsKept() {
+        let old = WantWatch.Seen(cinemas: ["filmhouse"], now: ["filmhouse"], onSale: [],
+                                 screenings: ["filmhouse|2099-01-02T21:15", "filmhouse|2001-01-01T10:00"])
+        // A run without Filmhouse's times (its check failed) forgets nothing.
+        let kept = WantWatch.merge(old, WantWatch.Seen(cinemas: ["filmhouse"], now: ["filmhouse"]), now: "2026-12-18T12:00")
+        XCTAssertEqual(kept.screenings, ["filmhouse|2099-01-02T21:15"])
+        XCTAssertEqual(kept.now, ["filmhouse"])
+        // No cinema lists it any more: its return will be news.
+        XCTAssertEqual(WantWatch.merge(old, WantWatch.Seen(), now: "2026-12-18T12:00").cinemas, [])
+    }
+
+    func testNotifiesOnceAndNeverOnFirstSight() throws {
+        let folder = try tempFolder()
+        let file = folder.appending(path: "watch.json")
+        let catalog = Catalog(cacheFolder: folder)
+        XCTAssertTrue(catalog.ingest("live.json", try fixture("live-sample")))
+        XCTAssertTrue(catalog.ingest("showtimes.json", try fixture("showtimes-sample")))
+        catalog.rebuild()
+        let matrix = try XCTUnwrap(catalog.films.first { $0.rating?.tmdbID == "603" })
+        let personal = Personal(folder: folder)
+        personal.toggleWant(matrix.key, matrix.snapshot)
+
+        XCTAssertEqual(WantWatch.check(catalog: catalog, personal: personal, file: file, now: "2026-12-18T12:00"), [],
+                       "first sight: only recorded")
+        // As if it had been coming soon, with one screening fewer, at the last look.
+        var saved = WantWatch.load(file)
+        var seen = try XCTUnwrap(saved[matrix.key])
+        seen.now = []
+        seen.screenings.remove(try XCTUnwrap(seen.screenings.first))
+        saved[matrix.key] = seen
+        try JSONEncoder().encode(saved).write(to: file)
+
+        let alerts = WantWatch.check(catalog: catalog, personal: personal, file: file, now: "2026-12-18T12:00")
+        XCTAssertEqual(alerts.count, 1)
+        XCTAssertEqual(alerts.first?.key, matrix.key)
+        XCTAssertEqual(alerts.first?.title, matrix.title)
+        let body = try XCTUnwrap(alerts.first?.body)
+        XCTAssertTrue(body.hasPrefix("Now showing at Filmhouse\nNew screening: "), body)
+        XCTAssertEqual(WantWatch.check(catalog: catalog, personal: personal, file: file, now: "2026-12-18T12:00"), [],
+                       "told once")
+
+        personal.toggleWant(matrix.key, matrix.snapshot)
+        _ = WantWatch.check(catalog: catalog, personal: personal, file: file, now: "2026-12-18T12:00")
+        XCTAssertNil(WantWatch.load(file)[matrix.key], "off the list: forgotten")
+    }
+}
+
+/// A tapped notification opens the film (or tab, or page) it's about.
+final class NotificationLinkTests: XCTestCase {
+    func testWhereATapGoes() {
+        let push: [AnyHashable: Any] = ["aps": ["alert": ["title": "New at Filmhouse"]], "tab": "new",
+                                        "film": "Blade Runner (4K Restoration)", "url": "https://filmhouse.sg/x"]
+        XCTAssertEqual(NotificationLink.url(push), DeepLink.film(FilmKey.key("Blade Runner (4K Restoration)"), tab: "new"))
+        XCTAssertEqual(NotificationLink.url(["tab": "want", "key": "blade runner"]), DeepLink.film("blade runner", tab: "want"))
+        XCTAssertEqual(NotificationLink.url(["tab": "new"]), DeepLink.tab("new"))
+        let run = "https://github.com/maxyongg/hobbies/actions/runs/1"
+        XCTAssertEqual(NotificationLink.url(["url": run]), URL(string: run))
+        XCTAssertNil(NotificationLink.url(["url": "javascript:alert(1)"]))
+        XCTAssertNil(NotificationLink.url([:]))
+    }
+}

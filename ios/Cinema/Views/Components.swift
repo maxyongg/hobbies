@@ -274,6 +274,7 @@ struct BackupToolbar: ViewModifier {
     @Environment(Personal.self) private var personal
     @State private var importing = false
     @State private var message: String?
+    @State private var notifications = false
 
     func body(content: Content) -> some View {
         content
@@ -290,11 +291,18 @@ struct BackupToolbar: ViewModifier {
                         } label: {
                             Label("Restore from a Backup…", systemImage: "square.and.arrow.down")
                         }
+                        Divider()
+                        Button {
+                            notifications = true
+                        } label: {
+                            Label("Notifications…", systemImage: "bell")
+                        }
                     } label: {
-                        Label("Back Up and Restore", systemImage: "ellipsis.circle")
+                        Label("More", systemImage: "ellipsis.circle")
                     }
                 }
             }
+            .sheet(isPresented: $notifications) { NotificationsView() }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
                 restore(result)
             }

@@ -55,3 +55,121 @@ def test_from_env_without_topic_is_log_only(monkeypatch, http):
     assert notify.from_env(http).configured is False
     monkeypatch.setenv("NTFY_TOPIC", "t")
     assert isinstance(notify.from_env(http), notify.Ntfy)
+
+
+# --- The iPhone app (APNs) -------------------------------------------------------------
+
+import json  # noqa: E402
+
+import httpx  # noqa: E402
+import jwt  # noqa: E402
+from cryptography.hazmat.primitives import serialization  # noqa: E402
+from cryptography.hazmat.primitives.asymmetric import ec  # noqa: E402
+
+_KEY = ec.generate_private_key(ec.SECP256R1())
+P8 = _KEY.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                        serialization.NoEncryption()).decode()
+
+
+def apns(answers=None, tokens=("aaaa1111", "bbbb2222")):
+    """An Apns channel whose requests are recorded; `answers` maps a device to (status, reason)."""
+    sent = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        status, reason = (answers or {}).get(request.url.path.rsplit("/", 1)[-1], (200, ""))
+        return httpx.Response(status, json={"reason": reason} if reason else None)
+
+    channel = notify.Apns(P8, "KEY123", "TEAM456", list(tokens), client=httpx.Client(transport=httpx.MockTransport(handler)))
+    return channel, sent
+
+
+def test_apns_new_film_opens_it_and_shows_its_poster():
+    channel, sent = apns()
+    item = Item(source="filmhouse", id="9", title="Blade Runner", url="https://fh/9", poster="https://fh/p.jpg",
+                runtime=117)
+    channel.new_items("The Filmhouse", [item], "https://site/")
+    assert [r.url.path for r in sent] == ["/3/device/aaaa1111", "/3/device/bbbb2222"]
+    request = sent[0]
+    assert request.url.host == "api.push.apple.com"
+    assert request.headers["apns-topic"] == "io.github.maxyongg.cinema"
+    assert request.headers["apns-push-type"] == "alert"
+    assert request.headers["apns-priority"] == "10"
+    token = request.headers["authorization"].removeprefix("bearer ")
+    assert jwt.get_unverified_header(token) == {"alg": "ES256", "kid": "KEY123", "typ": "JWT"}
+    assert jwt.decode(token, _KEY.public_key(), algorithms=["ES256"])["iss"] == "TEAM456"
+    assert json.loads(request.content) == {
+        "aps": {"alert": {"title": "New at The Filmhouse", "body": "Blade Runner · 1h 57m"}, "sound": "default",
+                "thread-id": "new", "mutable-content": 1},
+        "tab": "new", "film": "Blade Runner", "image": "https://fh/p.jpg", "url": "https://fh/9"}
+
+
+def test_apns_many_new_films_in_one_notification():
+    channel, sent = apns(tokens=["aaaa1111"])
+    items = [Item(source="shaw", id=str(n), title=f"Film {n}", url=f"https://shaw/{n}") for n in range(6)]
+    channel.new_items("Shaw Theatres", items, "https://site/")
+    assert len(sent) == 1
+    payload = json.loads(sent[0].content)
+    assert payload["aps"]["alert"]["title"] == "6 new at Shaw Theatres"
+    assert payload["aps"]["alert"]["body"].startswith("• Film 0\n• Film 1")
+    assert payload["tab"] == "new" and "film" not in payload
+
+
+def test_apns_wake_is_silent():
+    channel, sent = apns(tokens=["aaaa1111"])
+    channel.wake()
+    assert json.loads(sent[0].content) == {"aps": {"content-available": 1}}
+    assert sent[0].headers["apns-push-type"] == "background"
+    assert sent[0].headers["apns-priority"] == "5"
+
+
+def test_apns_tickets_on_sale_stay_out_of_the_app():
+    channel, sent = apns()
+    channel.on_sale([notify.Sale(Item(source="shaw", id="1", title="X", url="u"), "Shaw Theatres", "")], "https://s/")
+    assert sent == []
+
+
+def test_apns_one_dead_device_is_not_a_failure_but_all_are(caplog):
+    channel, _ = apns({"aaaa1111": (410, "Unregistered")})
+    channel.problem("cinema: GV scraper may be broken", "returned 0 items on 2 runs in a row.")
+    assert "HTTP 410 Unregistered" in caplog.text and "aaaa1111" in caplog.text
+    channel, _ = apns({"aaaa1111": (410, "Unregistered"), "bbbb2222": (400, "BadDeviceToken")})
+    try:
+        channel.problem("t", "m")
+    except notify.ApnsError as e:
+        assert "BadDeviceToken" in str(e)
+    else:
+        raise AssertionError("no device took it: the run must keep it pending")
+
+
+def test_multi_keeps_going_when_one_channel_fails(http):
+    class Broken(notify.Notifier):
+        def new_items(self, *a):
+            raise RuntimeError("down")
+
+    item = Item(source="afa", id="1", title="Hush", url="u")
+    notify.Multi([Broken(), notify.Ntfy(http, "t")]).new_items("AFA", [item], "s")
+    assert len(http.posts) == 1
+    try:
+        notify.Multi([Broken(), Broken()]).new_items("AFA", [item], "s")
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("every channel failed: the run must keep it pending")
+
+
+def test_from_env_picks_the_channels(monkeypatch, http):
+    for k in ("NTFY_TOPIC", "APNS_KEY", "APNS_KEY_ID", "APNS_TEAM_ID", "APNS_TOKENS"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    assert isinstance(notify.from_env(http), notify.Ntfy)
+    monkeypatch.setenv("APNS_KEY", P8.replace("\n", "\\n"))  # one-line secret
+    monkeypatch.setenv("APNS_KEY_ID", "K")
+    monkeypatch.setenv("APNS_TEAM_ID", "T")
+    monkeypatch.setenv("APNS_TOKENS", "aaaa1111, bbbb2222\n")
+    both = notify.from_env(http)
+    assert isinstance(both, notify.Multi)
+    app = both.channels[1]
+    assert app.tokens == ["aaaa1111", "bbbb2222"] and app.key.startswith("-----BEGIN PRIVATE KEY-----\n")
+    monkeypatch.delenv("NTFY_TOPIC")
+    assert isinstance(notify.from_env(http), notify.Apns)

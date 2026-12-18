@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.2.1"
+    MARKETING_VERSION: "1.3"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
 targets:
@@ -37,13 +37,20 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: io.github.maxyongg.cinema
             CFBundleURLSchemes: [cinema]
-    # Shared with the widget: your lists and the last listings (Storage).
+        # Notifications (1.3): the silent push after each scheduled run, and iOS's background
+        # refresh, let the app look at new listings for Want to See while it's not open.
+        UIBackgroundModes: [fetch, remote-notification]
+        BGTaskSchedulerPermittedIdentifiers: [io.github.maxyongg.cinema.refresh]
+    # Shared with the widget: your lists and the last listings (Storage). Push notifications
+    # (export makes it "production" for TestFlight); the App ID needs Push Notifications ticked.
     entitlements:
       path: Support/Cinema.entitlements
       properties:
         com.apple.security.application-groups: [group.io.github.maxyongg.cinema]
+        aps-environment: development
     dependencies:
       - target: CinemaWidgets
+      - target: CinemaNotifications
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema
@@ -78,6 +85,30 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+  # Puts the film's poster on a new-film notification from the scheduled run.
+  CinemaNotifications:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NotificationService
+      - path: Cinema/Data/PosterAttachment.swift
+    info:
+      path: Support/NotificationService-Info.plist
+      properties:
+        CFBundleDisplayName: Cinema
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.notifications
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         APPLICATION_EXTENSION_API_ONLY: YES
