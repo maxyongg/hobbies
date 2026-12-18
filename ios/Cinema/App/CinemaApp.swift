@@ -40,11 +40,12 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var router = router
+        // Short labels (as in the web app) so five tabs fit without crowding; pages keep the full titles.
         TabView(selection: $tab) {
-            Tab("Now Showing", systemImage: "popcorn", value: AppTab.now) {
+            Tab("Now", systemImage: "popcorn", value: AppTab.now) {
                 ListingView(showing: .now)
             }
-            Tab("Coming Soon", systemImage: "calendar", value: AppTab.soon) {
+            Tab("Soon", systemImage: "calendar", value: AppTab.soon) {
                 ListingView(showing: .soon)
             }
             Tab("New", systemImage: "sparkles", value: AppTab.new) {

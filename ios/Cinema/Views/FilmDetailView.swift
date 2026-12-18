@@ -60,8 +60,7 @@ private struct FilmDetail: View {
     }
 
     private var header: some View {
-        let wanted = personal.wants(film.key)
-        return VStack(spacing: 14) {
+        VStack(spacing: 14) {
             PosterImage(urls: film.posters, cornerRadius: 14)
                 .frame(width: 190)
                 .shadow(color: .black.opacity(0.25), radius: 14, y: 8)
@@ -77,27 +76,41 @@ private struct FilmDetail: View {
                     OnSaleLabel(cinemas: film.sources.count > 1 ? film.onSale.map(catalog.shortName) : [])
                 }
             }
-            HStack(spacing: 12) {
-                Button {
-                    personal.toggleWant(film.key, film.snapshot)
-                } label: {
-                    Label(wanted ? "On Your List" : "Want to See", systemImage: wanted ? "star.fill" : "star")
-                        .frame(maxWidth: .infinity)
-                        .contentTransition(.symbolEffect(.replace))
-                }
-                .buttonStyle(.bordered)
-                .sensoryFeedback(.selection, trigger: wanted)
-                Button {
-                    router.editor = TicketDraft(snapshot: film.snapshot)
-                } label: {
-                    Label("Add Tickets", systemImage: "ticket")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
+            // Side by side while both labels fit on one line, else one above the other.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { wantButton; ticketsButton }
+                VStack(spacing: 10) { wantButton; ticketsButton }
             }
             .controlSize(.large)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var wantButton: some View {
+        let wanted = personal.wants(film.key)
+        return Button {
+            personal.toggleWant(film.key, film.snapshot)
+        } label: {
+            Label(wanted ? "On Your List" : "Want to See", systemImage: wanted ? "star.fill" : "star")
+                .lineLimit(1)
+                .frame(maxWidth: .infinity)
+                .contentTransition(.symbolEffect(.replace))
+        }
+        .buttonStyle(.bordered)
+        .sensoryFeedback(.selection, trigger: wanted)
+    }
+
+    private var ticketsButton: some View {
+        Button {
+            router.editor = TicketDraft(snapshot: film.snapshot)
+        } label: {
+            // White set here: inside a List the icon otherwise took the tint, the button's own colour.
+            Label("Add Tickets", systemImage: "ticket")
+                .lineLimit(1)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
     }
 
     /// "1h 52m · Showing now"
