@@ -57,18 +57,25 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 - Claude's cloud sessions have no Swift compiler: they check a change by running the workflow
   on their branch (Run workflow, branch to build = the branch, upload unticked) and reading
   the log.
-- Wide screens (the open iPhone Duo): every tab is a `SplitTab` (`Views/SplitTab.swift`), a
-  split view with the list or grid on one side and the film or tickets on the other, either
-  side of the fold; on a phone it collapses into the usual list-then-page. Rows open things
-  with `PickLink`, not `NavigationLink`. Built with Xcode 27.1 (GitHub's `xcode-27` Mac):
-  apps built with older Xcodes run at iPhone size on the open Duo.
+- Wide screens: every tab is a `SplitTab` (`Views/SplitTab.swift`). In landscape on a wide
+  screen (the open iPhone Duo) it's a split view, the list on one side and the film or tickets
+  on the other, either side of the fold; otherwise (phones, the closed Duo, the open Duo in
+  portrait) the list fills the screen and opens pages over it. Rows open things with
+  `PickLink`, not `NavigationLink`. Built with Xcode 27.1 (GitHub's `xcode-27` Mac): apps
+  built with older Xcodes run at iPhone size on the open Duo.
+- The widget (`Widgets/`, target `CinemaWidgets`): medium, and extra large on iOS 27. It
+  downloads the site's files itself (`Catalog`, shared with the app) and reads your lists and
+  the app's last copy from the App Group `group.io.github.maxyongg.cinema` (`Storage`). Taps
+  open `cinema://open?tab=…&film=…|ticket=…` links (`DeepLink`, handled by `OpenRequest`).
 - Films are merged across cinemas by `FilmKey`, a port of `filmKey` in `site/app.js`. If that
   changes, port it and regenerate the test cases: `node ios/scripts/title-keys.js`.
 
 ```
 Cinema/App      app entry, tabs
 Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours
-Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router
+Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router,
+                Storage (App Group folders, widget links)
 Cinema/Views    the tabs (SplitTab), film page, ticket page and editor, shared pieces
-CinemaTests     merging, screenings, restore of a web-app backup
+Widgets         the Home Screen widget
+CinemaTests     merging, screenings, restore of a web-app backup, widget links
 ```
