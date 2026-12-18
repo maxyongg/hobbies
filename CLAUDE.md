@@ -4,7 +4,7 @@ Read this first in every new session. Keep it short and current: update **Status
 
 ## Goal
 
-Alert Max every time a new film is listed at Filmhouse, Shaw Theatres, or the Asian Film Archive (Singapore). The web app (GitHub Pages) shows **everything showing in Singapore cinemas** — now showing, coming soon, and new listings — and an iOS widget shows the new films.
+Alert Max every time a new film is listed at Filmhouse, Shaw Theatres, or the Asian Film Archive (Singapore). The web app (GitHub Pages) shows **everything showing in Singapore cinemas** — now showing, coming soon, and new listings — and an iOS widget shows the new films. A native iPhone app (`ios/`, via TestFlight) does the same as the web app.
 
 Design for more sources later (gallery openings / things to do from social media; high-scoring new video games), so each source is a pluggable module, and "film" is one item `type` among several.
 
@@ -27,6 +27,7 @@ App name: **cinema** (renamed from whats-on-sg on 2026-10-29). The Python packag
 8. **Screening times (2026-10-30):** only for the independent cinemas (Filmhouse, AFA, SFS), where a film may screen a handful of times and the times are already in what we scrape. Not for the chains (GV, Shaw): they show a film many times a day, their own apps have live times and seats, and Shaw would need a browser render per film. Max agreed; revisit only if he wants "what's on tonight anywhere".
 9. **Want to see + Tickets (2026-11-20):** two personal tabs, stored **in the browser only** (localStorage `cinema.want` / `cinema.tickets`, ticket images in IndexedDB `cinema`), never in the repo, because the site and `data/` are public. Max asked for "Want to see" rather than "wishlist". Booking a film moves it from Want to see to Tickets. Back up / Restore (a JSON file) moves lists between browsers. Not in the widget or pushes (a widget can't read Safari storage).
 10. **Tickets on sale (2026-11-21, Max chose option A):** one push when a coming-soon film at an alert cinema (Filmhouse, Shaw, AFA) goes on sale; GV/SFS only get the web-app badge. Not limited to Want to see (that list is on-device; option B, a public opt-in list, was offered and not chosen).
+11. **Native iPhone app (2026-12-18, Max asked: "looks, feels and runs like an iPhone app"; he has an Apple developer account):** SwiftUI in `ios/` (iOS 18+, iPhone), same tabs and data as the web app, personal lists on the phone. Built and uploaded to TestFlight by GitHub's macOS runners (`ios/ci/ios.yml` → `.github/workflows/ios.yml`), signed with an App Store Connect API key (Xcode cloud signing), so no Mac is needed. Not on the App Store. Bundle ID `io.github.maxyongg.cinema`.
 
 ## Status (2026-10-30)
 
@@ -42,6 +43,7 @@ App name: **cinema** (renamed from whats-on-sg on 2026-10-29). The Python packag
 - **SFS past events (2026-11-29):** one run (27 Nov 21:17 UTC) got past SFS screenings too and listed 22 old films as new (quiet, so no pushes); the next run dropped them. The scraper now skips events that started over 3 h ago, and the 22 were removed from `items.json`. Max asked whether "no new films in 3 days" was right: it was, for the alert cinemas (last new: Shaw/Filmhouse on 26 Nov; every run since was clean).
 - **Smaller data, wide screens, Claude widget (2026-12-16, merged in PR #21):** each run also writes `data/live.json` (`whatson/live.py`; published, not committed): films listed now plus new listings from the last 30 days, with their ratings, in one file (~15 KB gzipped vs ~39 KB for `items.json` + `ratings.json`, and it stops growing; 238 of 399 items were no longer listed). The site reads it and falls back to the two old files if a run didn't write it; the New tab now covers 30 days. The poster grid is 4 columns from 560 to 1023 px (iPhone Duo unfolded, ~626 pt portrait / ~890 landscape: an even count keeps posters off the fold, per Apple's Duo guide). **Widget:** Max already had a Claude-app widget from 2026-12-15 ("Cinema", https://claude.ai/artifact/MnwWgDf5VnpeHGgWiEJ5tK: cobalt programme sheet, new films counted per day with 7 day bars, cinema tag + status per film, runtime and ratings in large). A duplicate made on 2026-12-16 was deleted (Max asked); always look for an existing artifact by title before making a widget. His widget now reads `data/live.json` from the site (it read `items.json` + `ratings.json` from raw.githubusercontent.com, which would pass the widget's 512 KB download limit around mid-2027). The host changed, so Max taps Allow once; **not yet confirmed on his phone.** A 404 on `live.json` at install would make iOS refuse the widget.
 - Pages serves the app since Max set the source to GitHub Actions (2026-10-29). Not yet confirmed: Max receiving a real alert (Claude sessions can't reach github.io either).
+- **iPhone app (2026-12-18, branch `claude/beautiful-fermat-up666c`, not merged):** written, syntax-checked only (no Swift compiler in Claude sessions); **never compiled yet**. Waiting on Max's one-time setup (`ios/README.md`): the workflow file on `main`, App ID, App Store Connect app record, API key + 4 secrets (`ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`), a TestFlight internal group. Unit tests (`ios/CinemaTests`) check title merging against `site/app.js` (236 real titles), grouping, screenings, and restoring a web-app backup.
 
 ## Layout
 
@@ -59,6 +61,8 @@ site/               static web app (reads data/items.json, status.json, ratings.
                     app.js "Personal lists" section: Want to see / Tickets, on-device only
 data/rating-overrides.json  hand fixes: "<title as on the site>": IMDb/TMDb link, or null for no rating
 widget/claude/      mirror of the Claude-app widget (the artifact is the live copy)
+ios/                native iPhone app (SwiftUI; XcodeGen project.yml; README.md has setup + layout)
+  ci/ios.yml        the build/test/TestFlight workflow, for Max to copy into .github/workflows/
 .github/workflows/  update.yml: 6-hourly run + commit data (job `update`), then Pages (job `deploy`)
                     ci.yml: tests; on non-main pushes also a live dry run + probe
 scripts/probe.py    prints what each site exposes — use when a scraper breaks
@@ -68,6 +72,8 @@ Behaviour: "new" = `(source, id)` never seen. First successful fetch of a source
 
 ## Next steps
 
+1. iPhone app: once Max has added `.github/workflows/ios.yml` to `main`, run it on the branch without upload (`gh api -X POST repos/maxyongg/hobbies/actions/workflows/ios.yml/dispatches -f ref=main -f 'inputs[ref]=claude/beautiful-fermat-up666c' -F 'inputs[upload]=false'`), read the log, fix compile errors until it's green. Then, with his secrets set, a run with upload; then a PR. If cloud signing fails at archive (no development certificate), try archiving with `CODE_SIGNING_ALLOWED=NO` and let `-exportArchive` sign.
+1. Ask Max how the app feels on his iPhone; candidates next: native push (APNs from the `update` run, replacing ntfy), a native widget (WidgetKit), iCloud sync of the personal lists.
 1. Ask Max whether the Cinema widget still shows films after the switch to `live.json` (he may need to tap Allow on its card in the Claude app).
 1. Fitness repo privacy: Max chose to keep it public for now (2026-12-16) and asked for a non-GitHub-Pages option later (suggested: Cloudflare Pages from a private repo, behind Cloudflare Access).
 1. Ask Max to add a ticket again on his iPhone with the rebuilt page (day/time wheels, swipe back to cancel, attaching a screenshot), plus "Add to calendar" (does iOS offer to add the .ics?) and Back up. Suggest he uses the site from one place (a Home Screen web app has its own storage, separate from Safari) and backs up now and then.
@@ -84,6 +90,7 @@ To check a scraper change against the real sites: push to a non-`main` branch, t
 
 ## Gotchas
 
+- **iPhone app:** no Swift compiler in Claude sessions; check changes with the `ios` workflow on the branch (see Next steps). `[skip ci]` on such pushes keeps `ci.yml`'s live scraper job (and AFA's captcha) out of it. When `filmKey`/`cleanTitle` change in `site/app.js`, port them to `ios/Cinema/Model/FilmKey.swift` and run `node ios/scripts/title-keys.js`. Web-app features are not shared code: a change to `site/app.js` may need the same change in `ios/`.
 - **Cinema sites are blocked from Claude cloud sessions** (shell and WebFetch: `connect_rejected`). Allowing them is the cloud environment's *Network access* setting (environment menu in the session title bar → Edit → Network access → Limited/Custom → Allowed domains: `filmhouse.sg`, `asianfilmarchive.org`, `shaw.sg`, `www.shaw.sg`, keep package managers ticked; or Full). Max's account has **two environments both named "Default"**; as of 2026-10-29 13:05 SGT both still blocked the sites and both still read "Default - trusted network access". A change made mid-session never reached that session (even after it resumed in a new container), so start a brand-new session after changing it. Test with `curl -sS -o /dev/null -w '%{http_code}' https://filmhouse.sg/`. Otherwise verify through the `live` CI job.
 - **Claude's GitHub access can't create/update `.github/workflows/*`** (no `workflow` scope, via git push or MCP). Give Max the exact edit to make on github.com, or stage a file outside `.github/` for him to move.
 - `main` gets a bot commit ("data: update listings") whenever listings change; pull before branching.

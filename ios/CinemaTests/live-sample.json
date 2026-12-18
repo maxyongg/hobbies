@@ -1,0 +1,236 @@
+{
+ "new_days": 30,
+ "items": [
+  {
+   "source": "gv",
+   "id": "1491",
+   "title": "Marvel Studios’ Avengers: Doomsday (Atmos)",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1491",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1395.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG13"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-04T15:56:10+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "1490",
+   "title": "Marvel Studios’ Avengers: Doomsday (IV Atmos)",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1490",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1471.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG13"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-11-20T15:16:30+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "1395",
+   "title": "Marvel Studios’ Avengers: Doomsday",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1395",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1395.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG13"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-10-29T22:30:28+08:00",
+   "listed": true,
+   "alert": "seed",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "1471",
+   "title": "Marvel Studios’ Avengers: Doomsday (IV)",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1471",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1471.jpg",
+   "release_date": null,
+   "tags": [
+    "English",
+    "PG13"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-10-29T22:30:28+08:00",
+   "listed": true,
+   "alert": "seed",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "1633",
+   "title": "Marvel Studios' Avengers: Doomsday",
+   "url": "https://shaw.sg/movie-details/1633",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1633-Poster-1795768242295",
+   "release_date": null,
+   "tags": [
+    "Now Showing"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-10-29T21:51:51+08:00",
+   "listed": true,
+   "alert": "seed",
+   "sale_alert": "sent"
+  },
+  {
+   "source": "shaw",
+   "id": "2034",
+   "title": "Marvel Studios' Avengers: Doomsday (2D | INFINITY VISION)",
+   "url": "https://shaw.sg/movie-details/2034",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2034-Poster-1796718813176",
+   "release_date": null,
+   "tags": [
+    "Now Showing"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-10-29T21:51:51+08:00",
+   "listed": true,
+   "alert": "seed",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "filmhouse",
+   "id": "276",
+   "title": "The Matrix",
+   "url": "https://filmhouse.sg/film/276/the-matrix",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/76JoHUkp0gsVegbzO_47iTVNy07q1Z-xP-WaSOrQUk0.jpg",
+   "release_date": null,
+   "tags": [],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-18T13:23:26+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "filmhouse",
+   "id": "278",
+   "title": "Tiong Bahru Social Club",
+   "url": "https://filmhouse.sg/film/278/tiong-bahru-social-club",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/YJFG-46yq_tgCxZnS2dvA0ipwxep0JAIEqsgg0rhVPQ.jpg",
+   "release_date": null,
+   "tags": [],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-18T13:23:26+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "sfs",
+   "id": "6a55e51528cb17b5dee41f72",
+   "title": "The Fellow Who Rejected College",
+   "url": "https://events.singaporefilmsociety.com/films/6a55e51528cb17b5dee41f72",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/cfa28b54bd8ce6c693def294eae0d401.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-16T16:34:03+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "2111",
+   "title": "Dune Part Two (Re-Issue)",
+   "url": "https://shaw.sg/movie-details/2111",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2111-Poster-1794977534454",
+   "release_date": null,
+   "tags": [
+    "Now Showing"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-14T22:04:55+08:00",
+   "listed": false,
+   "alert": "sent",
+   "sale_alert": "skip"
+  }
+ ],
+ "ratings": {
+  "items": {
+   "gv:1491": "1003596",
+   "gv:1490": "1003596",
+   "gv:1395": "1003596",
+   "gv:1471": "1003596",
+   "shaw:1633": "1003596",
+   "shaw:2034": "1003596",
+   "filmhouse:276": "603",
+   "filmhouse:278": "743208",
+   "shaw:2111": "693134"
+  },
+  "films": {
+   "603": {
+    "title": "The Matrix",
+    "year": 1999,
+    "imdb_id": "tt0133093",
+    "runtime": 136,
+    "imdb": 8.7,
+    "letterboxd": null,
+    "letterboxd_url": null
+   },
+   "693134": {
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "imdb_id": "tt15239678",
+    "imdb": 8.4,
+    "letterboxd": 4.4,
+    "letterboxd_url": "https://letterboxd.com/film/dune-part-two/",
+    "runtime": 167
+   },
+   "743208": {
+    "title": "Tiong Bahru Social Club",
+    "year": 2020,
+    "imdb_id": "tt13081086",
+    "runtime": 88,
+    "imdb": 6.4,
+    "letterboxd": null,
+    "letterboxd_url": null
+   },
+   "1003596": {
+    "title": "Avengers: Doomsday",
+    "year": 2026,
+    "imdb_id": "tt21357150",
+    "imdb": null,
+    "letterboxd": null,
+    "letterboxd_url": "https://letterboxd.com/film/avengers-doomsday/",
+    "runtime": 165
+   }
+  }
+ }
+}

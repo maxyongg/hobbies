@@ -1,0 +1,83 @@
+import SwiftUI
+
+/// New listings by the day they were first seen (the last 30 days).
+struct NewView: View {
+    @Environment(Catalog.self) private var catalog
+    @AppStorage("sort") private var sort: FilmSort = .az
+    @AppStorage("hidden") private var hiddenRaw = ""
+    @State private var query = ""
+
+    var body: some View {
+        NavigationStack {
+            let items = catalog.newItems(hiding: Hidden.decode(hiddenRaw)).filter { catalog.matches($0.title, query) }
+            List {
+                ForEach(groupByDay(items) { String(($0.firstSeen ?? "").prefix(10)) }) { day in
+                    Section(SGT.pastDay(day.day)) {
+                        ForEach(day.entries, id: \.key) { NewRow(item: $0) }
+                    }
+                }
+                if catalog.loaded {
+                    Section {
+                    } footer: {
+                        Text("Films first listed in the last \(catalog.newDays) days. Filmhouse, Shaw and AFA also send an alert.")
+                    }
+                }
+            }
+            .overlay {
+                if items.isEmpty, catalog.loaded {
+                    if query.isEmpty {
+                        ContentUnavailableView("Nothing New", systemImage: "sparkles",
+                                               description: Text("Nothing new in the last \(catalog.newDays) days."))
+                    } else {
+                        ContentUnavailableView.search(text: query)
+                    }
+                }
+            }
+            .navigationTitle("New")
+            .searchable(text: $query, prompt: "Search films")
+            .refreshable { await catalog.refresh() }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    FilterMenu(sort: $sort, hiddenRaw: $hiddenRaw, showSort: false)
+                }
+            }
+            .cinemaDestinations()
+        }
+    }
+}
+
+private struct NewRow: View {
+    let item: Item
+    @Environment(Catalog.self) private var catalog
+
+    var body: some View {
+        if item.isListed, let film = catalog.film(forTitle: item.title) {
+            NavigationLink(value: FilmRoute(key: film.key)) { content }
+        } else {
+            Button { Browser.open(item.url) } label: { content }
+                .foregroundStyle(.primary)
+        }
+    }
+
+    private var content: some View {
+        HStack(spacing: 12) {
+            PosterImage(urls: catalog.posters(for: [item]), cornerRadius: 6)
+                .frame(width: 52)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(catalog.name(item.source))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Cinemas.color(item.source))
+                Text(item.title).font(.headline).lineLimit(2)
+                if let line = Fmt.line(catalog.rating(for: [item])) {
+                    Text(line).font(.caption).foregroundStyle(.secondary)
+                }
+                if !item.isListed {
+                    Text("No longer listed").font(.caption).foregroundStyle(.secondary)
+                } else if item.showing == "soon" {
+                    if item.onSale == true { OnSaleLabel() } else { Text("Coming soon").font(.caption).foregroundStyle(.secondary) }
+                }
+            }
+        }
+        .opacity(item.isListed ? 1 : 0.55)
+    }
+}

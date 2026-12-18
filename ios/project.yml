@@ -1,0 +1,63 @@
+# XcodeGen spec for the Cinema iPhone app. The .xcodeproj is generated from this
+# (`xcodegen generate` in ios/), not committed. CI does it on every build (ci/ios.yml).
+name: Cinema
+options:
+  bundleIdPrefix: io.github.maxyongg
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  Cinema:
+    type: application
+    platform: iOS
+    sources:
+      - path: Cinema
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Cinema
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.entertainment
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+  CinemaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CinemaTests
+    dependencies:
+      - target: Cinema
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.tests
+schemes:
+  Cinema:
+    build:
+      targets:
+        Cinema: all
+        CinemaTests: [test]
+    test:
+      targets:
+        - CinemaTests
