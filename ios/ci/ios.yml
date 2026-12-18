@@ -70,9 +70,16 @@ jobs:
       - name: Test
         run: |
           set -o pipefail
-          # Any iPhone simulator this Mac has (some runners come without the one we'd name).
-          udid=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[]
-            | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid // empty' || true)
+          # Any iPhone simulator this Mac has. Some images come with none (macos-26 20261207):
+          # then download the iOS simulator, and if even that fails, only compile the tests.
+          pick() { xcrun simctl list devices available --json | jq -r '[.devices | to_entries[]
+            | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid // empty'; }
+          udid=$(pick || true)
+          if [ -z "$udid" ] && xcodebuild -downloadPlatform iOS; then
+            runtime=$(xcrun simctl list runtimes available --json | jq -c '[.runtimes[] | select(.name | startswith("iOS"))] | last')
+            model=$(jq -r '[(.supportedDeviceTypes // [])[] | select(.name | startswith("iPhone"))] | last | .identifier' <<<"$runtime" || true)
+            udid=$(xcrun simctl create "Test iPhone" "$model" "$(jq -r .identifier <<<"$runtime")" || true)
+          fi
           if [ -z "$udid" ]; then
             echo "::warning::No iPhone simulator on this runner: the tests were compiled but not run."
             xcodebuild build-for-testing -project Cinema.xcodeproj -scheme Cinema \
