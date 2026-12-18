@@ -1,7 +1,7 @@
 @preconcurrency import UserNotifications
 
 /// Adds the film's poster to a new-film notification from the scheduled run: the push carries
-/// its address ("image"; whatson/notify.py `Apns`) and "mutable-content", which brings it here.
+/// its address ("image"; whatson/notify.py `Fcm`) and "mutable-content", which brings it here.
 /// Its state is only touched on the main actor, hence `@unchecked Sendable`.
 final class NotificationService: UNNotificationServiceExtension, @unchecked Sendable {
     private var content: UNMutableNotificationContent?

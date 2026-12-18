@@ -1,13 +1,11 @@
 import SwiftUI
 import UIKit
 
-/// ... → Notifications: whether they're on, what sends them, and this iPhone's push address,
-/// which the scheduled run needs for new-film notifications (the APNS_TOKENS secret).
+/// ... → Notifications: whether they're on, and which ones this iPhone gets.
 struct NotificationsView: View {
     @Environment(Notifications.self) private var notifications
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @State private var copied = false
 
     var body: some View {
         NavigationStack {
@@ -23,30 +21,29 @@ struct NotificationsView: View {
                         Button("Turn On") { Task { await notifications.askIfUndecided() } }
                     }
                 } footer: {
-                    Text("New films at Filmhouse, Shaw and the Asian Film Archive, after each check of the cinemas. "
-                         + "And for films on your Want to See list: when one is showing, goes on sale or gets new "
-                         + "screenings, worked out on this iPhone.")
+                    if let error = notifications.registrationError {
+                        Text("This iPhone couldn't sign up for notifications from the cinema check: \(error)")
+                    } else if !Push.available {
+                        Text("This build of the app can't get notifications from the cinema check; Want to See ones still come.")
+                    }
                 }
                 Section {
-                    if let token = notifications.token {
-                        Text(token)
-                            .font(.footnote.monospaced())
-                            .textSelection(.enabled)
-                        Button {
-                            UIPasteboard.general.string = token
-                            copied = true
-                        } label: {
-                            Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
-                        }
-                    } else {
-                        Text(notifications.tokenError ?? "Waiting for Apple…")
-                            .foregroundStyle(.secondary)
+                    Toggle(isOn: binding(.films)) {
+                        row("New Films", "When Filmhouse, Shaw or the Asian Film Archive lists a new film.")
+                    }
+                    Toggle(isOn: binding(.want)) {
+                        row("Want to See", "When a film on your list starts showing, comes to another cinema, "
+                            + "goes on sale or gets new screenings.")
+                    }
+                    Toggle(isOn: binding(.problems)) {
+                        row("Problems with the Cinema Check", "When a cinema's listings can't be read, and the "
+                            + "test notification from a check run by hand. For whoever runs the check.")
                     }
                 } header: {
-                    Text("This iPhone's Push Address")
+                    Text("Notify Me About")
                 } footer: {
-                    Text("New-film notifications go to the addresses in the repository's APNS_TOKENS secret. "
-                         + "This one changes if the app is deleted and installed again.")
+                    Text("New films come after each check of the cinemas, about twice a day. Want to See is "
+                         + "worked out on this iPhone, so your list stays here.")
                 }
             }
             .navigationTitle("Notifications")
@@ -57,6 +54,19 @@ struct NotificationsView: View {
                 }
             }
             .task { await notifications.refreshStatus() }
+        }
+    }
+
+    private func binding(_ kind: Notifications.Kind) -> Binding<Bool> {
+        Binding(get: { notifications.isOn(kind) }, set: { notifications.set(kind, $0) })
+    }
+
+    private func row(_ title: String, _ detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+            Text(detail)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 }

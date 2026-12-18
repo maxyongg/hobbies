@@ -1,24 +1,34 @@
+import FirebaseMessaging
 import UIKit
 import UserNotifications
 
-/// Pushes: this iPhone's address for them, the silent push after each scheduled run, banners
-/// while the app is open, and taps on notifications.
+/// Pushes: this iPhone's address for them (to Firebase, which then takes its topics), the silent
+/// push after each scheduled run, banners while the app is open, and taps on notifications.
 @MainActor
-final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate, MessagingDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        Push.start()
+        if Push.available { Messaging.messaging().delegate = self }
         // The address comes without asking; showing notifications needs your permission.
         application.registerForRemoteNotifications()
         return true
     }
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        AppModel.shared.notifications.token = deviceToken.map { String(format: "%02x", $0) }.joined()
+        AppModel.shared.notifications.registrationError = nil
+        if Push.available { Messaging.messaging().apnsToken = deviceToken }
     }
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
-        AppModel.shared.notifications.tokenError = error.localizedDescription
+        AppModel.shared.notifications.registrationError = error.localizedDescription
+    }
+
+    /// Firebase has its address for this iPhone (at every launch, and when it changes).
+    nonisolated func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
+        guard fcmToken != nil else { return }
+        Task { @MainActor in AppModel.shared.notifications.syncTopics() }
     }
 
     /// The scheduled run has published new listings: look at them for Want to See.

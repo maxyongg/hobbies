@@ -2,7 +2,7 @@
 
     python -m whatson run [--dry-run] [--source KEY ...]
     python -m whatson wake [--hello]   silent push to the iPhone app, once the site is published
-                                       (--hello: also a visible test notification)
+                                       (--hello: also a visible test, to phones with Problems on)
     python -m whatson sources
 """
 
@@ -55,7 +55,7 @@ def main(argv=None) -> int:
 
     sources = [s for s in SOURCES if not args.source or s.key in args.source]
     if not notifier.configured:
-        logging.warning("NTFY_TOPIC and APNS_* not set: new items are logged, not pushed")
+        logging.warning("NTFY_TOPIC and FCM_SERVICE_ACCOUNT not set: new items are logged, not pushed")
     store = Store(args.data)
     # Ratings run before alerts, so a new film's push can give its runtime.
     status = runner.run(sources, store, notifier, http, status_path=args.status, dry_run=args.dry_run,

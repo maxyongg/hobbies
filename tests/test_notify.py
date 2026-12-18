@@ -57,89 +57,116 @@ def test_from_env_without_topic_is_log_only(monkeypatch, http):
     assert isinstance(notify.from_env(http), notify.Ntfy)
 
 
-# --- The iPhone app (APNs) -------------------------------------------------------------
+# --- The iPhone app (Firebase Cloud Messaging topics) -----------------------------------
 
 import json  # noqa: E402
+from urllib.parse import parse_qs  # noqa: E402
 
 import httpx  # noqa: E402
 import jwt  # noqa: E402
 from cryptography.hazmat.primitives import serialization  # noqa: E402
-from cryptography.hazmat.primitives.asymmetric import ec  # noqa: E402
+from cryptography.hazmat.primitives.asymmetric import rsa  # noqa: E402
 
-_KEY = ec.generate_private_key(ec.SECP256R1())
-P8 = _KEY.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
-                        serialization.NoEncryption()).decode()
+_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+ACCOUNT = {
+    "type": "service_account", "project_id": "cinema-1234", "client_email": "firebase-adminsdk@cinema-1234.iam.example",
+    "private_key": _KEY.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                      serialization.NoEncryption()).decode(),
+    "token_uri": "https://oauth2.googleapis.com/token",
+}
+SEND = "https://fcm.googleapis.com/v1/projects/cinema-1234/messages:send"
 
 
-def apns(answers=None, tokens=("aaaa1111", "bbbb2222")):
-    """An Apns channel whose requests are recorded; `answers` maps a device to (status, reason)."""
+def fcm(status=200):
+    """An Fcm channel whose requests are recorded; Firebase answers `status`."""
     sent = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         sent.append(request)
-        status, reason = (answers or {}).get(request.url.path.rsplit("/", 1)[-1], (200, ""))
-        return httpx.Response(status, json={"reason": reason} if reason else None)
+        if request.url.host == "oauth2.googleapis.com":
+            return httpx.Response(200, json={"access_token": "at-1", "expires_in": 3599, "token_type": "Bearer"})
+        return httpx.Response(status, json={"name": "projects/cinema-1234/messages/1"} if status == 200
+                              else {"error": {"status": "INVALID_ARGUMENT"}})
 
-    channel = notify.Apns(P8, "KEY123", "TEAM456", list(tokens), client=httpx.Client(transport=httpx.MockTransport(handler)))
+    channel = notify.Fcm(json.dumps(ACCOUNT), client=httpx.Client(transport=httpx.MockTransport(handler)))
     return channel, sent
 
 
-def test_apns_new_film_opens_it_and_shows_its_poster():
-    channel, sent = apns()
+def messages(sent):
+    return [json.loads(r.content)["message"] for r in sent if str(r.url) == SEND]
+
+
+def test_fcm_signs_in_once_with_the_service_account():
+    channel, sent = fcm()
+    channel.wake()
+    channel.wake()
+    sign_in = [r for r in sent if r.url.host == "oauth2.googleapis.com"]
+    assert len(sign_in) == 1
+    form = parse_qs(sign_in[0].content.decode())
+    assert form["grant_type"] == ["urn:ietf:params:oauth:grant-type:jwt-bearer"]
+    claims = jwt.decode(form["assertion"][0], _KEY.public_key(), algorithms=["RS256"],
+                        audience="https://oauth2.googleapis.com/token")
+    assert claims["iss"] == ACCOUNT["client_email"]
+    assert claims["scope"] == "https://www.googleapis.com/auth/firebase.messaging"
+    assert all(r.headers["authorization"] == "Bearer at-1" for r in sent if str(r.url) == SEND)
+
+
+def test_fcm_new_film_goes_to_the_films_topic_with_its_poster():
+    channel, sent = fcm()
     item = Item(source="filmhouse", id="9", title="Blade Runner", url="https://fh/9", poster="https://fh/p.jpg",
                 runtime=117)
     channel.new_items("The Filmhouse", [item], "https://site/")
-    assert [r.url.path for r in sent] == ["/3/device/aaaa1111", "/3/device/bbbb2222"]
-    request = sent[0]
-    assert request.url.host == "api.push.apple.com"
-    assert request.headers["apns-topic"] == "io.github.maxyongg.cinema"
-    assert request.headers["apns-push-type"] == "alert"
-    assert request.headers["apns-priority"] == "10"
-    token = request.headers["authorization"].removeprefix("bearer ")
-    assert jwt.get_unverified_header(token) == {"alg": "ES256", "kid": "KEY123", "typ": "JWT"}
-    assert jwt.decode(token, _KEY.public_key(), algorithms=["ES256"])["iss"] == "TEAM456"
-    assert json.loads(request.content) == {
-        "aps": {"alert": {"title": "New at The Filmhouse", "body": "Blade Runner · 1h 57m"}, "sound": "default",
-                "thread-id": "new", "mutable-content": 1},
-        "tab": "new", "film": "Blade Runner", "image": "https://fh/p.jpg", "url": "https://fh/9"}
+    assert messages(sent) == [{"topic": "films", "apns": {
+        "headers": {"apns-push-type": "alert", "apns-priority": "10"},
+        "payload": {"aps": {"alert": {"title": "New at The Filmhouse", "body": "Blade Runner · 1h 57m"},
+                            "sound": "default", "thread-id": "new", "mutable-content": 1},
+                    "tab": "new", "film": "Blade Runner", "image": "https://fh/p.jpg", "url": "https://fh/9"}}}]
 
 
-def test_apns_many_new_films_in_one_notification():
-    channel, sent = apns(tokens=["aaaa1111"])
+def test_fcm_many_new_films_in_one_notification():
+    channel, sent = fcm()
     items = [Item(source="shaw", id=str(n), title=f"Film {n}", url=f"https://shaw/{n}") for n in range(6)]
     channel.new_items("Shaw Theatres", items, "https://site/")
-    assert len(sent) == 1
-    payload = json.loads(sent[0].content)
+    [message] = messages(sent)
+    payload = message["apns"]["payload"]
+    assert message["topic"] == "films"
     assert payload["aps"]["alert"]["title"] == "6 new at Shaw Theatres"
     assert payload["aps"]["alert"]["body"].startswith("• Film 0\n• Film 1")
     assert payload["tab"] == "new" and "film" not in payload
 
 
-def test_apns_wake_is_silent():
-    channel, sent = apns(tokens=["aaaa1111"])
+def test_fcm_wake_is_silent_and_reaches_every_copy():
+    channel, sent = fcm()
     channel.wake()
-    assert json.loads(sent[0].content) == {"aps": {"content-available": 1}}
-    assert sent[0].headers["apns-push-type"] == "background"
-    assert sent[0].headers["apns-priority"] == "5"
+    assert messages(sent) == [{"topic": "wake", "apns": {
+        "headers": {"apns-push-type": "background", "apns-priority": "5"},
+        "payload": {"aps": {"content-available": 1}}}}]
 
 
-def test_apns_tickets_on_sale_stay_out_of_the_app():
-    channel, sent = apns()
+def test_fcm_warnings_and_the_test_go_only_to_problems():
+    channel, sent = fcm()
+    channel.problem("cinema: GV scraper may be broken", "returned 0 items on 2 runs in a row.", "https://gh/run")
+    channel.hello()
+    first, second = messages(sent)
+    assert first["topic"] == second["topic"] == "problems"
+    assert first["apns"]["payload"]["url"] == "https://gh/run"
+    assert second["apns"]["payload"]["aps"]["alert"]["title"] == "Cinema"
+
+
+def test_fcm_tickets_on_sale_stay_out_of_the_app():
+    channel, sent = fcm()
     channel.on_sale([notify.Sale(Item(source="shaw", id="1", title="X", url="u"), "Shaw Theatres", "")], "https://s/")
     assert sent == []
 
 
-def test_apns_one_dead_device_is_not_a_failure_but_all_are(caplog):
-    channel, _ = apns({"aaaa1111": (410, "Unregistered")})
-    channel.problem("cinema: GV scraper may be broken", "returned 0 items on 2 runs in a row.")
-    assert "HTTP 410 Unregistered" in caplog.text and "aaaa1111" in caplog.text
-    channel, _ = apns({"aaaa1111": (410, "Unregistered"), "bbbb2222": (400, "BadDeviceToken")})
+def test_fcm_refusal_keeps_it_pending():
+    channel, _ = fcm(status=400)
     try:
         channel.problem("t", "m")
-    except notify.ApnsError as e:
-        assert "BadDeviceToken" in str(e)
+    except notify.FcmError as e:
+        assert "HTTP 400" in str(e) and "problems" in str(e)
     else:
-        raise AssertionError("no device took it: the run must keep it pending")
+        raise AssertionError("Firebase refused it: the run must keep it pending")
 
 
 def test_multi_keeps_going_when_one_channel_fails(http):
@@ -158,34 +185,25 @@ def test_multi_keeps_going_when_one_channel_fails(http):
         raise AssertionError("every channel failed: the run must keep it pending")
 
 
-def test_from_env_picks_the_channels(monkeypatch, http):
-    for k in ("NTFY_TOPIC", "APNS_KEY", "APNS_KEY_ID", "APNS_TEAM_ID", "APNS_TOKENS"):
+def test_from_env_picks_the_channels(monkeypatch, http, caplog):
+    for k in ("NTFY_TOPIC", "FCM_SERVICE_ACCOUNT"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("NTFY_TOPIC", "t")
     assert isinstance(notify.from_env(http), notify.Ntfy)
-    monkeypatch.setenv("APNS_KEY", P8.replace("\n", "\\n"))  # one-line secret
-    monkeypatch.setenv("APNS_KEY_ID", "K")
-    monkeypatch.setenv("APNS_TEAM_ID", "T")
-    monkeypatch.setenv("APNS_TOKENS", "aaaa1111, bbbb2222\n")
+    monkeypatch.setenv("FCM_SERVICE_ACCOUNT", json.dumps(ACCOUNT, indent=2) + "\n")  # as pasted from the file
     both = notify.from_env(http)
     assert isinstance(both, notify.Multi)
-    app = both.channels[1]
-    assert app.tokens == ["aaaa1111", "bbbb2222"] and app.key.startswith("-----BEGIN PRIVATE KEY-----\n")
+    assert both.channels[1].project == "cinema-1234"
     monkeypatch.delenv("NTFY_TOPIC")
-    assert isinstance(notify.from_env(http), notify.Apns)
-
-
-def test_apns_hello_is_a_visible_test():
-    channel, sent = apns(tokens=["aaaa1111"])
-    channel.hello()
-    payload = json.loads(sent[0].content)
-    assert payload["aps"]["alert"]["title"] == "Cinema"
-    assert sent[0].headers["apns-push-type"] == "alert"
+    assert isinstance(notify.from_env(http), notify.Fcm)
+    monkeypatch.setenv("FCM_SERVICE_ACCOUNT", '{"private_key": "-----BEGIN PRIVATE KEY-----\\nsecret"}')
+    assert notify.from_env(http).configured is False
+    assert "FCM_SERVICE_ACCOUNT" in caplog.text and "secret" not in caplog.text
 
 
 def test_wake_command_never_fails_the_workflow(monkeypatch):
     from whatson import __main__ as cli
 
-    for k in ("NTFY_TOPIC", "APNS_KEY", "APNS_KEY_ID", "APNS_TEAM_ID", "APNS_TOKENS"):
+    for k in ("NTFY_TOPIC", "FCM_SERVICE_ACCOUNT"):
         monkeypatch.delenv(k, raising=False)
     assert cli.main(["wake", "--hello"]) == 0

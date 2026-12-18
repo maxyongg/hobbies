@@ -5,3 +5,5 @@ Support/
 build/
 DerivedData/
 xcuserdata/
+# Firebase settings: written by ci/ios.yml from the FIREBASE_PLIST secret
+Cinema/GoogleService-Info.plist

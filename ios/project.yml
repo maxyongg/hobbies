@@ -9,9 +9,15 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.3"
+    MARKETING_VERSION: "1.3.1"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
+# Notifications from the cinema check come through Firebase Cloud Messaging topics (1.3.1),
+# so every copy of the app gets them without a list of devices on the server.
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
 targets:
   Cinema:
     type: application
@@ -41,8 +47,11 @@ targets:
         # refresh, let the app look at new listings for Want to See while it's not open.
         UIBackgroundModes: [fetch, remote-notification]
         BGTaskSchedulerPermittedIdentifiers: [io.github.maxyongg.cinema.refresh]
+        # The app hands Firebase its push address itself (AppDelegate), rather than Firebase
+        # swapping in its own app delegate methods.
+        FirebaseAppDelegateProxyEnabled: false
     # Shared with the widget: your lists and the last listings (Storage). Push notifications
-    # (export makes it "production" for TestFlight); the App ID needs Push Notifications ticked.
+    # (export makes it "production" for TestFlight).
     entitlements:
       path: Support/Cinema.entitlements
       properties:
@@ -51,6 +60,8 @@ targets:
     dependencies:
       - target: CinemaWidgets
       - target: CinemaNotifications
+      - package: Firebase
+        product: FirebaseMessaging
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema
