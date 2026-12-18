@@ -173,3 +173,19 @@ def test_from_env_picks_the_channels(monkeypatch, http):
     assert app.tokens == ["aaaa1111", "bbbb2222"] and app.key.startswith("-----BEGIN PRIVATE KEY-----\n")
     monkeypatch.delenv("NTFY_TOPIC")
     assert isinstance(notify.from_env(http), notify.Apns)
+
+
+def test_apns_hello_is_a_visible_test():
+    channel, sent = apns(tokens=["aaaa1111"])
+    channel.hello()
+    payload = json.loads(sent[0].content)
+    assert payload["aps"]["alert"]["title"] == "Cinema"
+    assert sent[0].headers["apns-push-type"] == "alert"
+
+
+def test_wake_command_never_fails_the_workflow(monkeypatch):
+    from whatson import __main__ as cli
+
+    for k in ("NTFY_TOPIC", "APNS_KEY", "APNS_KEY_ID", "APNS_TEAM_ID", "APNS_TOKENS"):
+        monkeypatch.delenv(k, raising=False)
+    assert cli.main(["wake", "--hello"]) == 0

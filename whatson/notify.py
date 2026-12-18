@@ -46,6 +46,9 @@ class Notifier:
     def wake(self) -> None:
         """After the site is published: tell the app there may be something new (APNs only)."""
 
+    def hello(self) -> None:
+        """A visible test notification in the app (manual runs: Actions → update → Run workflow)."""
+
 
 class Ntfy(Notifier):
     configured = True
@@ -189,6 +192,10 @@ class Apns(Notifier):
     def wake(self) -> None:
         self._send({"aps": {"content-available": 1}}, push_type="background", priority=5)
 
+    def hello(self) -> None:
+        self._send(self._alert("Cinema", "Notifications from the cinema check reach this iPhone.", "hello",
+                               tab="new"))
+
 
 class Multi(Notifier):
     """Several channels at once (ntfy and the app, while switching over). A channel that fails
@@ -221,6 +228,9 @@ class Multi(Notifier):
 
     def wake(self) -> None:
         self._each("wake")
+
+    def hello(self) -> None:
+        self._each("hello")
 
 
 def from_env(http) -> Notifier:

@@ -1,7 +1,8 @@
 """CLI.
 
     python -m whatson run [--dry-run] [--source KEY ...]
-    python -m whatson wake      silent push to the iPhone app, once the site is published
+    python -m whatson wake [--hello]   silent push to the iPhone app, once the site is published
+                                       (--hello: also a visible test notification)
     python -m whatson sources
 """
 
@@ -28,7 +29,8 @@ def main(argv=None) -> int:
     r.add_argument("--source", action="append", choices=[s.key for s in SOURCES], help="limit to these sources")
     r.add_argument("--data", type=Path, default=ROOT / "data" / "items.json")
     r.add_argument("--status", type=Path, default=ROOT / "data" / "status.json")
-    sub.add_parser("wake", help="silent push so the iPhone app checks the new listings (after deploy)")
+    w = sub.add_parser("wake", help="silent push so the iPhone app checks the new listings (after deploy)")
+    w.add_argument("--hello", action="store_true", help="also a visible test notification")
     sub.add_parser("sources", help="list sources")
     args = ap.parse_args(argv)
 
@@ -45,6 +47,8 @@ def main(argv=None) -> int:
         # Never fails the workflow: the app also checks whenever it's opened.
         try:
             notifier.wake()
+            if args.hello:
+                notifier.hello()
         except Exception as e:  # noqa: BLE001
             logging.warning("wake push failed: %s", e)
         return 0
