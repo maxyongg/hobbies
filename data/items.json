@@ -24,6 +24,60 @@
  "items": [
   {
    "source": "filmhouse",
+   "id": "277",
+   "title": "The Wind Rises",
+   "url": "https://filmhouse.sg/film/277/the-wind-rises",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/qpf_ab5cvq8tTpocHyX-MOucoXAHhaIOi6rHyvYhCvA.jpg",
+   "release_date": null,
+   "tags": [
+    "Coming soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-18T20:45:30+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "filmhouse",
+   "id": "284",
+   "title": "Red Sorghum",
+   "url": "https://filmhouse.sg/film/284/red-sorghum",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/aftPoDeaTBEXF65ilbXMkbcF1KP_DH24C4nFUmP1ZoY.jpg",
+   "release_date": null,
+   "tags": [
+    "Coming soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-18T20:45:30+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "filmhouse",
+   "id": "285",
+   "title": "Artificial",
+   "url": "https://filmhouse.sg/film/285/artificial",
+   "type": "film",
+   "poster": "https://cdn.taposapp.com/poster/600x900/1VavFchExoM7cAYrIR3F4ZZSUM-LmEMUn-Gpc9rEM6M.jpg",
+   "release_date": null,
+   "tags": [
+    "Coming soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-18T20:45:30+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "filmhouse",
    "id": "276",
    "title": "The Matrix",
    "url": "https://filmhouse.sg/film/276/the-matrix",
@@ -1885,7 +1939,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-18T15:28:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -2222,7 +2276,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-14T03:42:20+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -4454,7 +4508,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },

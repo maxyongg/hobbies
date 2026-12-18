@@ -74,11 +74,14 @@
   "filmhouse:273": "1156125",
   "filmhouse:275": "957457",
   "filmhouse:276": "603",
+  "filmhouse:277": "149870",
   "filmhouse:278": "743208",
   "filmhouse:279": "78",
   "filmhouse:280": "335984",
   "filmhouse:281": "3082",
   "filmhouse:282": "264660",
+  "filmhouse:284": "42006",
+  "filmhouse:285": "1492198",
   "filmhouse:85": "313369",
   "gv:1332": "1117898",
   "gv:1392": "1248832",
@@ -675,6 +678,15 @@
    "letterboxd": 4.1,
    "letterboxd_url": "https://letterboxd.com/film/the-rocky-horror-picture-show/"
   },
+  "42006": {
+   "title": "Red Sorghum",
+   "year": 1988,
+   "imdb_id": "tt0093206",
+   "runtime": 91,
+   "imdb": 7.3,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "42845": {
    "title": "The Blade",
    "year": 1995,
@@ -745,6 +757,15 @@
    "letterboxd": 4.5,
    "letterboxd_url": "https://letterboxd.com/film/as-i-was-moving-ahead-occasionally-i-saw/",
    "runtime": 288
+  },
+  "149870": {
+   "title": "The Wind Rises",
+   "year": 2013,
+   "imdb_id": "tt2013293",
+   "runtime": 126,
+   "imdb": 7.8,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "170924": {
    "title": "Macho Dancer",
@@ -1990,6 +2011,15 @@
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/eetha/"
   },
+  "1492198": {
+   "title": "Artificial",
+   "year": 2026,
+   "imdb_id": "tt37171180",
+   "runtime": 141,
+   "imdb": 7.2,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1496928": {
    "title": "We Are Aliens",
    "year": 2026,
@@ -2508,6 +2538,10 @@
   "appakutty": {
    "tmdb": 1680033,
    "checked": "2026-11-07"
+  },
+  "artificial": {
+   "tmdb": 1492198,
+   "checked": "2026-12-18"
   },
   "as i was moving ahead occasionally i saw brief glimpses of beauty": {
    "tmdb": 130824,
@@ -3225,6 +3259,10 @@
    "tmdb": 1553200,
    "checked": "2026-11-07"
   },
+  "red sorghum": {
+   "tmdb": 42006,
+   "checked": "2026-12-18"
+  },
   "remain": {
    "tmdb": 1425859,
    "checked": "2026-12-03"
@@ -3520,6 +3558,10 @@
   "the weight": {
    "tmdb": 1433583,
    "checked": "2026-10-30"
+  },
+  "the wind rises": {
+   "tmdb": 149870,
+   "checked": "2026-12-18"
   },
   "this is spinal tap": {
    "tmdb": 11031,
