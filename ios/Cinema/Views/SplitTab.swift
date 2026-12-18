@@ -18,29 +18,30 @@ extension EnvironmentValues {
     @Entry var shownPick: Pick? = nil
 }
 
+/// What a wide screen shows beside the list before anything is picked.
+struct SplitPlaceholder {
+    let title: String
+    let image: String
+    let text: String
+
+    static let film = SplitPlaceholder(title: "Choose a Film", image: "popcorn",
+                                       text: "Its cinemas, screenings and your tickets show here.")
+    static let ticket = SplitPlaceholder(title: "Choose Tickets", image: "ticket",
+                                         text: "The time, seats and e-ticket show here.")
+}
+
 /// One tab: its list or grid, and the film or tickets picked from it.
 /// On an iPhone, and the closed iPhone Duo, the pick opens over the list as a page of its own.
 /// On a wide screen (the open iPhone Duo) it shows beside the list: the split view keeps the two
 /// columns either side of the fold. Folding or unfolding keeps what was picked.
 struct SplitTab<Sidebar: View>: View {
-    let placeholder: Placeholder
+    let placeholder: SplitPlaceholder
     @ViewBuilder var sidebar: Sidebar
     @Environment(Catalog.self) private var catalog
     @Environment(Personal.self) private var personal
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var pick: Pick?
     @State private var column: NavigationSplitViewColumn = .sidebar
-
-    struct Placeholder {
-        let title: String
-        let image: String
-        let text: String
-
-        static let film = Placeholder(title: "Choose a Film", image: "popcorn",
-                                      text: "Its cinemas, screenings and your tickets show here.")
-        static let ticket = Placeholder(title: "Choose Tickets", image: "ticket",
-                                        text: "The time, seats and e-ticket show here.")
-    }
 
     var body: some View {
         NavigationSplitView(preferredCompactColumn: $column) {
