@@ -61,7 +61,6 @@ targets:
       - path: Widgets
       - path: Cinema/Model
       - path: Cinema/Data/Catalog.swift
-      - path: Cinema/Data/Letterboxd.swift
       - path: Cinema/Data/Personal.swift
       - path: Cinema/Data/Storage.swift
     info:

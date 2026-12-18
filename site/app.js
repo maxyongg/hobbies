@@ -203,14 +203,16 @@ function duration(minutes) {
 }
 
 // Runtime, then ratings, on one line under the title.
+// Letterboxd always gets a link: its rating, or (since it blocked the scheduled run on 15 Dec 2026)
+// just the way to the film's page there.
 function ratings(f) {
-  if (!f || !(f.runtime || f.imdb || f.letterboxd)) return null;
+  if (!f) return null;
   const link = (cls, href, label, value) => el("a", { class: `rating ${cls}`, href, target: "_blank", rel: "noopener" },
-    label, " ", el("b", {}, value.toFixed(1)));
+    label, " ", value ? el("b", {}, value.toFixed(1)) : "↗");
   return el("div", { class: "ratings" },
     f.runtime > 0 ? el("span", { class: "runtime", title: `${f.runtime} minutes` }, duration(f.runtime)) : null,
     f.imdb ? link("imdb", `https://www.imdb.com/title/${f.imdb_id}/`, "IMDb", f.imdb) : null,
-    f.letterboxd ? link("lb", f.letterboxd_url || `https://letterboxd.com/tmdb/${f.id}/`, "Letterboxd", f.letterboxd) : null);
+    link("lb", f.letterboxd_url || `https://letterboxd.com/tmdb/${f.id}/`, "Letterboxd", f.letterboxd));
 }
 
 // --- Rendering ------------------------------------------------------------------------

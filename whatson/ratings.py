@@ -28,8 +28,9 @@ from .models import now_sgt
 log = logging.getLogger(__name__)
 
 IMDB_RATINGS = "https://datasets.imdbws.com/title.ratings.tsv.gz"
-# Since 15 Dec 2026 Letterboxd answers GitHub's servers with HTTP 403 (each run stops at the
-# first one and keeps the last ratings); the iPhone app looks up what's missing from the phone.
+# Since 15 Dec 2026 Letterboxd answers GitHub's servers with HTTP 403; its terms forbid scraping.
+# Each run still tries once (stopping at the first 403, keeping the last ratings) in case that
+# changes (Max, 2026-12-18); the site and app link every matched film to its Letterboxd page.
 LETTERBOXD = "https://letterboxd.com/tmdb/{}/"
 MIN_VOTES = 100  # fewer IMDb votes than this: too early to show a rating
 RETRY_UNMATCHED = timedelta(days=7)

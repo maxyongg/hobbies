@@ -164,21 +164,27 @@ struct RatingButtons: View {
     let rating: Rating?
 
     var body: some View {
-        if let rating, rating.film.imdb != nil || rating.film.letterboxd != nil {
+        if let rating {
             HStack(spacing: 8) {
                 if let value = rating.film.imdb, let url = rating.imdbURL { pill("IMDb", value, url) }
-                if let value = rating.film.letterboxd, let url = rating.letterboxdURL { pill("Letterboxd", value, url) }
+                // Letterboxd's rating, or (since it blocked the scheduled run on 15 Dec 2026) a link
+                // to the film there: opens the Letterboxd app if it's installed, else Safari.
+                if let url = rating.letterboxdURL { pill("Letterboxd", rating.film.letterboxd, url) }
             }
         }
     }
 
-    private func pill(_ name: String, _ value: Double, _ url: URL) -> some View {
+    private func pill(_ name: String, _ value: Double?, _ url: URL) -> some View {
         Button {
             Browser.open(url)
         } label: {
             HStack(spacing: 4) {
                 Text(name).foregroundStyle(.secondary)
-                Text(Fmt.one(value)).bold().monospacedDigit()
+                if let value {
+                    Text(Fmt.one(value)).bold().monospacedDigit()
+                } else {
+                    Image(systemName: "arrow.up.right").imageScale(.small).foregroundStyle(.secondary)
+                }
             }
             .font(.footnote)
         }
@@ -186,7 +192,7 @@ struct RatingButtons: View {
         .buttonBorderShape(.capsule)
         .controlSize(.small)
         .tint(Color.primary)
-        .accessibilityLabel("\(name) rating \(Fmt.one(value))")
+        .accessibilityLabel(value.map { "\(name) rating \(Fmt.one($0))" } ?? "Open in \(name)")
     }
 }
 

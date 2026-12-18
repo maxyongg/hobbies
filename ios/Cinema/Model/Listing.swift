@@ -111,9 +111,8 @@ struct Rating: Hashable {
     /// TMDb reports 0 for unknown.
     var runtime: Int? { (film.runtime ?? 0) > 0 ? film.runtime : nil }
     var imdbURL: URL? { film.imdbID.flatMap { URL(string: "https://www.imdb.com/title/\($0)/") } }
-    var letterboxdURL: URL? {
-        film.letterboxd == nil ? nil : URL(string: film.letterboxdURL ?? "https://letterboxd.com/tmdb/\(tmdbID)/")
-    }
+    /// The film's Letterboxd page (letterboxd.com/tmdb/<id>/ redirects there), rated or not.
+    var letterboxdURL: URL? { URL(string: film.letterboxdURL ?? "https://letterboxd.com/tmdb/\(tmdbID)/") }
     /// For "Top rated": IMDb out of 10, else Letterboxd out of 5 scaled to 10; unrated last.
     var score: Double { film.imdb ?? film.letterboxd.map { $0 * 2 } ?? -1 }
 }
