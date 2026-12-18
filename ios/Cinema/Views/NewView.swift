@@ -8,7 +8,7 @@ struct NewView: View {
     @State private var query = ""
 
     var body: some View {
-        NavigationStack {
+        SplitTab(placeholder: .film) {
             let items = catalog.newItems(hiding: Hidden.decode(hiddenRaw)).filter { catalog.matches($0.title, query) }
             List {
                 ForEach(groupByDay(items) { String(($0.firstSeen ?? "").prefix(10)) }) { day in
@@ -41,7 +41,6 @@ struct NewView: View {
                     FilterMenu(sort: $sort, hiddenRaw: $hiddenRaw, showSort: false)
                 }
             }
-            .cinemaDestinations()
         }
     }
 }
@@ -52,7 +51,7 @@ private struct NewRow: View {
 
     var body: some View {
         if item.isListed, let film = catalog.film(forTitle: item.title) {
-            NavigationLink(value: FilmRoute(key: film.key)) { content }
+            PickLink(pick: .film(film.key)) { content }
         } else {
             Button { Browser.open(item.url) } label: { content }
                 .foregroundStyle(.primary)

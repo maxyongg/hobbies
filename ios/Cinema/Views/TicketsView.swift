@@ -11,14 +11,14 @@ struct TicketsView: View {
     @State private var showPast = false
 
     var body: some View {
-        NavigationStack {
+        SplitTab(placeholder: .ticket) {
             let upcoming = personal.upcoming().filter { catalog.matches($0.title, query) }
             let past = personal.past().filter { catalog.matches($0.title, query) }
             List {
                 ForEach(groupByDay(upcoming) { $0.day }) { day in
                     Section(SGT.shortDay(day.day)) {
                         ForEach(day.entries) { ticket in
-                            NavigationLink(value: TicketRoute(id: ticket.id)) { TicketRow(ticket: ticket) }
+                            PickLink(pick: .ticket(ticket.id)) { TicketRow(ticket: ticket) }
                                 .swipeActions { delete(ticket) }
                         }
                     }
@@ -32,7 +32,7 @@ struct TicketsView: View {
                     Section {
                         DisclosureGroup("Past Tickets (\(past.count))", isExpanded: $showPast) {
                             ForEach(past) { ticket in
-                                NavigationLink(value: TicketRoute(id: ticket.id)) { TicketRow(ticket: ticket, showDay: true) }
+                                PickLink(pick: .ticket(ticket.id)) { TicketRow(ticket: ticket, showDay: true) }
                                     .swipeActions { delete(ticket) }
                             }
                         }
@@ -68,7 +68,6 @@ struct TicketsView: View {
                 }
             }
             .backupToolbar()
-            .cinemaDestinations()
         }
     }
 

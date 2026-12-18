@@ -57,6 +57,11 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 - Claude's cloud sessions have no Swift compiler: they check a change by running the workflow
   on their branch (Run workflow, branch to build = the branch, upload unticked) and reading
   the log.
+- Wide screens (the open iPhone Duo): every tab is a `SplitTab` (`Views/SplitTab.swift`), a
+  split view with the list or grid on one side and the film or tickets on the other, either
+  side of the fold; on a phone it collapses into the usual list-then-page. Rows open things
+  with `PickLink`, not `NavigationLink`. Built with Xcode 27.1 (GitHub's `xcode-27` Mac):
+  apps built with older Xcodes run at iPhone size on the open Duo.
 - Films are merged across cinemas by `FilmKey`, a port of `filmKey` in `site/app.js`. If that
   changes, port it and regenerate the test cases: `node ios/scripts/title-keys.js`.
 
@@ -64,6 +69,6 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 Cinema/App      app entry, tabs
 Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours
 Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router
-Cinema/Views    the tabs, film page, ticket page and editor, shared pieces
+Cinema/Views    the tabs (SplitTab), film page, ticket page and editor, shared pieces
 CinemaTests     merging, screenings, restore of a web-app backup
 ```

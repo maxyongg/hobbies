@@ -14,7 +14,7 @@ struct WantView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        SplitTab(placeholder: .film) {
             let keys = personal.want.filter { catalog.matches($0.value.title, query) }
             let listed = sort.apply(keys.keys.compactMap { catalog.byKey[$0] })
             let unlisted = keys.filter { catalog.byKey[$0.key] == nil }
@@ -26,7 +26,7 @@ struct WantView: View {
                 if !unlisted.isEmpty {
                     Section {
                         ForEach(unlisted) { entry in
-                            NavigationLink(value: FilmRoute(key: entry.key)) {
+                            PickLink(pick: .film(entry.key)) {
                                 HStack(spacing: 12) {
                                     PosterImage(urls: [entry.film.poster].compactMap { $0 }.compactMap { URL(string: $0) }, cornerRadius: 6)
                                         .frame(width: 52)
@@ -61,7 +61,6 @@ struct WantView: View {
             .navigationTitle("Want to See")
             .searchable(text: $query, prompt: "Search your list")
             .backupToolbar()
-            .cinemaDestinations()
         }
     }
 
@@ -70,7 +69,7 @@ struct WantView: View {
         if !films.isEmpty {
             Section(title) {
                 ForEach(films) { film in
-                    NavigationLink(value: FilmRoute(key: film.key)) { FilmRow(film: film) }
+                    PickLink(pick: .film(film.key)) { FilmRow(film: film) }
                         .swipeActions { remove(film.key) }
                         .contextMenu { FilmActions(film: film) }
                 }

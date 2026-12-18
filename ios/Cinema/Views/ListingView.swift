@@ -10,7 +10,7 @@ struct ListingView: View {
     @State private var width: CGFloat = 390
 
     var body: some View {
-        NavigationStack {
+        SplitTab(placeholder: .film) {
             let films = sort.apply(catalog.search(catalog.visibleFilms(hiding: Hidden.decode(hiddenRaw)).filter { $0.showing == showing }, query))
             ScrollView {
                 if showing == .soon, films.contains(where: { !$0.onSale.isEmpty }) {
@@ -35,7 +35,6 @@ struct ListingView: View {
                     FilterMenu(sort: $sort, hiddenRaw: $hiddenRaw)
                 }
             }
-            .cinemaDestinations()
         }
     }
 
@@ -89,11 +88,18 @@ struct ListingView: View {
 struct FilmCard: View {
     let film: Film
     @Environment(Personal.self) private var personal
+    @Environment(\.shownPick) private var shown
 
     var body: some View {
-        NavigationLink(value: FilmRoute(key: film.key)) {
+        PickLink(pick: .film(film.key), row: false) {
             VStack(alignment: .leading, spacing: 5) {
                 PosterImage(urls: film.posters)
+                    .overlay {
+                        // The film open beside the grid (wide screens).
+                        if shown == .film(film.key) {
+                            RoundedRectangle(cornerRadius: 10).strokeBorder(Color.accentColor, lineWidth: 3)
+                        }
+                    }
                     .overlay(alignment: .topTrailing) {
                         if personal.wants(film.key) {
                             Image(systemName: "star.fill")
