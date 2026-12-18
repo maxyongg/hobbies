@@ -1,0 +1,124 @@
+name: ios
+
+# Builds the iPhone app in ios/, runs its tests, and uploads it to TestFlight.
+# Copy this file to .github/workflows/ios.yml (Claude can't write workflow files).
+#
+# Runs when ios/ changes on main, once a month (a TestFlight build expires after 90 days),
+# and by hand: Actions → ios → Run workflow, for any branch (untick "upload" to only build and test).
+# Without the App Store Connect secrets (see ios/README.md) it builds and tests only.
+# The Mac and Xcode can be chosen per run (inputs) or for every run (repository variables
+# IOS_RUNNER, IOS_XCODE); unset, it uses xcode-27 (macOS 27, Xcode 27.1 by default). GitHub names
+# its Mac images after Xcode: xcode-27; there is no macos-27.
+on:
+  push:
+    branches: [main]
+    paths: [ios/**]
+  schedule:
+    - cron: "41 3 1 * *" # 11:41 SGT on the 1st
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to build
+        default: main
+      upload:
+        description: Upload to TestFlight
+        type: boolean
+        default: true
+      runner:
+        description: Mac image (runs-on label), e.g. xcode-27 or macos-26
+        default: ""
+      xcode:
+        description: Xcode version on that image, e.g. 27.1
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ inputs.ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner || vars.IOS_RUNNER || 'xcode-27' }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Pick Xcode
+        env:
+          XCODE: ${{ inputs.xcode || vars.IOS_XCODE }}
+        run: |
+          ls -d /Applications/Xcode*.app
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "/Applications/Xcode_$XCODE.app"; fi
+          xcodebuild -version
+          xcrun simctl list devicetypes | grep -iE 'duo|iphone (1[7-9]|2[0-9]|air)' || true
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Test
+        run: |
+          set -o pipefail
+          # Any iPhone simulator this Mac has. Some images come with none (macos-26 20261207):
+          # then download the iOS simulator, and if even that fails, only compile the tests.
+          pick() { xcrun simctl list devices available --json | jq -r '[.devices | to_entries[]
+            | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid // empty'; }
+          udid=$(pick || true)
+          if [ -z "$udid" ] && xcodebuild -downloadPlatform iOS; then
+            runtime=$(xcrun simctl list runtimes available --json | jq -c '[.runtimes[] | select(.name | startswith("iOS"))] | last')
+            model=$(jq -r '[(.supportedDeviceTypes // [])[] | select(.name | startswith("iPhone"))] | last | .identifier' <<<"$runtime" || true)
+            udid=$(xcrun simctl create "Test iPhone" "$model" "$(jq -r .identifier <<<"$runtime")" || true)
+          fi
+          if [ -z "$udid" ]; then
+            echo "::warning::No iPhone simulator on this runner: the tests were compiled but not run."
+            xcodebuild build-for-testing -project Cinema.xcodeproj -scheme Cinema \
+              -destination 'generic/platform=iOS Simulator' -quiet
+            exit 0
+          fi
+          xcodebuild test -project Cinema.xcodeproj -scheme Cinema -destination "id=$udid" \
+            -resultBundlePath "$RUNNER_TEMP/tests.xcresult" -quiet
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" --compact \
+            | jq -r '"Tests: \(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped"' | tee -a "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Archive and upload to TestFlight
+        if: env.ASC_KEY_ID != '' && (github.event_name != 'workflow_dispatch' || inputs.upload)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -o pipefail
+          key="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key"
+          # App Store Connect key: Xcode signs in the cloud and registers what it needs.
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key"
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          build="$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
+          xcodebuild archive -project Cinema.xcodeproj -scheme Cinema -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Cinema.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$build" "${auth[@]}" -quiet
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Cinema.xcarchive" \
+            -exportOptionsPlist ExportOptions.plist -exportPath "$RUNNER_TEMP/export" "${auth[@]}"
+          echo "Uploaded build $build. It reaches TestFlight once App Store Connect has processed it (about 10–30 minutes)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Keep the test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests.xcresult
+          path: ${{ runner.temp }}/tests.xcresult
+          if-no-files-found: ignore

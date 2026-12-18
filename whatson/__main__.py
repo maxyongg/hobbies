@@ -1,6 +1,8 @@
 """CLI.
 
     python -m whatson run [--dry-run] [--source KEY ...]
+    python -m whatson wake [--hello]   silent push to the iPhone app, once the site is published
+                                       (--hello: also a visible test notification)
     python -m whatson sources
 """
 
@@ -27,6 +29,8 @@ def main(argv=None) -> int:
     r.add_argument("--source", action="append", choices=[s.key for s in SOURCES], help="limit to these sources")
     r.add_argument("--data", type=Path, default=ROOT / "data" / "items.json")
     r.add_argument("--status", type=Path, default=ROOT / "data" / "status.json")
+    w = sub.add_parser("wake", help="silent push so the iPhone app checks the new listings (after deploy)")
+    w.add_argument("--hello", action="store_true", help="also a visible test notification")
     sub.add_parser("sources", help="list sources")
     args = ap.parse_args(argv)
 
@@ -38,10 +42,20 @@ def main(argv=None) -> int:
         return 0
 
     http = Http()
-    sources = [s for s in SOURCES if not args.source or s.key in args.source]
     notifier = notify.from_env(http)
+    if args.cmd == "wake":
+        # Never fails the workflow: the app also checks whenever it's opened.
+        try:
+            notifier.wake()
+            if args.hello:
+                notifier.hello()
+        except Exception as e:  # noqa: BLE001
+            logging.warning("wake push failed: %s", e)
+        return 0
+
+    sources = [s for s in SOURCES if not args.source or s.key in args.source]
     if not notifier.configured:
-        logging.warning("NTFY_TOPIC not set: new items are logged, not pushed")
+        logging.warning("NTFY_TOPIC and APNS_* not set: new items are logged, not pushed")
     store = Store(args.data)
     # Ratings run before alerts, so a new film's push can give its runtime.
     status = runner.run(sources, store, notifier, http, status_path=args.status, dry_run=args.dry_run,
