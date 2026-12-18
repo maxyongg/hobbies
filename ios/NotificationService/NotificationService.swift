@@ -1,8 +1,9 @@
-import UserNotifications
+@preconcurrency import UserNotifications
 
 /// Adds the film's poster to a new-film notification from the scheduled run: the push carries
 /// its address ("image"; whatson/notify.py `Apns`) and "mutable-content", which brings it here.
-final class NotificationService: UNNotificationServiceExtension {
+/// Its state is only touched on the main actor, hence `@unchecked Sendable`.
+final class NotificationService: UNNotificationServiceExtension, @unchecked Sendable {
     private var content: UNMutableNotificationContent?
     private var deliver: ((UNNotificationContent) -> Void)?
 
@@ -15,12 +16,10 @@ final class NotificationService: UNNotificationServiceExtension {
             DispatchQueue.main.async { self.finish() }
             return
         }
-        Task {
+        Task { @MainActor in
             let attachment = await PosterAttachment.make(from: url, timeout: 20)
-            DispatchQueue.main.async {
-                if let attachment { self.content?.attachments = [attachment] }
-                self.finish()
-            }
+            if let attachment { self.content?.attachments = [attachment] }
+            self.finish()
         }
     }
 
