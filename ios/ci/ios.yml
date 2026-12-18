@@ -7,7 +7,8 @@ name: ios
 # and by hand: Actions → ios → Run workflow, for any branch (untick "upload" to only build and test).
 # Without the App Store Connect secrets (see ios/README.md) it builds and tests only.
 # The Mac and Xcode can be chosen per run (inputs) or for every run (repository variables
-# IOS_RUNNER, IOS_XCODE); unset, it uses macos-26 and that image's default Xcode.
+# IOS_RUNNER, IOS_XCODE); unset, it uses xcode-27 (macOS 27, Xcode 27.1 by default). GitHub names
+# its Mac images after Xcode: xcode-27; there is no macos-27.
 on:
   push:
     branches: [main]
@@ -24,7 +25,7 @@ on:
         type: boolean
         default: true
       runner:
-        description: Mac image (runs-on label), e.g. macos-26
+        description: Mac image (runs-on label), e.g. xcode-27 or macos-26
         default: ""
       xcode:
         description: Xcode version on that image, e.g. 27.1
@@ -39,7 +40,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || vars.IOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ inputs.runner || vars.IOS_RUNNER || 'xcode-27' }}
     timeout-minutes: 60
     defaults:
       run:
@@ -60,7 +61,7 @@ jobs:
           ls -d /Applications/Xcode*.app
           if [ -n "$XCODE" ]; then sudo xcode-select -s "/Applications/Xcode_$XCODE.app"; fi
           xcodebuild -version
-          xcrun simctl list devicetypes | grep -i 'iphone' | tail -n 8 || true
+          xcrun simctl list devicetypes | grep -iE 'duo|iphone (1[7-9]|2[0-9]|air)' || true
 
       - name: Generate the Xcode project
         run: |
