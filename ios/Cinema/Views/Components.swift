@@ -68,40 +68,47 @@ struct PosterImage: View {
 // MARK: Small pieces
 
 /// Wraps its children onto new lines (cinema tags, screening times).
+///
+/// Measuring and placing break lines in the same place: both use the width the parent proposed
+/// (with half a point to spare), never the bounds. The bounds are the measured size rounded to
+/// pixels, so wrapping at their edge could send the last tag to a line that measuring never
+/// counted, and it overlapped the text below ("Filmhouse Shaw" on a card, 1.2).
 struct FlowLayout: Layout {
     var spacing: CGFloat = 6
     var lineSpacing: CGFloat = 6
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? .infinity
+        arrange(subviews, width: proposal.width ?? .infinity).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let arranged = arrange(subviews, width: proposal.width ?? .infinity)
+        for (view, frame) in zip(subviews, arranged.frames) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                       proposal: ProposedViewSize(frame.size))
+        }
+    }
+
+    /// Each child's frame, and the size of the whole, with lines at most `width` wide.
+    func arrange(_ subviews: Subviews, width: CGFloat) -> (frames: [CGRect], size: CGSize) {
+        arrange(sizes: subviews.map { $0.sizeThatFits(.unspecified) }, width: width)
+    }
+
+    func arrange(sizes: [CGSize], width: CGFloat) -> (frames: [CGRect], size: CGSize) {
+        var frames: [CGRect] = []
         var x: CGFloat = 0, y: CGFloat = 0, line: CGFloat = 0, widest: CGFloat = 0
-        for view in subviews {
-            let size = view.sizeThatFits(.unspecified)
-            if x > 0, x + size.width > maxWidth {
+        for size in sizes {
+            if x > 0, x + size.width > width + 0.5 {
                 y += line + lineSpacing
                 x = 0
                 line = 0
             }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
             widest = max(widest, x + size.width)
             x += size.width + spacing
             line = max(line, size.height)
         }
-        return CGSize(width: widest, height: y + line)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX, y = bounds.minY, line: CGFloat = 0
-        for view in subviews {
-            let size = view.sizeThatFits(.unspecified)
-            if x > bounds.minX, x + size.width > bounds.maxX {
-                y += line + lineSpacing
-                x = bounds.minX
-                line = 0
-            }
-            view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            line = max(line, size.height)
-        }
+        return (frames, CGSize(width: widest, height: y + line))
     }
 }
 

@@ -67,6 +67,11 @@ Restore from a Backup… and pick that file. Backups also go the other way.
   downloads the site's files itself (`Catalog`, shared with the app) and reads your lists and
   the app's last copy from the App Group `group.io.github.maxyongg.cinema` (`Storage`). Taps
   open `cinema://open?tab=…&film=…|ticket=…` links (`DeepLink`, handled by `OpenRequest`).
+- Letterboxd ratings: since 15 Dec 2026 Letterboxd answers GitHub's servers with HTTP 403, so
+  films listed since have none in the site's data. The app looks those up itself from the
+  phone (`Data/Letterboxd.swift`): letterboxd.com/tmdb/<id>/, one a second, up to 30 after
+  each refresh, each film again after 3–14 days, nothing for a day after a 403/429. Saved in
+  the App Group (`letterboxd.json`), so the widget shows them; the data's own rating wins.
 - Films are merged across cinemas by `FilmKey`, a port of `filmKey` in `site/app.js`. If that
   changes, port it and regenerate the test cases: `node ios/scripts/title-keys.js`.
 
@@ -74,8 +79,8 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 Cinema/App      app entry, tabs
 Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours
 Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router,
-                Storage (App Group folders, widget links)
+                Storage (App Group folders, widget links), Letterboxd (ratings the data lacks)
 Cinema/Views    the tabs (SplitTab), film page, ticket page and editor, shared pieces
 Widgets         the Home Screen widget
-CinemaTests     merging, screenings, restore of a web-app backup, widget links
+CinemaTests     merging, screenings, restore of a web-app backup, widget links, Letterboxd, tags
 ```

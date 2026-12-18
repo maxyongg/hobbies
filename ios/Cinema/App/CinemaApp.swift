@@ -25,14 +25,21 @@ struct CinemaApp: App {
                 .task {
                     catalog.loadCache()
                     await catalog.refresh()
+                    await catalog.lookUpLetterboxd()
                 }
                 // The widget shows the same listings and lists: redraw it when they change.
                 .onChange(of: catalog.lastRefresh) { WidgetCenter.shared.reloadAllTimelines() }
+                .onChange(of: catalog.phoneRatingsFound) { WidgetCenter.shared.reloadAllTimelines() }
                 .onChange(of: personal.tickets) { WidgetCenter.shared.reloadAllTimelines() }
                 .onChange(of: personal.want) { WidgetCenter.shared.reloadAllTimelines() }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await catalog.refreshIfStale() } }
+            if phase == .active {
+                Task {
+                    await catalog.refreshIfStale()
+                    await catalog.lookUpLetterboxd()
+                }
+            }
         }
     }
 }

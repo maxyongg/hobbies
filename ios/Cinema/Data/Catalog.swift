@@ -22,9 +22,13 @@ final class Catalog {
     private(set) var refreshing = false
     private(set) var error: String?
     private(set) var lastRefresh: Date?
+    /// Goes up when the phone finds Letterboxd ratings (Letterboxd.swift), so the widget reloads.
+    private(set) var phoneRatingsFound = 0
+    private var lookingUpLetterboxd = false
 
     private var ratings: RatingsData?
     private var showtimes: [String: [Screening]] = [:]
+    private var phoneRatings: [String: Letterboxd.Entry] = [:]
     // filmKey and cleanTitle use several regular expressions: work them out once per title.
     private var keys: [String: String] = [:]
     private var cleans: [String: String] = [:]
@@ -34,7 +38,10 @@ final class Catalog {
     init(cacheFolder: URL? = nil) {
         self.cacheFolder = cacheFolder ?? Storage.listings
         try? FileManager.default.createDirectory(at: self.cacheFolder, withIntermediateDirectories: true)
+        phoneRatings = Letterboxd.load(from: letterboxdFile).films
     }
+
+    private var letterboxdFile: URL { cacheFolder.appending(path: Letterboxd.fileName) }
 
     // MARK: Cinemas
 
@@ -126,11 +133,59 @@ final class Catalog {
 
     func rating(for items: [Item]) -> Rating? {
         for item in items {
-            if let id = ratings?.items?[item.key], let film = ratings?.films?[id] {
+            if let id = ratings?.items?[item.key], var film = ratings?.films?[id] {
+                // The data's own Letterboxd rating, else the one the phone looked up.
+                if film.letterboxd == nil, let found = phoneRatings[id], let value = found.rating {
+                    film.letterboxd = value
+                    film.letterboxdURL = found.url ?? film.letterboxdURL
+                }
                 return Rating(tmdbID: id, film: film)
             }
         }
         return nil
+    }
+
+    /// TMDb ids of listed films that have no Letterboxd rating in the data, showing now first.
+    var missingLetterboxd: [String] {
+        var seen = Set<String>()
+        let ordered = films.filter { $0.showing == .now } + films.filter { $0.showing != .now }
+        return ordered.compactMap(\.rating?.tmdbID).filter { id in
+            ratings?.films?[id]?.letterboxd == nil && seen.insert(id).inserted
+        }
+    }
+
+    /// Looks up, from the phone, Letterboxd ratings the data lacks (see Letterboxd.swift).
+    func lookUpLetterboxd() async {
+        guard !lookingUpLetterboxd, ratings?.films != nil else { return }
+        lookingUpLetterboxd = true
+        defer { lookingUpLetterboxd = false }
+        var saved = Letterboxd.load(from: letterboxdFile)
+        let todo = Letterboxd.due(missingLetterboxd, saved: saved).prefix(Letterboxd.perPass)
+        var found = 0
+        pass: for (n, id) in todo.enumerated() {
+            if n > 0 { try? await Task.sleep(for: Letterboxd.gap) }
+            if Task.isCancelled { break }
+            switch await Letterboxd.fetch(id) {
+            case .page(let rating, let url):
+                saved.films[id] = Letterboxd.Entry(rating: rating, url: url, checked: Date())
+                if rating != nil { found += 1 }
+            case .missing:
+                saved.films[id] = Letterboxd.Entry(rating: nil, url: nil, checked: Date())
+            case .refused:
+                saved.pausedUntil = Date().addingTimeInterval(Letterboxd.pause)
+                break pass
+            case .failed:
+                break pass  // offline or Letterboxd is down: next pass
+            }
+        }
+        let known = Set(ratings?.films?.keys.map { $0 } ?? [])
+        saved.films = saved.films.filter { known.contains($0.key) }  // films no longer listed
+        Letterboxd.save(saved, to: letterboxdFile)
+        if found > 0 {
+            phoneRatings = saved.films
+            rebuild()
+            phoneRatingsFound += found
+        }
     }
 
     func sessions(for items: [Item], after now: String = SGT.stamp()) -> [Session] {
