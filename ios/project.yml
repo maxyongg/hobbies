@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
+    MARKETING_VERSION: "1.2"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
 targets:
@@ -33,6 +33,17 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # cinema://open?… links from the widget (DeepLink in Cinema/Data/Storage.swift)
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.maxyongg.cinema
+            CFBundleURLSchemes: [cinema]
+    # Shared with the widget: your lists and the last listings (Storage).
+    entitlements:
+      path: Support/Cinema.entitlements
+      properties:
+        com.apple.security.application-groups: [group.io.github.maxyongg.cinema]
+    dependencies:
+      - target: CinemaWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema
@@ -40,6 +51,37 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+  # The Home Screen widget (WidgetKit). It reads the site's listings itself and, through the
+  # App Group, the app's last copy and your lists, so it shares the app's model and data code.
+  CinemaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Cinema/Model
+      - path: Cinema/Data/Catalog.swift
+      - path: Cinema/Data/Personal.swift
+      - path: Cinema/Data/Storage.swift
+    info:
+      path: Support/Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: Cinema
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Support/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.io.github.maxyongg.cinema]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
         ENABLE_USER_SCRIPT_SANDBOXING: YES
   CinemaTests:
     type: bundle.unit-test

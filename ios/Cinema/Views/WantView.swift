@@ -14,7 +14,7 @@ struct WantView: View {
     }
 
     var body: some View {
-        SplitTab(placeholder: .film) {
+        SplitTab(tab: .want, placeholder: .film) {
             let keys = personal.want.filter { catalog.matches($0.value.title, query) }
             let listed = sort.apply(keys.keys.compactMap { catalog.byKey[$0] })
             let unlisted = keys.filter { catalog.byKey[$0.key] == nil }

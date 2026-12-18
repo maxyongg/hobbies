@@ -8,7 +8,7 @@ struct NewView: View {
     @State private var query = ""
 
     var body: some View {
-        SplitTab(placeholder: .film) {
+        SplitTab(tab: .new, placeholder: .film) {
             let items = catalog.newItems(hiding: Hidden.decode(hiddenRaw)).filter { catalog.matches($0.title, query) }
             List {
                 ForEach(groupByDay(items) { String(($0.firstSeen ?? "").prefix(10)) }) { day in

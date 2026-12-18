@@ -32,8 +32,7 @@ final class Catalog {
     private let cacheFolder: URL
 
     init(cacheFolder: URL? = nil) {
-        self.cacheFolder = cacheFolder
-            ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appending(path: "data", directoryHint: .isDirectory)
+        self.cacheFolder = cacheFolder ?? Storage.listings
         try? FileManager.default.createDirectory(at: self.cacheFolder, withIntermediateDirectories: true)
     }
 

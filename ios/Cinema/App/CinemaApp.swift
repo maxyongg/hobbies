@@ -1,15 +1,19 @@
 import SwiftUI
+import WidgetKit
 
 @main
 struct CinemaApp: App {
     @State private var catalog = Catalog()
-    @State private var personal = Personal()
+    @State private var personal: Personal
     @State private var router = Router()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
         // Room for posters, so scrolling back doesn't fetch them again.
         URLCache.shared = URLCache(memoryCapacity: 32 << 20, diskCapacity: 256 << 20)
+        // Lists from 1.0/1.1 move to where the widget can read them, before they're opened.
+        Storage.moveOldLists()
+        _personal = State(initialValue: Personal())
     }
 
     var body: some Scene {
@@ -22,6 +26,10 @@ struct CinemaApp: App {
                     catalog.loadCache()
                     await catalog.refresh()
                 }
+                // The widget shows the same listings and lists: redraw it when they change.
+                .onChange(of: catalog.lastRefresh) { WidgetCenter.shared.reloadAllTimelines() }
+                .onChange(of: personal.tickets) { WidgetCenter.shared.reloadAllTimelines() }
+                .onChange(of: personal.want) { WidgetCenter.shared.reloadAllTimelines() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await catalog.refreshIfStale() } }
@@ -61,6 +69,12 @@ struct RootView: View {
             .badge(personal.upcoming().count)
         }
         .minimizingTabBar()
+        .onOpenURL { url in
+            // From the widget: switch tab; that tab's SplitTab opens the film or tickets.
+            guard let request = OpenRequest(url: url) else { return }
+            tab = request.tab
+            router.request = request
+        }
         .sheet(item: $router.editor) { draft in
             TicketEditor(draft: draft)
         }

@@ -28,7 +28,7 @@ struct Ticket: Codable, Hashable, Identifiable {
     var day: String { String(start.prefix(10)) }
 }
 
-/// Want to See and Tickets: kept on this iPhone only (Application Support), never on the
+/// Want to See and Tickets: kept on this iPhone only (Storage.personal), never on the
 /// public site. Back up / restore uses the web app's backup format, so lists move both ways.
 @MainActor @Observable
 final class Personal {
@@ -44,8 +44,7 @@ final class Personal {
     private var file: URL { folder.appending(path: "lists.json") }
 
     init(folder: URL? = nil) {
-        self.folder = folder
-            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "Personal", directoryHint: .isDirectory)
+        self.folder = folder ?? Storage.personal
         try? FileManager.default.createDirectory(at: self.folder.appending(path: "tickets", directoryHint: .isDirectory),
                                                  withIntermediateDirectories: true)
         load()

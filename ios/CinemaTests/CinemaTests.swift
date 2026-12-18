@@ -172,3 +172,28 @@ final class SGTTests: XCTestCase {
         XCTAssertEqual(Fmt.duration(45), "45m")
     }
 }
+
+/// The widget's links open the right tab and film or tickets.
+@MainActor
+final class DeepLinkTests: XCTestCase {
+    func testFilmLink() throws {
+        let key = "in the mood for love (2000)" // spaces and brackets survive the URL
+        let request = try XCTUnwrap(OpenRequest(url: DeepLink.film(key, tab: "new")))
+        XCTAssertEqual(request.tab, .new)
+        XCTAssertEqual(request.pick, .film(key))
+        XCTAssertFalse(request.eticket)
+    }
+
+    func testTicketLink() throws {
+        let request = try XCTUnwrap(OpenRequest(url: DeepLink.ticket("t1", eticket: true)))
+        XCTAssertEqual(request.tab, .tickets)
+        XCTAssertEqual(request.pick, .ticket("t1"))
+        XCTAssertTrue(request.eticket)
+    }
+
+    func testTabAndOtherLinks() throws {
+        XCTAssertNil(try XCTUnwrap(OpenRequest(url: DeepLink.tab("want"))).pick)
+        XCTAssertNil(OpenRequest(url: URL(string: "https://maxyongg.github.io/hobbies/")!))
+        XCTAssertNil(OpenRequest(url: URL(string: "cinema://open?tab=nowhere")!))
+    }
+}

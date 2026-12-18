@@ -2,10 +2,36 @@ import Observation
 import SafariServices
 import UIKit
 
-/// Opening the ticket page from anywhere (a film, a context menu, the Tickets tab).
+/// Opening the ticket page from anywhere (a film, a context menu, the Tickets tab), and
+/// links into the app (the widget's).
 @MainActor @Observable
 final class Router {
     var editor: TicketDraft?
+    /// A link to open: the tab is switched to, and its SplitTab takes the pick.
+    var request: OpenRequest?
+    /// Tickets to show the saved e-ticket of, once their page is open.
+    var eticket: String?
+}
+
+/// cinema://open?tab=new&film=<key>, …?tab=tickets&ticket=<id>&eticket=1 (see DeepLink).
+struct OpenRequest: Equatable {
+    let id = UUID()
+    let tab: AppTab
+    let pick: Pick?
+    let eticket: Bool
+
+    init?(url: URL) {
+        guard let query = DeepLink.query(url), let tab = AppTab(rawValue: query["tab"] ?? "") else { return nil }
+        self.tab = tab
+        if let key = query["film"], !key.isEmpty {
+            pick = .film(key)
+        } else if let id = query["ticket"], !id.isEmpty {
+            pick = .ticket(id)
+        } else {
+            pick = nil
+        }
+        eticket = query["eticket"] == "1"
+    }
 }
 
 struct TicketDraft: Identifiable {

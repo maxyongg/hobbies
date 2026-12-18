@@ -11,7 +11,7 @@ struct TicketsView: View {
     @State private var showPast = false
 
     var body: some View {
-        SplitTab(placeholder: .ticket) {
+        SplitTab(tab: .tickets, placeholder: .ticket) {
             let upcoming = personal.upcoming().filter { catalog.matches($0.title, query) }
             let past = personal.past().filter { catalog.matches($0.title, query) }
             List {
@@ -208,6 +208,14 @@ struct TicketDetailView: View {
             .sheet(isPresented: $addToCalendar) {
                 EventEditor(ticket: ticket, minutes: film?.rating?.runtime) { addToCalendar = false }
                     .ignoresSafeArea()
+            }
+            .task(id: router.eticket) {
+                // Opened from the widget: straight to the e-ticket, as at the cinema door.
+                guard router.eticket == id else { return }
+                router.eticket = nil
+                guard image != nil else { return }
+                try? await Task.sleep(for: .milliseconds(400))
+                showImage = true
             }
             .confirmationDialog("Delete your tickets for \(ticket.title)?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete Tickets", role: .destructive) {

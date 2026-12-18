@@ -14,7 +14,9 @@ struct OpenPick {
 
 extension EnvironmentValues {
     @Entry var openPick = OpenPick()
-    /// The film or tickets shown beside the list, on a wide screen only, so the list can mark it.
+    /// The list shares the screen with what it opens (side by side), rather than opening it as a page.
+    @Entry var splitPicks = false
+    /// The film or tickets shown beside the list, so the list can mark it.
     @Entry var shownPick: Pick? = nil
 }
 
@@ -31,44 +33,62 @@ struct SplitPlaceholder {
 }
 
 /// One tab: its list or grid, and the film or tickets picked from it.
-/// On an iPhone, and the closed iPhone Duo, the pick opens over the list as a page of its own.
-/// On a wide screen (the open iPhone Duo) it shows beside the list: the split view keeps the two
-/// columns either side of the fold. Folding or unfolding keeps what was picked.
+/// - Landscape on a wide screen (the open iPhone Duo, a large iPhone turned sideways): side by
+///   side, the split view keeping the two columns either side of the fold.
+/// - Otherwise (an iPhone, the closed Duo, the open Duo in portrait): the list fills the screen
+///   and the pick opens over it as a page of its own (Max: in portrait the list is the main thing).
+/// Folding, unfolding or turning keeps what was picked.
 struct SplitTab<Sidebar: View>: View {
+    let tab: AppTab
     let placeholder: SplitPlaceholder
     @ViewBuilder var sidebar: Sidebar
     @Environment(Catalog.self) private var catalog
     @Environment(Personal.self) private var personal
+    @Environment(Router.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var pick: Pick?
-    @State private var column: NavigationSplitViewColumn = .sidebar
+    @State private var landscape = false
+
+    private var split: Bool { sizeClass == .regular && landscape }
 
     var body: some View {
-        NavigationSplitView(preferredCompactColumn: $column) {
-            sidebar
-        } detail: {
-            NavigationStack {
-                detail.cinemaDestinations()
+        Group {
+            if split {
+                NavigationSplitView {
+                    sidebar
+                } detail: {
+                    NavigationStack {
+                        detail(pick).cinemaDestinations()
+                    }
+                    .id(pick) // a new pick starts from its own page
+                }
+                .navigationSplitViewStyle(.balanced)
+            } else {
+                NavigationStack {
+                    sidebar
+                        .navigationDestination(item: $pick) { detail($0) }
+                        .cinemaDestinations()
+                }
             }
-            .id(pick) // a new pick starts from its own page
         }
-        .navigationSplitViewStyle(.balanced)
-        .environment(\.openPick, OpenPick { new in
-            pick = new
-            column = .detail
-        })
-        .environment(\.shownPick, sizeClass == .regular ? pick : nil)
+        .onGeometryChange(for: Bool.self) { proxy in
+            proxy.size.width > proxy.size.height
+        } action: { wide in
+            landscape = wide
+        }
+        .environment(\.openPick, OpenPick { pick = $0 })
+        .environment(\.splitPicks, split)
+        .environment(\.shownPick, split ? pick : nil)
         .onChange(of: pickExists) { _, exists in
             // Tickets deleted, or a film no longer listed: back to the list.
-            if !exists {
-                pick = nil
-                column = .sidebar
-            }
+            if !exists { pick = nil }
         }
+        .onAppear(perform: takeRequest)
+        .onChange(of: router.request) { takeRequest() }
     }
 
     @ViewBuilder
-    private var detail: some View {
+    private func detail(_ pick: Pick?) -> some View {
         switch pick {
         case .film(let key):
             FilmDetailView(key: key)
@@ -87,18 +107,26 @@ struct SplitTab<Sidebar: View>: View {
         case nil: true
         }
     }
+
+    /// A link from the widget for this tab.
+    private func takeRequest() {
+        guard let request = router.request, request.tab == tab else { return }
+        router.request = nil
+        if request.eticket, case .ticket(let id) = request.pick { router.eticket = id }
+        if let new = request.pick { pick = new }
+    }
 }
 
 /// A row or poster that opens a film or tickets (see SplitTab).
 struct PickLink<Content: View>: View {
     let pick: Pick
-    /// List rows get a chevron on a phone, as navigation rows do, and a highlight beside the
-    /// open page on a wide screen. Posters mark themselves (FilmCard).
+    /// List rows get a chevron when they open a page, as navigation rows do, and a highlight
+    /// while shown beside the list. Posters mark themselves (FilmCard).
     var row = true
     @ViewBuilder var content: Content
     @Environment(\.openPick) private var openPick
+    @Environment(\.splitPicks) private var split
     @Environment(\.shownPick) private var shown
-    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         Button {
@@ -108,7 +136,7 @@ struct PickLink<Content: View>: View {
                 HStack(spacing: 8) {
                     content
                     Spacer(minLength: 0)
-                    if sizeClass != .regular {
+                    if !split {
                         Image(systemName: "chevron.forward")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(.tertiary)

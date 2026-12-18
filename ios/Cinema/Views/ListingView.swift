@@ -10,7 +10,7 @@ struct ListingView: View {
     @State private var width: CGFloat = 390
 
     var body: some View {
-        SplitTab(placeholder: .film) {
+        SplitTab(tab: showing == .now ? .now : .soon, placeholder: .film) {
             let films = sort.apply(catalog.search(catalog.visibleFilms(hiding: Hidden.decode(hiddenRaw)).filter { $0.showing == showing }, query))
             ScrollView {
                 if showing == .soon, films.contains(where: { !$0.onSale.isEmpty }) {
