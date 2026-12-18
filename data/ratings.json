@@ -73,6 +73,12 @@
   "filmhouse:272": "795811",
   "filmhouse:273": "1156125",
   "filmhouse:275": "957457",
+  "filmhouse:276": "603",
+  "filmhouse:278": "743208",
+  "filmhouse:279": "78",
+  "filmhouse:280": "335984",
+  "filmhouse:281": "3082",
+  "filmhouse:282": "264660",
   "filmhouse:85": "313369",
   "gv:1332": "1117898",
   "gv:1392": "1248832",
@@ -324,7 +330,8 @@
   "shaw:2136": "1517333",
   "shaw:2137": "1297467",
   "shaw:2138": "1401586",
-  "shaw:2139": "1718699"
+  "shaw:2139": "1718699",
+  "shaw:2145": "1147572"
  },
  "films": {
   "55": {
@@ -342,6 +349,15 @@
    "imdb": 8.1,
    "letterboxd": 4.3,
    "letterboxd_url": "https://letterboxd.com/film/before-sunrise/"
+  },
+  "78": {
+   "title": "Blade Runner",
+   "year": 1982,
+   "imdb_id": "tt0083658",
+   "runtime": 118,
+   "imdb": 8.1,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "120": {
    "title": "The Lord of the Rings: The Fellowship of the Ring",
@@ -424,6 +440,15 @@
    "letterboxd": 4.1,
    "letterboxd_url": "https://letterboxd.com/film/die-hard/"
   },
+  "603": {
+   "title": "The Matrix",
+   "year": 1999,
+   "imdb_id": "tt0133093",
+   "runtime": 136,
+   "imdb": 8.7,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "655": {
    "title": "Paris, Texas",
    "year": 1984,
@@ -493,6 +518,15 @@
    "letterboxd": 4.1,
    "letterboxd_url": "https://letterboxd.com/film/alice-in-the-cities/",
    "runtime": 110
+  },
+  "3082": {
+   "title": "Modern Times",
+   "year": 1936,
+   "imdb_id": "tt0027977",
+   "runtime": 87,
+   "imdb": 8.5,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "4977": {
    "title": "Paprika",
@@ -761,6 +795,15 @@
    "letterboxd_url": "https://letterboxd.com/film/carol-2015/",
    "runtime": 118
   },
+  "264660": {
+   "title": "Ex Machina",
+   "year": 2015,
+   "imdb_id": "tt0470752",
+   "runtime": 108,
+   "imdb": 7.7,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "286237": {
    "title": "Sultan Mahmood Mangkat Di-Julang",
    "year": 1961,
@@ -805,6 +848,15 @@
    "imdb": null,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/rubbers/"
+  },
+  "335984": {
+   "title": "Blade Runner 2049",
+   "year": 2017,
+   "imdb_id": "tt1856101",
+   "runtime": 164,
+   "imdb": 8.0,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "376867": {
    "title": "Moonlight",
@@ -947,6 +999,15 @@
    "imdb": 3.2,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/disruption-2019/"
+  },
+  "743208": {
+   "title": "Tiong Bahru Social Club",
+   "year": 2020,
+   "imdb_id": "tt13081086",
+   "runtime": 88,
+   "imdb": 6.4,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "747509": {
    "title": "Ah Girl",
@@ -1204,6 +1265,15 @@
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/",
    "runtime": 108
+  },
+  "1147572": {
+   "title": "Narnia: The Magician's Nephew",
+   "year": 2027,
+   "imdb_id": "tt9077514",
+   "runtime": 120,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "1153576": {
    "title": "Street Fighter",
@@ -2487,6 +2557,14 @@
    "tmdb": 1088548,
    "checked": "2026-10-30"
   },
+  "blade runner": {
+   "tmdb": 78,
+   "checked": "2026-12-18"
+  },
+  "blade runner 2049": {
+   "tmdb": 335984,
+   "checked": "2026-12-18"
+  },
   "blue lock": {
    "tmdb": 1623376,
    "checked": "2026-10-30"
@@ -2710,6 +2788,10 @@
   "evil does not exist": {
    "tmdb": 1156125,
    "checked": "2026-11-24"
+  },
+  "ex machina": {
+   "tmdb": 264660,
+   "checked": "2026-12-18"
   },
   "exo planet 6 exhorizon in cinemas": {
    "tmdb": null,
@@ -2959,6 +3041,10 @@
    "tmdb": 848700,
    "checked": "2026-10-30"
   },
+  "modern times": {
+   "tmdb": 3082,
+   "checked": "2026-12-18"
+  },
   "monster house": {
    "tmdb": 9297,
    "checked": "2026-10-30"
@@ -2994,6 +3080,10 @@
   "my name aint suzie": {
    "tmdb": 187021,
    "checked": "2026-10-30"
+  },
+  "narnia the magicians nephew": {
+   "tmdb": 1147572,
+   "checked": "2026-12-18"
   },
   "national theatre live inter alia": {
    "tmdb": 1454209,
@@ -3207,6 +3297,10 @@
    "tmdb": 1401586,
    "checked": "2026-12-14"
   },
+  "spider man brand new brand new day": {
+   "tmdb": null,
+   "checked": "2026-12-18"
+  },
   "spider man brand new day": {
    "tmdb": 969681,
    "checked": "2026-10-30"
@@ -3351,6 +3445,10 @@
    "tmdb": 1386467,
    "checked": "2026-10-30"
   },
+  "the matrix": {
+   "tmdb": 603,
+   "checked": "2026-12-18"
+  },
   "the mongoose": {
    "tmdb": 1294189,
    "checked": "2026-10-30"
@@ -3430,6 +3528,10 @@
   "three girls walk into a bar": {
    "tmdb": 1196901,
    "checked": "2026-11-06"
+  },
+  "tiong bahru social club": {
+   "tmdb": 743208,
+   "checked": "2026-12-18"
   },
   "tochka masterclass with hwang young chang": {
    "tmdb": null,
