@@ -71,13 +71,18 @@ Restore from a Backup… and pick that file. Backups also go the other way.
   forbid scraping), so films matched since have no Letterboxd rating. The film page always has
   a Letterboxd button (`RatingButtons`): the rating when there is one, else ↗, opening the film
   in the Letterboxd app or Safari.
-- Notifications (1.3): new films come from the scheduled run as pushes (`whatson/notify.py`
-  `Apns`) to the addresses in the `APNS_TOKENS` secret (... → Notifications shows this
-  iPhone's); `NotificationService/` adds the poster. Want to See updates are worked out on the
-  phone (`Data/WantWatch.swift`) after each refresh: the silent push the run sends once the site
-  is published, iOS's background refresh, or opening the app. `App/AppModel.swift` holds the
-  app's state outside the views, so a background launch can use it; `App/AppDelegate.swift`
-  gets the token, silent pushes and taps.
+- Notifications (1.3, through Firebase since 1.3.1): the scheduled run (`whatson/notify.py`
+  `Fcm`) sends to Firebase Cloud Messaging topics, and every copy of the app subscribes itself
+  (`Data/Push.swift`) to the ones switched on in ... → Notifications: `films` (new films, on),
+  `problems` (broken-source warnings and the test from a run started by hand; off), and the
+  silent `wake`, always on. So anyone with the app from TestFlight gets them, with no list of
+  devices anywhere. `NotificationService/` adds the poster. Want to See updates are worked out on
+  the phone (`Data/WantWatch.swift`) after each refresh: the silent push the run sends once the
+  site is published, iOS's background refresh, or opening the app. `App/AppModel.swift` holds
+  the app's state outside the views, so a background launch can use it; `App/AppDelegate.swift`
+  hands Apple's push address to Firebase, and gets silent pushes and taps. Firebase needs the
+  app's `GoogleService-Info.plist`, which `ci/ios.yml` writes from the `FIREBASE_PLIST` secret
+  (not in the repo); without it the app builds without pushes from the run.
 - Films are merged across cinemas by `FilmKey`, a port of `filmKey` in `site/app.js`. If that
   changes, port it and regenerate the test cases: `node ios/scripts/title-keys.js`.
 
@@ -85,9 +90,10 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 Cinema/App      app entry, tabs, AppModel (state), AppDelegate (pushes)
 Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours
 Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router,
-                Storage (App Group folders, widget links), Notifications, WantWatch, PosterAttachment
+                Storage (App Group folders, widget links), Notifications, Push (Firebase), WantWatch,
+                PosterAttachment
 Cinema/Views    the tabs (SplitTab), film page, ticket page and editor, shared pieces
 Widgets         the Home Screen widget
 NotificationService  adds the poster to new-film pushes
-CinemaTests     merging, screenings, restore of a web-app backup, widget links, Letterboxd links, tags, Want to See notifications, notification taps
+CinemaTests     merging, screenings, restore of a web-app backup, widget links, Letterboxd links, tags, Want to See notifications, notification taps and switches
 ```

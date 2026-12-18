@@ -2,5 +2,5 @@ requests>=2.31
 beautifulsoup4>=4.12
 lxml>=5.0
 playwright>=1.45
-httpx[http2]>=0.27  # APNs (the iPhone app's notifications) needs HTTP/2
-PyJWT[crypto]>=2.8
+httpx>=0.27  # Firebase Cloud Messaging (the iPhone app's notifications)
+PyJWT[crypto]>=2.8  # signs in to Google with the Firebase service account

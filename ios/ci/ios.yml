@@ -63,6 +63,24 @@ jobs:
           xcodebuild -version
           xcrun simctl list devicetypes | grep -iE 'duo|iphone (1[7-9]|2[0-9]|air)' || true
 
+      # Firebase (notifications from the cinema check, 1.3.1): the app's GoogleService-Info.plist,
+      # kept out of the public repo. Without it the app builds without those notifications.
+      - name: Firebase settings
+        env:
+          FIREBASE_PLIST: ${{ secrets.FIREBASE_PLIST }}
+        run: |
+          if [ -z "$FIREBASE_PLIST" ]; then
+            echo "::warning::No FIREBASE_PLIST secret: this build gets no notifications from the cinema check."
+            exit 0
+          fi
+          printf '%s\n' "$FIREBASE_PLIST" > Cinema/GoogleService-Info.plist
+          plutil -lint Cinema/GoogleService-Info.plist
+          bundle=$(plutil -extract BUNDLE_ID raw Cinema/GoogleService-Info.plist)
+          if [ "$bundle" != io.github.maxyongg.cinema ]; then
+            echo "::error::FIREBASE_PLIST is for $bundle, not io.github.maxyongg.cinema: add the iOS app with that bundle ID in Firebase and use its file."
+            exit 1
+          fi
+
       - name: Generate the Xcode project
         run: |
           brew install xcodegen

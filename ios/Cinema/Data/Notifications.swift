@@ -2,16 +2,74 @@ import Foundation
 import Observation
 import UserNotifications
 
-/// Notifications: permission, this iPhone's push address, and posting the Want to See ones.
+/// Notifications: permission, what to send (... → Notifications), and posting the Want to See ones.
 ///
-/// New films come from the scheduled run as pushes (whatson/notify.py `Apns`), to the device
-/// tokens in the repository's APNS_TOKENS secret; ... → Notifications shows this iPhone's.
+/// New films and the cinema check's warnings come as pushes through Firebase topics (`Push`);
+/// Want to See ones are worked out on this iPhone (WantWatch) and posted here.
 @MainActor @Observable
 final class Notifications {
-    /// This iPhone's address for Apple's push service (hex).
-    var token: String?
-    var tokenError: String?
+    /// What this iPhone is notified about (... → Notifications).
+    enum Kind: String, CaseIterable {
+        case films      // new films at the alert cinemas: topic "films"
+        case want       // films on your Want to See list: worked out here, so no topic
+        case problems   // the cinema check's warnings and its test notification: topic "problems"
+
+        var topic: String? {
+            switch self {
+            case .films: Push.Topic.films
+            case .want: nil
+            case .problems: Push.Topic.problems
+            }
+        }
+
+        /// Off until switched on: warnings are for whoever runs the check (Max).
+        var onAtFirst: Bool { self != .problems }
+    }
+
+    private(set) var films: Bool
+    private(set) var want: Bool
+    private(set) var problems: Bool
+
+    /// Why this iPhone couldn't get a push address from Apple, if it couldn't.
+    var registrationError: String?
     private(set) var status: UNAuthorizationStatus = .notDetermined
+
+    @ObservationIgnored private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        func stored(_ kind: Kind) -> Bool { defaults.object(forKey: "notify.\(kind.rawValue)") as? Bool ?? kind.onAtFirst }
+        films = stored(.films)
+        want = stored(.want)
+        problems = stored(.problems)
+    }
+
+    func isOn(_ kind: Kind) -> Bool {
+        switch kind {
+        case .films: films
+        case .want: want
+        case .problems: problems
+        }
+    }
+
+    func set(_ kind: Kind, _ on: Bool) {
+        switch kind {
+        case .films: films = on
+        case .want: want = on
+        case .problems: problems = on
+        }
+        defaults.set(on, forKey: "notify.\(kind.rawValue)")
+        if let topic = kind.topic { Push.set(topic, on: on) }
+    }
+
+    /// Tells Firebase which topics this iPhone wants; called once Firebase has its address for
+    /// this iPhone (every launch), and as switches change. The silent "wake" is always on.
+    func syncTopics() {
+        Push.set(Push.Topic.wake, on: true)
+        for kind in Kind.allCases {
+            if let topic = kind.topic { Push.set(topic, on: isOn(kind)) }
+        }
+    }
 
     var allowed: Bool { [.authorized, .provisional, .ephemeral].contains(status) }
 
@@ -28,7 +86,7 @@ final class Notifications {
     }
 
     func post(_ alerts: [WantWatch.Alert]) async {
-        guard !alerts.isEmpty else { return }
+        guard want, !alerts.isEmpty else { return }
         await refreshStatus()
         guard allowed else { return }
         for alert in alerts {

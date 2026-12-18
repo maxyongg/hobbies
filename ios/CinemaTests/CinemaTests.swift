@@ -301,3 +301,24 @@ final class NotificationLinkTests: XCTestCase {
         XCTAssertNil(NotificationLink.url([:]))
     }
 }
+
+@MainActor
+final class NotificationChoiceTests: XCTestCase {
+    func testNewFilmsAndWantToSeeOnAtFirstProblemsOff() {
+        let defaults = UserDefaults(suiteName: "notification-choices-\(UUID())")!
+        let first = Notifications(defaults: defaults)
+        XCTAssertTrue(first.isOn(.films))
+        XCTAssertTrue(first.isOn(.want))
+        XCTAssertFalse(first.isOn(.problems))
+        XCTAssertEqual(Notifications.Kind.films.topic, "films")
+        XCTAssertNil(Notifications.Kind.want.topic)
+
+        // Kept for the next launch (Firebase is off in tests, so no topic changes).
+        first.set(.problems, true)
+        first.set(.want, false)
+        let next = Notifications(defaults: defaults)
+        XCTAssertTrue(next.isOn(.problems))
+        XCTAssertFalse(next.isOn(.want))
+        XCTAssertTrue(next.isOn(.films))
+    }
+}
