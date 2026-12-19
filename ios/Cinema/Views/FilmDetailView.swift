@@ -39,6 +39,9 @@ private struct FilmDetail: View {
                         VStack(spacing: 10) { ticketsButton; wantButton }
                     }
                     .padding(.top, 18)
+                    if let overview = film.rating?.film.overview, !overview.isEmpty {
+                        Synopsis(text: overview).padding(.top, 24)
+                    }
                     if !tickets.isEmpty {
                         yourTickets(tickets).padding(.top, 30)
                     }
@@ -209,6 +212,44 @@ private struct FilmDetail: View {
                 .accessibilityHint("Opens the film at \(catalog.name(source))")
             }
         }
+    }
+}
+
+/// TMDb's description of the film: four lines, the rest on a tap.
+private struct Synopsis: View {
+    let text: String
+    @State private var expanded = false
+
+    /// Roughly what fits in four lines on a phone; shorter ones show whole, with no More.
+    private var long: Bool { text.count > 200 }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(text)
+                .font(.body)
+                .foregroundStyle(Theme.ink)
+                .lineLimit(expanded || !long ? nil : 4)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 6) {
+                if long {
+                    Text(expanded ? "Less" : "More")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.amberText)
+                    Text("·").foregroundStyle(Theme.secondary)
+                }
+                Text("From TMDB. Not endorsed or certified by TMDB.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.secondary)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            guard long else { return }
+            withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(long ? .isButton : [])
+        .accessibilityHint(long ? (expanded ? "Shows less" : "Shows the whole description") : "")
     }
 }
 

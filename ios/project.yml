@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.4"
+    MARKETING_VERSION: "1.5"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
 # Notifications from the cinema check come through Firebase Cloud Messaging topics (1.3.1),
@@ -83,10 +83,12 @@ targets:
       - path: Cinema/Data/Catalog.swift
       - path: Cinema/Data/Personal.swift
       - path: Cinema/Data/Storage.swift
+      - path: Cinema/Fonts
     info:
       path: Support/Widgets-Info.plist
       properties:
         CFBundleDisplayName: Cinema
+        UIAppFonts: [SpaceGrotesk-SemiBold.ttf, SpaceGrotesk-Bold.ttf]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

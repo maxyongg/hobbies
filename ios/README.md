@@ -57,8 +57,10 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 - Claude's cloud sessions have no Swift compiler: they check a change by running the workflow
   on their branch (Run workflow, branch to build = the branch, upload unticked) and reading
   the log.
-- The look (1.4, "Marquee"): `Views/Theme.swift`. Space Grotesk Bold/SemiBold
-  (`Fonts/`, SIL Open Font License) for titles, amber for anything you can book (`Theme.amber`
+- The look (1.4, "Marquee"): colours, fonts and day blocks in `Model/Palette.swift` (`Theme`,
+  shared with the widget, which has the same look since 1.5), app-only pieces in
+  `Views/Theme.swift`. Space Grotesk Bold/SemiBold (`Fonts/`, SIL Open Font License, bundled
+  in the app and the widget) for titles, amber for anything you can book (`Theme.amber`
   with dark text for buttons and chips; `Theme.amberText`, deeper on light, for text and
   outlines, also the tint), and a ground and cards that follow the iPhone's Light/Dark setting.
 - Wide screens: every tab is a `SplitTab` (`Views/SplitTab.swift`). In landscape on a wide
@@ -71,6 +73,10 @@ Restore from a Backup… and pick that file. Backups also go the other way.
   downloads the site's files itself (`Catalog`, shared with the app) and reads your lists and
   the app's last copy from the App Group `group.io.github.maxyongg.cinema` (`Storage`). Taps
   open `cinema://open?tab=…&film=…|ticket=…` links (`DeepLink`, handled by `OpenRequest`).
+- Descriptions (1.5): the film page shows TMDb's description (`overview` in the site's
+  ratings, from the scheduled run's TMDb match; `Synopsis` in `FilmDetailView.swift`), four
+  lines with More, credited to TMDB as its terms ask. A wrong description means a wrong
+  match: fix it in `data/rating-overrides.json`.
 - Letterboxd: since 15 Dec 2026 Letterboxd answers the scheduled run with HTTP 403 (its terms
   forbid scraping), so films matched since have no Letterboxd rating. The film page always has
   a Letterboxd button (`RatingButtons`): the rating when there is one, else ↗, opening the film
@@ -92,7 +98,7 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 
 ```
 Cinema/App      app entry, tabs, AppModel (state), AppDelegate (pushes)
-Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours
+Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours, Palette
 Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router,
                 Storage (App Group folders, widget links), Notifications, Push (Firebase), WantWatch,
                 PosterAttachment

@@ -28,7 +28,10 @@ struct CinemaWidget: Widget {
     }
 }
 
-private let accent = Color(light: 0xB4441F, dark: 0xF08A5D)
+/// Titles in Space Grotesk SemiBold (the app's Marquee look), growing with the text size setting.
+private func titleFont(_ size: CGFloat, relativeTo style: Font.TextStyle) -> Font {
+    .custom(Theme.semiboldFont, size: size, relativeTo: style)
+}
 
 struct CinemaWidgetView: View {
     let entry: CinemaEntry
@@ -42,7 +45,8 @@ struct CinemaWidgetView: View {
                 ExtraLargeView(entry: entry)
             }
         }
-        .containerBackground(for: .widget) { Color(uiColor: .systemBackground) }
+        .foregroundStyle(Theme.ink)
+        .containerBackground(for: .widget) { Theme.ground }
         .widgetURL(DeepLink.tab("new"))
     }
 }
@@ -64,20 +68,20 @@ private struct MediumView: View {
     let entry: CinemaEntry
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Text("New").font(.caption.weight(.bold)).foregroundStyle(accent)
-                Text(counts(entry)).font(.caption).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("New").font(.display(18, relativeTo: .headline))
+                Text(counts(entry)).font(.caption.weight(.medium)).foregroundStyle(Theme.secondary)
                 Spacer(minLength: 0)
-                Image(systemName: "popcorn.fill").font(.caption).foregroundStyle(accent)
+                Image(systemName: "popcorn.fill").font(.caption).foregroundStyle(Theme.amberText)
             }
             if entry.new.isEmpty {
                 Spacer(minLength: 0)
-                Text(emptyText(entry)).font(.subheadline).foregroundStyle(.secondary)
+                Text(emptyText(entry)).font(.subheadline).foregroundStyle(Theme.secondary)
                 Spacer(minLength: 0)
             } else {
                 let films = Array(entry.new.prefix(4))
-                Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 8) {
+                Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 10) {
                     GridRow { cell(films, 0); cell(films, 1) }
                     GridRow { cell(films, 2); cell(films, 3) }
                 }
@@ -89,14 +93,14 @@ private struct MediumView: View {
     @ViewBuilder
     private func cell(_ films: [WidgetFilm], _ index: Int) -> some View {
         if index < films.count {
-            Link(destination: films[index].link) {
+            let film = films[index]
+            Link(destination: film.link) {
                 HStack(alignment: .top, spacing: 8) {
-                    Poster(image: films[index].poster, width: 30)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(films[index].title).font(.caption.weight(.semibold)).lineLimit(1)
-                        CinemaName(key: films[index].cinema).font(.caption2.weight(.semibold))
-                        Text(films[index].status).font(.caption2)
-                            .foregroundStyle(films[index].onSale ? accent : .secondary).lineLimit(1)
+                    Poster(image: film.poster, width: 30)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(film.title).font(titleFont(13, relativeTo: .caption)).lineLimit(1)
+                        CinemaName(key: film.cinema).font(.caption2.weight(.semibold))
+                        Status(film: film).font(.caption2)
                     }
                     Spacer(minLength: 0)
                 }
@@ -113,18 +117,19 @@ private struct ExtraLargeView: View {
     let entry: CinemaEntry
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Label("Cinema", systemImage: "popcorn.fill").font(.headline).foregroundStyle(accent)
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: "popcorn.fill").font(.headline).foregroundStyle(Theme.amberText)
+                Text("Cinema").font(.display(24, relativeTo: .title2))
                 Spacer(minLength: 0)
-                Text(counts(entry)).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                Text(counts(entry)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.secondary)
             }
-            SectionTitle(text: "New at Filmhouse, Shaw and AFA")
+            Text("New at Filmhouse, Shaw and AFA").eyebrow()
             Group {
                 if entry.new.isEmpty {
-                    Text(emptyText(entry)).font(.subheadline).foregroundStyle(.secondary)
+                    Text(emptyText(entry)).font(.subheadline).foregroundStyle(Theme.secondary)
                 } else {
-                    WholeRows(spacing: 10) {
+                    WholeRows(spacing: 12) {
                         ForEach(entry.new) { NewRow(film: $0) }
                     }
                 }
@@ -132,12 +137,12 @@ private struct ExtraLargeView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
             if let ticket = entry.ticket {
-                SectionTitle(text: "Your Next Tickets")
-                TicketRow(ticket: ticket)
+                Text("Next Up").eyebrow()
+                TicketCard(ticket: ticket)
             }
             if !entry.wanted.isEmpty {
-                SectionTitle(text: "Want to See · Showing Now")
-                VStack(alignment: .leading, spacing: 6) {
+                Text("Want to See · Showing Now").eyebrow()
+                VStack(alignment: .leading, spacing: 8) {
                     ForEach(entry.wanted.prefix(3)) { WantRow(film: $0) }
                 }
             }
@@ -150,19 +155,18 @@ private struct NewRow: View {
 
     var body: some View {
         Link(destination: film.link) {
-            HStack(alignment: .top, spacing: 10) {
-                Poster(image: film.poster, width: 38)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(film.title).font(.subheadline.weight(.semibold)).lineLimit(2)
+            HStack(alignment: .top, spacing: 12) {
+                Poster(image: film.poster, width: 40)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(film.title).font(titleFont(16, relativeTo: .subheadline)).lineLimit(2)
                     HStack(spacing: 4) {
                         CinemaName(key: film.cinema).fontWeight(.semibold)
-                        Text("·").foregroundStyle(.secondary)
-                        Text(film.status).foregroundStyle(film.onSale ? accent : .secondary)
+                        Text("·").foregroundStyle(Theme.secondary)
+                        Status(film: film)
                     }
                     .font(.caption)
-                    .lineLimit(1)
                     if let line = film.line {
-                        Text(line).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        Text(line).font(.caption).foregroundStyle(Theme.secondary).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)
@@ -171,28 +175,36 @@ private struct NewRow: View {
     }
 }
 
-private struct TicketRow: View {
+/// Your next ticket, as in the app's Tickets tab: the day as a block, the time in amber.
+private struct TicketCard: View {
     let ticket: WidgetTicket
 
     var body: some View {
+        let day = Theme.dayParts(ticket.dayKey)
         Link(destination: ticket.link) {
-            HStack(spacing: 10) {
-                Poster(image: ticket.poster, width: 30)
+            HStack(spacing: 12) {
+                VStack(spacing: 0) {
+                    Text(day.weekday).font(.caption2.weight(.semibold)).foregroundStyle(Theme.amberText)
+                    Text(day.number).font(.display(18, relativeTo: .headline))
+                }
+                .frame(width: 46, height: 46)
+                .background(Theme.ground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(ticket.day) · \(ticket.time)").font(.subheadline.weight(.bold)).foregroundStyle(accent)
-                    Text(ticket.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    if let cinema = ticket.cinema, !cinema.isEmpty {
-                        Text(cinema).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                    }
+                    Text(ticket.title).font(titleFont(15, relativeTo: .subheadline)).lineLimit(1)
+                    Text([ticket.day, ticket.time, ticket.cinema].compactMap { $0 }.filter { !$0.isEmpty }
+                            .joined(separator: " · "))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.amberText)
+                        .lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 if ticket.eticket {
-                    Image(systemName: "qrcode").font(.title3).foregroundStyle(.secondary)
+                    Image(systemName: "qrcode").font(.title3).foregroundStyle(Theme.amberText)
                         .accessibilityLabel("E-ticket saved")
                 }
             }
-            .padding(8)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
+            .padding(10)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 }
@@ -202,12 +214,12 @@ private struct WantRow: View {
 
     var body: some View {
         Link(destination: film.link) {
-            HStack(spacing: 8) {
-                Poster(image: film.poster, width: 22)
+            HStack(spacing: 10) {
+                Poster(image: film.poster, width: 24)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(film.title).font(.caption.weight(.semibold)).lineLimit(1)
+                    Text(film.title).font(titleFont(13, relativeTo: .caption)).lineLimit(1)
                     Text([film.cinemas, film.next].compactMap { $0 }.joined(separator: " · "))
-                        .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                        .font(.caption2).foregroundStyle(Theme.secondary).lineLimit(1)
                 }
                 Spacer(minLength: 0)
             }
@@ -217,11 +229,15 @@ private struct WantRow: View {
 
 // MARK: Pieces
 
-private struct SectionTitle: View {
-    let text: String
+/// "Showing now" / "Coming soon", or "Tickets on sale" in amber, as everything you can book is in the app.
+private struct Status: View {
+    let film: WidgetFilm
 
     var body: some View {
-        Text(text).font(.caption.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
+        Text(film.status)
+            .fontWeight(film.onSale ? .semibold : .regular)
+            .foregroundStyle(film.onSale ? Theme.amberText : Theme.secondary)
+            .lineLimit(1)
     }
 }
 
@@ -229,7 +245,7 @@ private struct CinemaName: View {
     let key: String
 
     var body: some View {
-        Text(Cinemas.shortNames[key] ?? key).foregroundStyle(Cinemas.color(key))
+        Text(Cinemas.shortNames[key] ?? key).foregroundStyle(Cinemas.color(key)).lineLimit(1)
     }
 }
 
@@ -245,12 +261,12 @@ private struct Poster: View {
                     .widgetAccentedRenderingMode(.fullColor)
                     .scaledToFill()
             } else {
-                Rectangle().fill(.quaternary)
-                    .overlay { Image(systemName: "film").font(.caption2).foregroundStyle(.secondary) }
+                Rectangle().fill(Theme.surface)
+                    .overlay { Image(systemName: "film").font(.caption2).foregroundStyle(Theme.secondary) }
             }
         }
         .frame(width: width, height: width * 1.5)
-        .clipShape(RoundedRectangle(cornerRadius: 4))
+        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
     }
 }
 

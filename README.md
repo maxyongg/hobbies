@@ -8,7 +8,7 @@ Every 6 hours a GitHub Actions job:
 
 1. Checks the listings of **Filmhouse**, **Shaw Theatres**, the **Asian Film Archive**, **Golden Village** and the **Singapore Film Society** (SFS Somerset).
 2. Compares them with every film it has seen before (`data/items.json`).
-3. For each new film at Filmhouse, Shaw or AFA: sends a push via [ntfy](https://ntfy.sh) and shows it in the Cinema Home Screen widget (a Claude-app widget; a copy of its code is in `widget/claude/`).
+3. For each new film at Filmhouse, Shaw or AFA: sends a notification to the Cinema iPhone app (and, while switching over, a push via [ntfy](https://ntfy.sh)); the app's Home Screen widget shows it too.
 4. Looks up **IMDb** and **Letterboxd** ratings for each film (matched by title through [TMDb](https://www.themoviedb.org); refreshed daily) for the web app and widget.
 5. Publishes the web app: **Now showing** and **Coming soon** across all six (one card per film, with its ratings and a link to each cinema showing it), plus **New** listings. Films at Filmhouse, AFA and SFS also show their **screening times** (each links to book); for the chains, tap the cinema.
 
@@ -25,7 +25,7 @@ Live at **https://maxyongg.github.io/hobbies/**. Run it on demand from Actions �
 1. **Workflows** in `.github/workflows/`: `update.yml` (every 6 h) and `ci.yml` (tests; live dry run on non-`main` pushes).
 2. **Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 3. **Alerts:** repo secret `NTFY_TOPIC` = the topic subscribed to in the ntfy app (Settings → Secrets and variables → Actions). Optional: `NTFY_TOKEN` secret and `NTFY_SERVER` variable for a self-hosted or protected server.
-4. **Widget:** the "Cinema" widget in the Claude app. It reads `data/live.json` from the published site; `widget/claude/` holds a copy of its code.
+4. **iPhone app and widget:** see [`ios/README.md`](ios/README.md). They read `data/live.json` from the published site.
 5. **Ratings (2026-10-30):** repo secret `TMDB_API_KEY` (free TMDb API key), passed to `update.yml` and the `ci.yml` live job.
 
 ## Wrong rating?
