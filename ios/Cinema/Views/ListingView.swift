@@ -193,7 +193,6 @@ struct NextShowingCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("next-showing")
         .contextMenu { FilmActions(film: next.film) }
     }
 }
@@ -274,7 +273,6 @@ struct FilmCard: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("film-card")
         .contextMenu { FilmActions(film: film) }
     }
 }

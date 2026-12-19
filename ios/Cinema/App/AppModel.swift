@@ -24,9 +24,6 @@ final class AppModel {
         catalog = Catalog()
         personal = Personal()
         catalog.loadCache()
-        #if DEBUG
-        if CommandLine.arguments.contains("-screenshots") { personal.addSamples() }
-        #endif
     }
 
     /// The latest listings while the app isn't on screen (a silent push after each scheduled

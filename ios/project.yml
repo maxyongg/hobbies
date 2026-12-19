@@ -138,28 +138,12 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.tests
-  # Screenshots of the main screens, light and dark, for checking a redesign without a Mac.
-  # Skipped unless CinemaUITests/take-screenshots.txt exists (see ios/README.md).
-  CinemaUITests:
-    type: bundle.ui-testing
-    platform: iOS
-    sources:
-      - path: CinemaUITests
-    dependencies:
-      - target: Cinema
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.uitests
-        TEST_TARGET_NAME: Cinema
 schemes:
   Cinema:
     build:
       targets:
         Cinema: all
         CinemaTests: [test]
-        CinemaUITests: [test]
     test:
       targets:
         - CinemaTests
-        - CinemaUITests

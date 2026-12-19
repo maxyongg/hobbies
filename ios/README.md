@@ -57,6 +57,10 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 - Claude's cloud sessions have no Swift compiler: they check a change by running the workflow
   on their branch (Run workflow, branch to build = the branch, upload unticked) and reading
   the log.
+- The look (1.4, "Marquee"): `Views/Theme.swift`. Space Grotesk Bold/SemiBold
+  (`Fonts/`, SIL Open Font License) for titles, amber for anything you can book (`Theme.amber`
+  with dark text for buttons and chips; `Theme.amberText`, deeper on light, for text and
+  outlines, also the tint), and a ground and cards that follow the iPhone's Light/Dark setting.
 - Wide screens: every tab is a `SplitTab` (`Views/SplitTab.swift`). In landscape on a wide
   screen (the open iPhone Duo) it's a split view, the list on one side and the film or tickets
   on the other, either side of the fold; otherwise (phones, the closed Duo, the open Duo in

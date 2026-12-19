@@ -20,10 +20,7 @@ struct CinemaApp: App {
                 .environment(model.notifications)
                 .task {
                     await model.catalog.refresh()
-                    // Not over the screenshot test's screens (CinemaUITests).
-                    if !CommandLine.arguments.contains("-screenshots") {
-                        await model.notifications.askIfUndecided()
-                    }
+                    await model.notifications.askIfUndecided()
                 }
                 // The widget shows the same listings and lists: redraw it when they change.
                 // New listings: anything new for Want to See?
