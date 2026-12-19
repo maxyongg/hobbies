@@ -71,8 +71,9 @@ def local_serials() -> set[str]:
 
 
 def call(method: str, path: str, auth: str) -> dict | None:
-    # curl rather than urllib: it uses the Mac's own trusted certificates.
-    out = subprocess.run(["curl", "-sS", "--fail-with-body", "-X", method, "-H", f"Authorization: Bearer {auth}",
+    # curl rather than urllib: it uses the Mac's own trusted certificates. --globoff: the API's
+    # filter[...] parameters aren't curl ranges (without it: "bad range in URL", run 22).
+    out = subprocess.run(["curl", "-sS", "--globoff", "--fail-with-body", "-X", method, "-H", f"Authorization: Bearer {auth}",
                           API + path], capture_output=True, text=True)
     if out.returncode:
         raise RuntimeError(f"{method} {path}: {out.stdout.strip() or out.stderr.strip()}")
