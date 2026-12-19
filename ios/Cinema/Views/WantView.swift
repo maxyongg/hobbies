@@ -58,6 +58,7 @@ struct WantView: View {
                     ContentUnavailableView.search(text: query)
                 }
             }
+            .groundBackground()
             .navigationTitle("Want to See")
             .searchable(text: $query, prompt: "Search your list")
             .backupToolbar()

@@ -41,6 +41,8 @@ struct WidgetTicket {
     let title: String
     /// "Today", "Sat 20 Dec"
     let day: String
+    /// "2026-12-20", for the day block.
+    let dayKey: String
     let time: String
     let cinema: String?
     let eticket: Bool
@@ -104,7 +106,7 @@ enum Loader {
 
         if let ticket = personal.upcoming(now: now).first {
             entry.ticket = WidgetTicket(
-                title: ticket.title, day: SGT.shortDay(ticket.day, now: now), time: SGT.time(ticket.start),
+                title: ticket.title, day: SGT.shortDay(ticket.day, now: now), dayKey: ticket.day, time: SGT.time(ticket.start),
                 cinema: ticket.cinema, eticket: ticket.image == true,
                 link: DeepLink.ticket(ticket.id, eticket: true),
                 posterURLs: [ticket.poster].compactMap { $0 }.compactMap { URL(string: $0) }

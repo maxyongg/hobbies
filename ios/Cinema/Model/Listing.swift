@@ -40,9 +40,11 @@ struct RatedFilm: Codable, Hashable {
     var letterboxd: Double?
     var letterboxdURL: String?
     var runtime: Int?
+    /// TMDb's description of the film.
+    var overview: String?
 
     enum CodingKeys: String, CodingKey {
-        case title, year, imdbID = "imdb_id", imdb, letterboxd, letterboxdURL = "letterboxd_url", runtime
+        case title, year, imdbID = "imdb_id", imdb, letterboxd, letterboxdURL = "letterboxd_url", runtime, overview
     }
 }
 

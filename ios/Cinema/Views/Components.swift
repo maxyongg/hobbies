@@ -178,20 +178,22 @@ struct RatingButtons: View {
         Button {
             Browser.open(url)
         } label: {
-            HStack(spacing: 4) {
-                Text(name).foregroundStyle(.secondary)
+            HStack(spacing: 5) {
+                Text(name).fontWeight(.semibold).foregroundStyle(Theme.amberText)
                 if let value {
-                    Text(Fmt.one(value)).bold().monospacedDigit()
-                } else {
-                    Image(systemName: "arrow.up.right").imageScale(.small).foregroundStyle(.secondary)
+                    Text(Fmt.one(value)).monospacedDigit().foregroundStyle(Theme.ink)
+                }
+                if value == nil || name == "Letterboxd" {
+                    Image(systemName: "arrow.up.right").imageScale(.small).foregroundStyle(Theme.secondary)
                 }
             }
             .font(.footnote)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 34)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
-        .controlSize(.small)
-        .tint(Color.primary)
+        .buttonStyle(.plain)
         .accessibilityLabel(value.map { "\(name) rating \(Fmt.one($0))" } ?? "Open in \(name)")
     }
 }

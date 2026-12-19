@@ -7,6 +7,10 @@ struct CinemaApp: App {
     private let model = AppModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        Theme.styleBars()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

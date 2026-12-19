@@ -129,6 +129,14 @@ jobs:
             -exportOptionsPlist ExportOptions.plist -exportPath "$RUNNER_TEMP/export" "${auth[@]}"
           echo "Uploaded build $build. It reaches TestFlight once App Store Connect has processed it (about 10–30 minutes)." >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Revoke this run's development certificate
+        # Xcode makes a new Apple Development certificate on every fresh Mac, and Apple caps how
+        # many a team may have (archives then fail with "maximum number of certificates").
+        # TestFlight builds use the distribution certificate, which this leaves alone.
+        if: always() && env.ASC_KEY_ID != '' && (github.event_name != 'workflow_dispatch' || inputs.upload)
+        continue-on-error: true
+        run: python3 ci/revoke_dev_cert.py "$RUNNER_TEMP/AuthKey.p8"
+
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/AuthKey.p8"

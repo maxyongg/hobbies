@@ -33,6 +33,7 @@ struct NewView: View {
                     }
                 }
             }
+            .groundBackground()
             .navigationTitle("New")
             .searchable(text: $query, prompt: "Search films")
             .refreshable { await catalog.refresh() }
