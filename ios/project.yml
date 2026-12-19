@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.3.1"
+    MARKETING_VERSION: "1.4"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
 # Notifications from the cinema check come through Firebase Cloud Messaging topics (1.3.1),
@@ -33,6 +33,8 @@ targets:
         LSApplicationCategoryType: public.app-category.entertainment
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
+        # Space Grotesk (SIL Open Font License, Cinema/Fonts/OFL.txt) for titles: the 1.4 redesign.
+        UIAppFonts: [SpaceGrotesk-SemiBold.ttf, SpaceGrotesk-Bold.ttf]
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
@@ -136,12 +138,28 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.tests
+  # Screenshots of the main screens, light and dark, for checking a redesign without a Mac.
+  # Skipped unless CinemaUITests/take-screenshots.txt exists (see ios/README.md).
+  CinemaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CinemaUITests
+    dependencies:
+      - target: Cinema
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.maxyongg.cinema.uitests
+        TEST_TARGET_NAME: Cinema
 schemes:
   Cinema:
     build:
       targets:
         Cinema: all
         CinemaTests: [test]
+        CinemaUITests: [test]
     test:
       targets:
         - CinemaTests
+        - CinemaUITests

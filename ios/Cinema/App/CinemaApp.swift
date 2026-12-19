@@ -7,6 +7,10 @@ struct CinemaApp: App {
     private let model = AppModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        Theme.styleBars()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -16,7 +20,10 @@ struct CinemaApp: App {
                 .environment(model.notifications)
                 .task {
                     await model.catalog.refresh()
-                    await model.notifications.askIfUndecided()
+                    // Not over the screenshot test's screens (CinemaUITests).
+                    if !CommandLine.arguments.contains("-screenshots") {
+                        await model.notifications.askIfUndecided()
+                    }
                 }
                 // The widget shows the same listings and lists: redraw it when they change.
                 // New listings: anything new for Want to See?

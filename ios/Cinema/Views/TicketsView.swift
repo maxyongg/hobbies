@@ -2,7 +2,8 @@ import EventKit
 import EventKitUI
 import SwiftUI
 
-/// Your tickets: upcoming by day, past ones folded away.
+/// Your tickets: the next one as a ticket card (countdown, seats, e-ticket), the rest by day,
+/// past ones folded away.
 struct TicketsView: View {
     @Environment(Personal.self) private var personal
     @Environment(Router.self) private var router
@@ -14,18 +15,32 @@ struct TicketsView: View {
         SplitTab(tab: .tickets, placeholder: .ticket) {
             let upcoming = personal.upcoming().filter { catalog.matches($0.title, query) }
             let past = personal.past().filter { catalog.matches($0.title, query) }
+            let next = query.isEmpty ? upcoming.first : nil
+            let later = next == nil ? upcoming : Array(upcoming.dropFirst())
             List {
-                ForEach(groupByDay(upcoming) { $0.day }) { day in
-                    Section(SGT.shortDay(day.day)) {
-                        ForEach(day.entries) { ticket in
-                            PickLink(pick: .ticket(ticket.id)) { TicketRow(ticket: ticket) }
+                if let next {
+                    Section {
+                        NextTicketCard(ticket: next)
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                            .swipeActions { delete(next) }
+                    } header: {
+                        Text("Next Up").eyebrow()
+                    }
+                }
+                if !later.isEmpty {
+                    Section {
+                        ForEach(later) { ticket in
+                            PickLink(pick: .ticket(ticket.id)) { LaterRow(ticket: ticket) }
                                 .swipeActions { delete(ticket) }
                         }
+                    } header: {
+                        Text(next == nil ? "Upcoming" : "Later").eyebrow()
                     }
                 }
                 if upcoming.isEmpty, !past.isEmpty, query.isEmpty {
                     Section {
-                        Text("No upcoming tickets.").foregroundStyle(.secondary)
+                        Text("No upcoming tickets.").foregroundStyle(Theme.secondary)
                     }
                 }
                 if !past.isEmpty {
@@ -42,6 +57,7 @@ struct TicketsView: View {
                     Section { } footer: { PrivacyNote() }
                 }
             }
+            .groundBackground()
             .overlay {
                 if personal.tickets.isEmpty {
                     ContentUnavailableView {
@@ -50,7 +66,8 @@ struct TicketsView: View {
                         Text("After you book, add your tickets here to keep the time, seats, booking reference and e-ticket together.")
                     } actions: {
                         Button("Add Tickets") { router.editor = TicketDraft() }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(MarqueeButtonStyle())
+                            .frame(maxWidth: 240)
                     }
                 } else if upcoming.isEmpty, past.isEmpty {
                     ContentUnavailableView.search(text: query)
@@ -77,6 +94,173 @@ struct TicketsView: View {
         } label: {
             Label("Delete", systemImage: "trash")
         }
+    }
+}
+
+/// The next ticket, drawn as one: poster and countdown, a perforation, then where and which
+/// seats, and the e-ticket a tap away.
+struct NextTicketCard: View {
+    let ticket: Ticket
+    @Environment(Catalog.self) private var catalog
+    @Environment(Personal.self) private var personal
+    @State private var showImage = false
+
+    var body: some View {
+        let image = personal.image(for: ticket)
+        let film = catalog.film(forTitle: ticket.title)
+        let facts = self.facts
+        VStack(spacing: 0) {
+            PickLink(pick: .ticket(ticket.id), row: false) {
+                VStack(spacing: 0) {
+                HStack(alignment: .top, spacing: 14) {
+                    PosterImage(urls: posters(ticket, catalog), cornerRadius: 8)
+                        .frame(width: 78)
+                    VStack(alignment: .leading, spacing: 6) {
+                        TimelineView(.everyMinute) { context in
+                            Text(countdown(context.date))
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Theme.onAmber)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Theme.amber, in: Capsule())
+                        }
+                        Text(ticket.title)
+                            .font(.display(22, relativeTo: .title2))
+                            .foregroundStyle(Theme.ink)
+                            .lineLimit(3)
+                            .multilineTextAlignment(.leading)
+                        Text([SGT.shortDay(ticket.day), SGT.time(ticket.start), film?.rating?.runtime.map(Fmt.duration)]
+                            .compactMap { $0 }.joined(separator: " · "))
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(16)
+                .contentShape(Rectangle())
+
+                if !facts.isEmpty || image != nil {
+                    Perforation()
+                    HStack(alignment: .center, spacing: 14) {
+                        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
+                            ForEach(facts, id: \.label) { fact in
+                                GridRow {
+                                    Text(fact.label).foregroundStyle(Theme.secondary)
+                                    Text(fact.value).fontWeight(.medium).foregroundStyle(Theme.ink).monospacedDigit()
+                                }
+                            }
+                        }
+                        .font(.subheadline)
+                        Spacer(minLength: 0)
+                        if let image {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 84, height: 84)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .padding(16)
+                    .contentShape(Rectangle())
+                }
+                }
+            }
+            .buttonStyle(.plain)
+
+            if image != nil {
+                Button {
+                    showImage = true
+                } label: {
+                    Label("Show E-ticket Full Screen", systemImage: "viewfinder")
+                }
+                .buttonStyle(MarqueeButtonStyle())
+                .padding([.horizontal, .bottom], 12)
+            } else if let link = ticket.link, !link.isEmpty {
+                Button {
+                    Browser.open(link)
+                } label: {
+                    Label("Open E-ticket", systemImage: "qrcode")
+                }
+                .buttonStyle(MarqueeButtonStyle())
+                .padding([.horizontal, .bottom], 12)
+            }
+        }
+        .background(Theme.surface)
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .fullScreenCover(isPresented: $showImage) {
+            if let image { TicketImageView(image: image) }
+        }
+    }
+
+    private struct Fact { let label: String; let value: String }
+
+    /// Cinema, seats and booking reference, those you filled in.
+    private var facts: [Fact] {
+        [("Cinema", ticket.cinema), ("Seats", ticket.seats), ("Ref", ticket.ref)].compactMap { pair in
+            guard let value = pair.1, !value.isEmpty else { return nil }
+            return Fact(label: pair.0, value: value)
+        }
+    }
+
+    /// "Starts in 5h 40m", "Started 20m ago", or the day when it's more than a day off.
+    private func countdown(_ now: Date) -> String {
+        guard let start = SGT.date(fromStamp: ticket.start) else { return SGT.shortDay(ticket.day) }
+        let minutes = Int(start.timeIntervalSince(now) / 60)
+        if minutes < 0 { return "Started \(Fmt.duration(max(1, -minutes))) ago" }
+        if minutes < 1 { return "Starting now" }
+        if minutes < 24 * 60 { return "Starts in \(Fmt.duration(minutes))" }
+        return SGT.shortDay(ticket.day)
+    }
+}
+
+/// The dashed tear line across a ticket card, with a notch at each edge.
+private struct Perforation: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            Circle().fill(Theme.ground).frame(width: 20, height: 20).offset(x: -10)
+            Line()
+                .stroke(Theme.rule, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                .frame(height: 1.5)
+            Circle().fill(Theme.ground).frame(width: 20, height: 20).offset(x: 10)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private struct Line: Shape {
+        func path(in rect: CGRect) -> Path {
+            Path { path in
+                path.move(to: CGPoint(x: rect.minX, y: rect.midY))
+                path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+            }
+        }
+    }
+}
+
+/// A later ticket: the day as a block, the film and where, the time.
+struct LaterRow: View {
+    let ticket: Ticket
+
+    var body: some View {
+        let day = Theme.dayParts(ticket.day)
+        HStack(spacing: 14) {
+            VStack(spacing: 0) {
+                Text(day.weekday).font(.caption2.weight(.semibold)).foregroundStyle(Theme.amberText)
+                Text(day.number).font(.display(18, relativeTo: .headline)).foregroundStyle(Theme.ink)
+            }
+            .frame(width: 52, height: 52)
+            .background(Theme.ground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(ticket.title).font(.headline).foregroundStyle(Theme.ink).lineLimit(2)
+                let place = [ticket.cinema, ticket.seats].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+                if !place.isEmpty {
+                    Text(place).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 8)
+            Text(SGT.time(ticket.start)).font(.callout.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.ink)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -195,6 +379,7 @@ struct TicketDetailView: View {
                     Button("Delete Tickets", role: .destructive) { confirmDelete = true }
                 }
             }
+            .groundBackground()
             .navigationTitle("Tickets")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
