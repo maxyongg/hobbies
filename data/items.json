@@ -251,7 +251,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-16T16:34:03+08:00",
    "listed": true,
@@ -911,7 +911,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-12-02T10:29:36+08:00",
    "listed": true,
@@ -1317,7 +1317,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T05:42:27+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -1991,7 +1991,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-18T04:55:37+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2494,7 +2494,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-10T15:18:31+08:00",
    "listed": true,
