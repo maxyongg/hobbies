@@ -1,6 +1,6 @@
 # v2 plan: the art beta (museums and galleries)
 
-Drafted 2026-12-20, with Max's answers the same day (below). **Max then chose ArtRabbit ("use artrabbit"), run alongside sagg as recommended, and asked for the build to start. Phase 1 (server) is built on the branch** (see CLAUDE.md, Next steps 4); phase 2 (the app) is next.
+Drafted 2026-12-20, with Max's answers the same day (below). **Max then chose ArtRabbit ("use artrabbit"), run alongside sagg as recommended, and asked for the build to start. Phase 1 (server) and phase 2 (app 2.0) are built on the branch, and 2.0 is on TestFlight; both are in PR #30, waiting for Max to merge** (see CLAUDE.md, Next steps 4).
 
 **Goal:** do for art what the app does for films: what's on now at Singapore's museums and galleries, what opens soon, and what's new, in the Cinema app. It's a beta: if it feels clunky, roll back to v1 (CLAUDE.md, Releases).
 
@@ -75,7 +75,7 @@ An exhibition is an `Item` subclass (`type: "exhibition"`), stored per source in
 
 ## Phase 2: app 2.0 (branch only; TestFlight betas)
 
-- **A Films | Art switch at the top of Now, Soon and New** (a segmented control under the title; the app remembers it). The tab bar stays at five tabs; a sixth would hide behind "More" on an iPhone.
+- **A Films | Art switch at the top of Now, Soon and New** (a segmented control under the title; the app remembers it, the same on all three; Now's tab icon turns into a picture frame). The tab bar stays at five tabs; a sixth would hide behind "More" on an iPhone.
 - **In the Marquee look** (colours, fonts, chips and cards from `Palette.swift` / `Theme.swift`). New UI ideas wait until after the beta.
 - **Art Now:** chips All / Museums / Galleries; Closing Soon and Opened This Week shelves; then every show by closing date, with Long-running folded at the end. Cards are **landscape** (the images are wide, not posters): one column on a phone, two on the open Duo.
 - **Art Soon:** grouped by opening week (Singapore Art Week will be one big group), with opening nights when ArtRabbit has them. **Art New:** grouped by the day first seen.
@@ -83,7 +83,8 @@ An exhibition is an `Item` subclass (`type: "exhibition"`), stored per source in
 - **Want to See** gets an Art section (On Now / Opening Soon / Closed), and **a local reminder a week before a wanted show closes** (at 10 am; one per show; cancelled if it's taken off the list; on the phone only). It respects the Want to See switch in ... → Notifications.
 - **Code:** `ArtCatalog` downloads and caches `art-live.json` on its own (the film `Catalog` is untouched). The art Want to See goes in `art-want.json` in the App Group. Backups gain an `art` key; 1.5.1 and the web app ignore unknown keys on restore (the web app's `restore` reads only `want`/`tickets`, and Swift's `Codable` skips extra keys).
 - **Unchanged:** the widget, server notifications, film screens, Tickets.
-- **Version 2.0.** Builds come from the branch (`-f 'inputs[ref]=<branch>' -F 'inputs[upload]=true'`). `main`'s `ios/` stays 1.5.1 until Max keeps v2, because every `ios/` change on `main` uploads a build.
+- **Version 2.0.** Builds come from the branch (`-f 'inputs[ref]=<branch>' -F 'inputs[upload]=true'`). The plan was to keep `main`'s `ios/` at 1.5.1 until Max keeps v2, because every `ios/` change on `main` uploads a build. But the art list is only published once the server is on `main`, and Claude sessions can push only one branch, so PR #30 carries both: merging it puts 2.0 on `main` too (Max can roll back as below).
+- **Built 2026-12-20** as planned, with these choices: tab titles On Now / Opening Soon / New in art mode; landscape 3:2 cards (pictures cropped on cards, whole on the page); a show's page from what Want to See saved once no site lists it; a show added less than a week before it closes gets no reminder (Closing Soon shows it); before the server is merged, the art tabs say the listings aren't published yet.
 
 ## Phase 3: web app (after the app beta; Max: app first)
 

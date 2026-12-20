@@ -93,17 +93,27 @@ Restore from a Backup… and pick that file. Backups also go the other way.
   hands Apple's push address to Firebase, and gets silent pushes and taps. Firebase needs the
   app's `GoogleService-Info.plist`, which `ci/ios.yml` writes from the `FIREBASE_PLIST` secret
   (not in the repo); without it the app builds without pushes from the run.
+- Art (2.0, the v2 beta; plan in `docs/v2-plan.md`): a Films | Art switch (`ModeSwitch`,
+  `@AppStorage("mode")`) at the top of Now, Soon and New swaps each tab's list (`ModeTab`).
+  `Data/ArtCatalog.swift` downloads and caches `data/art-live.json` (the scheduled run's
+  `whatson/art.py`; the film `Catalog` never reads it); `Model/Art.swift` has its shapes and
+  works out on, opening, closing soon (14 days) and long-running (opened over a year ago) from
+  the dates. Lists in `Views/ArtViews.swift` (landscape cards, `ShowCard`), the page in
+  `Views/ExhibitionView.swift`. Want to See keeps exhibitions in `art-want.json` next to
+  `lists.json` (which 1.5.1 reads, untouched), by show id, matched by any site's key; backups
+  gain an `art` key that the web app and 1.5.1 skip. `Data/ArtReminders.swift` schedules a
+  local notification at 10 am a week before a wanted show closes (Want to See switch).
 - Films are merged across cinemas by `FilmKey`, a port of `filmKey` in `site/app.js`. If that
   changes, port it and regenerate the test cases: `node ios/scripts/title-keys.js`.
 
 ```
 Cinema/App      app entry, tabs, AppModel (state), AppDelegate (pushes)
-Cinema/Model    the site's JSON (Listing), Film + sorting, FilmKey, Singapore time, cinema colours, Palette
+Cinema/Model    the site's JSON (Listing, Art), Film + sorting, FilmKey, Singapore time, cinema colours, Palette
 Cinema/Data     Catalog (download, cache, merge), Personal (Want to See, Tickets, backup), Router,
                 Storage (App Group folders, widget links), Notifications, Push (Firebase), WantWatch,
-                PosterAttachment
-Cinema/Views    the tabs (SplitTab), film page, ticket page and editor, shared pieces
+                PosterAttachment, ArtCatalog + ArtReminders (2.0)
+Cinema/Views    the tabs (SplitTab), film page, ticket page and editor, shared pieces; art lists and page
 Widgets         the Home Screen widget
 NotificationService  adds the poster to new-film pushes
-CinemaTests     merging, screenings, restore of a web-app backup, widget links, Letterboxd links, tags, Want to See notifications, notification taps and switches
+CinemaTests     merging, screenings, restore of a web-app backup, widget links, Letterboxd links, tags, Want to See notifications, notification taps and switches; ArtTests (art-sample.json)
 ```
