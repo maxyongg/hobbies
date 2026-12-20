@@ -7,11 +7,17 @@ so it holds nothing that changes on every run (run timestamps go to status.json)
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from .models import Item
+from .titles import film_key
 
 MUTABLE_FIELDS = ("title", "url", "poster", "release_date", "tags", "type", "showing")
+# A film the same cinema listed within this many days (or still lists) is a repeat, not news:
+# Shaw relists films under new ids and adds formats/languages ("Dune (Re-issue)" was pushed
+# three times in Nov-Dec 2026; "V [CANTO]" next to "V [M]").
+REPEAT_DAYS = 120
 
 
 class Store:
@@ -30,16 +36,23 @@ class Store:
         return any(k[0] == source for k in self.items)
 
     def merge(self, source: str, fetched: list[Item], now: str, alert: str = "pending") -> list[Item]:
-        """Record a successful fetch; new items get `alert`. Returns the items not seen before."""
+        """Record a successful fetch; new items get `alert`. Returns the items not seen before.
+
+        A new item that is a film this cinema already lists, or listed lately, gets "repeat"
+        instead of "pending": no push, and not shown as new.
+        """
         new = []
         fetched_keys = set()
+        known = self.recent_films(source, now)
         for item in fetched:
             fetched_keys.add(item.key)
             old = self.items.get(item.key)
             if old is None:
                 item.first_seen = now
                 item.listed = True
-                item.alert = alert
+                key = film_key(item.title)
+                item.alert = "repeat" if alert == "pending" and key in known else alert
+                known.add(key)
                 item.sale_alert = "skip" if item.on_sale else None
                 self.items[item.key] = item
                 new.append(item)
@@ -55,6 +68,12 @@ class Store:
             if key[0] == source and key not in fetched_keys:
                 item.listed = False
         return new
+
+    def recent_films(self, source: str, now: str) -> set[str]:
+        """Film keys of the source's items that are listed or were first seen in the last REPEAT_DAYS."""
+        since = datetime.fromisoformat(now) - timedelta(days=REPEAT_DAYS)
+        return {film_key(i.title) for k, i in self.items.items()
+                if k[0] == source and (i.listed or (i.first_seen and datetime.fromisoformat(i.first_seen) >= since))}
 
     @staticmethod
     def update_sale(old: Item, on_sale: bool | None, was_soon: bool, alert: str) -> None:

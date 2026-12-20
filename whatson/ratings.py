@@ -36,6 +36,9 @@ LETTERBOXD = "https://letterboxd.com/tmdb/{}/"
 MIN_VOTES = 100  # fewer IMDb votes than this: too early to show a rating
 RETRY_UNMATCHED = timedelta(days=7)
 CHAINS = {"gv", "shaw"}  # first-run cinemas: prefer recent releases
+# Not matched: Objectifs screens programmes of short films, whose titles ("Music in June")
+# would match unrelated features. A feature it shares with another cinema gets that one's match.
+UNMATCHED = {"objectifs"}
 OLD_HIT_VOTES = 500  # chains show old films only as re-releases of well-known ones (Endgame, Casino Royale)
 
 # Listings that are not films, so have no rating.
@@ -236,7 +239,7 @@ class Ratings:
         today = today or date.fromisoformat(now_sgt()[:10])
         groups: dict[str, list] = {}
         for item in store_items:
-            if item.type == "film" and item.listed:  # delisted films keep their last match
+            if item.type == "film" and item.listed and item.source not in UNMATCHED:  # delisted keep their match
                 groups.setdefault(key_for(item.title), []).append(item)
 
         new_films, errors = set(), 0

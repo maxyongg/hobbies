@@ -33,7 +33,9 @@ class Item:
     # Set by the store, not by sources:
     first_seen: str | None = None
     listed: bool = True  # present in the latest successful fetch
-    alert: str = "pending"  # "seed" (first run) | "quiet" (source doesn't alert) | "pending" | "sent"
+    # "seed" (first run) | "quiet" (source doesn't alert) | "repeat" (a film the cinema lists or
+    # listed lately, under another id or format: no push, not new) | "pending" | "sent"
+    alert: str = "pending"
     # A coming-soon film seen without tickets, then with: "pending" -> "sent" (one alert per film).
     # "skip": on sale when first seen (the new-film alert says so), on a quiet source, or before tracking.
     sale_alert: str | None = None

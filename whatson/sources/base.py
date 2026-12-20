@@ -16,6 +16,8 @@ class Source:
     name: str  # shown in alerts and the web app
     url: str  # human-facing listing page
     alerts: bool = True  # False: new items are shown in the web app but never pushed
+    # True: nothing listed is normal (a venue with occasional screenings), not a sign of a broken scraper.
+    may_be_empty: bool = False
 
     def fetch(self, http) -> list[Item]:
         """Return everything currently listed. Raise or return [] on failure."""

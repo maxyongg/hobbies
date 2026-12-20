@@ -5,6 +5,8 @@ Reads the plugin's post type (mep_events) over WP REST, asking only for the fiel
 needed; falls back to event links on the What's On / Events Calendar pages.
 Screenings that have ended are left out; ones within NOW_DAYS count as "now".
 Each post is one screening, so its start time and location_name are the film's showtimes.
+Talks and programme pages ("[TALK] ...", "Past Time", "Singapore Shorts 2026") are left out: they
+carry event categories (mep_cat) but not "Screening".
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ BASE = "https://asianfilmarchive.org"
 LISTINGS = ["/whatson/", "/events-calendar/"]
 EVENT_PATH = r"^/event-calendar/[^/]+/?$"
 SOLD_OUT = re.compile(r"[\[(]sold out[\])]\s*", re.I)
+TALK = re.compile(r"^\s*[\[(]talk[\])]", re.I)
 NOW_DAYS = 7
 # Nested _fields (WP >= 5.3) keep each post to the few keys used, so 100 posts stay small.
 DATE_KEYS = ("event_upcoming_datetime", "event_start_datetime", "event_expire_datetime", "event_end_datetime")
@@ -57,6 +60,13 @@ def venue(post: dict) -> str | None:
     return clean(value) if isinstance(value, str) else None
 
 
+def not_a_film(post: dict) -> bool:
+    """A talk or a programme page: titled "[TALK] ...", or categorised but not as a screening.
+    Posts with no category are kept (a screening with a talk after it is "Screening" too)."""
+    categories = wp.class_terms(post, ("mep_cat-",))
+    return bool(TALK.match(wp.title(post))) or (bool(categories) and "Screening" not in categories)
+
+
 def film_id(slug: str) -> str:
     """One film = one id: drop repeat-screening suffixes (hush-2016-2 -> hush-2016).
 
@@ -79,7 +89,7 @@ class AsianFilmArchive(Source):
         posts = wp.latest_posts(http, BASE, "mep_events", per_page=100, fields=FIELDS)
         current = now()
         for p in posts:  # newest first
-            if not p.get("slug") or not wp.title(p):
+            if not p.get("slug") or not wp.title(p) or not_a_film(p):
                 continue
             start, end = screening_times(p)
             if end and end < current:
@@ -102,7 +112,7 @@ class AsianFilmArchive(Source):
         items: dict[str, Item] = {}
         for page, html in get_pages(http, [BASE + p for p in LISTINGS]):
             for link in harvest_links(html, page, EVENT_PATH):
-                if not link["title"]:
+                if not link["title"] or TALK.match(link["title"]):
                     continue
                 fid = film_id(last_segment(link["url"]))
                 items.setdefault(fid, Item(source=self.key, id=fid, title=SOLD_OUT.sub("", link["title"]),

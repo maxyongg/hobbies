@@ -237,3 +237,53 @@ def test_when_text():
         "First screening Sun 6 Dec, 7:30 pm"
     item.showing = "now"
     assert runner.when(item, None) == "Now showing"
+
+
+class TitledSource(FakeSource):
+    def fetch(self, http):
+        return [Item(source=self.key, id=i, title=t, url=f"{self.url}{i}") for i, t in self.batches.pop(0)]
+
+
+def test_a_film_the_cinema_already_lists_under_another_id_or_format_is_not_pushed(tmp_path, http):
+    src = TitledSource("shaw", [
+        [("1", "Dune (Re-issue)"), ("2", "V [M]")],
+        [("1", "Dune (Re-issue)"), ("2", "V [M]"), ("3", "V [CANTO]"), ("4", "Dune Part Two (Re-Issue)"),
+         ("5", "Wildwood"), ("6", "Wildwood (4K)")],
+        [("7", "Dune (Re-issue)"), ("4", "Dune Part Two (Re-Issue)")],  # Dune relisted under a new id
+    ])
+    ntfy = Ntfy(http, "t")
+    for _ in range(3):
+        store, _ = run_once(tmp_path, src, ntfy, http)
+    alerts = {i.id: i.alert for i in store.items.values()}
+    assert alerts == {"1": "seed", "2": "seed", "3": "repeat", "4": "sent", "5": "sent", "6": "repeat", "7": "repeat"}
+    pushed = " ".join(json.dumps(p[1]["json"]) for p in http.posts)
+    assert "Dune Part Two" in pushed and "Wildwood" in pushed
+    assert "CANTO" not in pushed and "4K" not in pushed
+
+
+def test_a_film_last_listed_long_ago_is_news_again(tmp_path):
+    store = Store(tmp_path / "items.json")
+    film = lambda id: Item(source="shaw", id=id, title="Dune (Re-issue)", url="https://shaw.example/" + id)
+    store.merge("shaw", [film("1")], "2026-01-01T10:00:00+08:00")
+    store.merge("shaw", [], "2026-01-20T10:00:00+08:00")  # gone
+    assert store.merge("shaw", [film("2")], "2026-03-01T10:00:00+08:00")[0].alert == "repeat"  # 59 days on
+    assert store.merge("shaw", [film("3")], "2026-07-01T10:00:00+08:00")[0].alert == "repeat"  # 2 still listed
+    store.merge("shaw", [], "2026-07-02T10:00:00+08:00")
+    assert store.merge("shaw", [film("4")], "2027-01-01T10:00:00+08:00")[0].alert == "pending"  # 184 days on
+
+
+def test_a_source_that_may_list_nothing_is_not_reported_broken(tmp_path, http):
+    src = FakeSource("obj", [[], [], []], alerts=False)
+    src.may_be_empty = True
+    ntfy = Ntfy(http, "t")
+    for _ in range(3):
+        _, status = run_once(tmp_path, src, ntfy, http)
+    assert status["sources"]["obj"]["ok"] and http.posts == []
+
+
+def test_a_first_listing_after_empty_runs_is_new_not_seeded(tmp_path, http):
+    src = FakeSource("obj", [[], ["a"]], alerts=False)
+    src.may_be_empty = True
+    run_once(tmp_path, src, Notifier(), http)
+    store, _ = run_once(tmp_path, src, Notifier(), http)
+    assert store.items[("obj", "a")].alert == "quiet"

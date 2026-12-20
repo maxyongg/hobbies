@@ -28,7 +28,8 @@ struct Item: Codable, Hashable {
     var isListed: Bool { listed ?? true }
     var isShowingNow: Bool { (showing ?? "now") == "now" }
     /// Not part of the first, silent run of its cinema.
-    var isNew: Bool { alert != "seed" }
+    /// A new listing: not the first run's ("seed") or a film the cinema lists again ("repeat").
+    var isNew: Bool { alert != "seed" && alert != "repeat" }
 }
 
 /// A film's TMDb match: runtime and ratings (whatson/ratings.py).
