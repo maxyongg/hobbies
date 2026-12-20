@@ -234,6 +234,9 @@ def same_show(a: Exhibition, b: Exhibition) -> bool:
 
 
 ORDER = ["sagg", "artrabbit"]  # whose title, organiser and description a merged show takes first
+# Sources whose pictures can't be shown outside their own site: img.artrabbit.com answers 403 to the
+# app (hotlink protection, seen 2026-12-20). Its shows stored before then still have the addresses.
+NO_PICTURES = {"artrabbit"}
 
 
 def shows(store: Store, now: str) -> list[dict]:
@@ -278,8 +281,8 @@ def show(group: list[Exhibition], today: date, cutoff: datetime) -> dict:
         "hours": pick("hours"),
         "opening": pick("opening"),
         "kind": "museum" if any(i.kind == "museum" for i in group) else "gallery",
-        "image": pick("poster"),
-        "thumb": pick("thumb"),
+        "image": next((i.poster for i in ranked if i.poster and i.source not in NO_PICTURES), None),
+        "thumb": next((i.thumb for i in ranked if i.thumb and i.source not in NO_PICTURES), None),
         "summary": pick("summary"),
         "first_seen": first.first_seen,
         "new": first.alert == "quiet" and bool(first.first_seen) and datetime.fromisoformat(first.first_seen) >= cutoff,

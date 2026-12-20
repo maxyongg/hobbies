@@ -27,26 +27,23 @@ final class ImageCache {
     }
 }
 
-/// A 2:3 poster: each cinema's in turn until one loads, else a film symbol. Exhibitions use it
-/// wider (3:2), with a picture frame for the symbol.
+/// A 2:3 poster: each cinema's in turn until one loads, else a film symbol.
 struct PosterImage: View {
     let urls: [URL]
     var cornerRadius: CGFloat = 10
-    var aspect: CGFloat = 2 / 3
-    var symbol = "film"
     @State private var image: UIImage?
     @State private var failed = false
 
     var body: some View {
         Color.clear
-            .aspectRatio(aspect, contentMode: .fit)
+            .aspectRatio(2 / 3, contentMode: .fit)
             .overlay {
                 if let shown = image ?? urls.lazy.compactMap({ ImageCache.shared.cached($0) }).first {
                     Image(uiImage: shown).resizable().scaledToFill()
                 } else if failed || urls.isEmpty {
                     ZStack {
                         Rectangle().fill(.fill.secondary)
-                        Image(systemName: symbol).font(.title2).foregroundStyle(.secondary)
+                        Image(systemName: "film").font(.title2).foregroundStyle(.secondary)
                     }
                 } else {
                     Rectangle().fill(.fill.tertiary)

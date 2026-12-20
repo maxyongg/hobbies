@@ -119,7 +119,7 @@ struct ShowCard: View {
     var body: some View {
         PickLink(pick: .show(show.id), row: false) {
             VStack(alignment: .leading, spacing: 4) {
-                PosterImage(urls: show.images, cornerRadius: 12, aspect: 3 / 2, symbol: "photo.artframe")
+                ArtImage(show: show, urls: show.images, cornerRadius: 12, aspect: 3 / 2)
                     .overlay {
                         // The show open beside the list (wide screens).
                         if shown == .show(show.id) {
@@ -181,7 +181,7 @@ struct ShowRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            PosterImage(urls: show.smallImages, cornerRadius: 8, aspect: 1, symbol: "photo.artframe")
+            ArtImage(show: show, urls: show.smallImages, cornerRadius: 8, aspect: 1, compact: true)
                 .frame(width: 64)
             VStack(alignment: .leading, spacing: 3) {
                 if !show.place.isEmpty {
@@ -195,6 +195,63 @@ struct ShowRow: View {
             }
         }
         .opacity(show.isClosed(today) ? 0.55 : 1)
+    }
+}
+
+/// An exhibition's picture, cropped to fill, or a placeholder when it has none or none loads.
+/// Many shows have none: ArtRabbit's pictures refuse to load outside its site (2.0.1).
+struct ArtImage: View {
+    let show: Show
+    let urls: [URL]
+    var cornerRadius: CGFloat = 12
+    var aspect: CGFloat = 3 / 2
+    var compact = false
+    @State private var image: UIImage?
+    @State private var failed = false
+
+    var body: some View {
+        Color.clear
+            .aspectRatio(aspect, contentMode: .fit)
+            .overlay {
+                if let shown = image ?? urls.lazy.compactMap({ ImageCache.shared.cached($0) }).first {
+                    Image(uiImage: shown).resizable().scaledToFill()
+                } else if failed || urls.isEmpty {
+                    ArtPlaceholder(museum: show.isMuseum, compact: compact)
+                } else {
+                    Rectangle().fill(Theme.surface)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .accessibilityHidden(true)
+            .task(id: urls) {
+                image = nil
+                failed = false
+                for url in urls {
+                    if let loaded = await ImageCache.shared.load(url) {
+                        image = loaded
+                        return
+                    }
+                }
+                image = nil
+                failed = true
+            }
+    }
+}
+
+/// Stands in for a missing picture: a warm panel with a museum's columns or a gallery's frame.
+struct ArtPlaceholder: View {
+    let museum: Bool
+    var compact = false
+
+    var body: some View {
+        ZStack {
+            Rectangle().fill(Theme.surface)
+            LinearGradient(colors: [Theme.amber.opacity(0.28), Theme.amber.opacity(0.06)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            Image(systemName: museum ? "building.columns" : "photo.artframe")
+                .font(compact ? .title3 : .system(size: 34, weight: .light))
+                .foregroundStyle(Theme.amberText.opacity(0.75))
+        }
     }
 }
 

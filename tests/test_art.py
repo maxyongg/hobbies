@@ -143,8 +143,7 @@ def test_artrabbit_listing():
     assert (love.title, love.opens, love.closes, love.showing, love.venue) == (
         "Love Can Happen Anywhere", "2026-10-24", "2026-12-29", "now", "Whitestone Gallery Singapore")
     assert love.url == "https://www.artrabbit.com/events/love-can-happen-anywhere"
-    assert love.thumb == "https://img.artrabbit.com/events/love-can-happen-anywhere/images/a/350x294/image-1.jpg"
-    assert love.poster == "https://img.artrabbit.com/events/love-can-happen-anywhere/images/d/680x571/image-1.jpg"
+    assert love.thumb is None and love.poster is None  # img.artrabbit.com refuses other sites (403)
     assert items["francis-poon"].opening == "2027-01-22T19:00"
     assert items["francis-poon"].showing == "soon"
     assert items["vac-show"].venue == "Visual Arts Centre Singapore"
@@ -277,7 +276,8 @@ def test_one_show_listed_by_both_sources(tmp_path):
                          ex("sagg", "lets-imagine", "Let’s Imagine the World Together", closes="2099-09-26"),
                          ex("sagg", "other", "Love", closes="2099-12-29")], "2026-12-15T08:00:00+08:00", alert="quiet")
     store.merge("artrabbit", [ex("artrabbit", "love", "Love Can Happen Anywhere", closes="2099-12-29"),
-                              ex("artrabbit", "lets-imagine", "Lets Imagine the World Together", closes="2099-09-27")],
+                              ex("artrabbit", "lets-imagine", "Lets Imagine the World Together", closes="2099-09-27",
+                                 poster="https://img.artrabbit.com/x.jpg", thumb="https://img.artrabbit.com/x-small.jpg")],
                 "2026-12-15T08:00:00+08:00", alert="quiet")
     shows = {s["id"]: s for s in art.shows(store, NOW)}
     assert sorted(shows) == ["artrabbit:love", "sagg:lets-imagine", "sagg:other"]  # "Love" alone is too short to match
@@ -286,6 +286,7 @@ def test_one_show_listed_by_both_sources(tmp_path):
     assert love["title"] == "Ai and Aiko: Love Can Happen Anywhere"
     assert love["venue"] == "Whitestone Gallery Singapore" and love["summary"] == "First solo show."
     assert love["thumb"] == "sagg.jpg"
+    assert "image" not in shows["sagg:lets-imagine"]
     assert love["new"] is False  # ArtRabbit listed it on its first run
     assert [link["source"] for link in love["links"]] == ["sagg", "artrabbit"]
     assert shows["sagg:lets-imagine"]["keys"] == ["sagg:lets-imagine", "artrabbit:lets-imagine"]
