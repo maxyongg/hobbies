@@ -2817,13 +2817,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "ART:DIS",
-   "address": null,
+   "address": "Multiple Locations",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Returning for its second edition from 21 to 31 January 2027, the ART:DIS Art Bus invites audiences to experience art beyond conventional gallery walls through Alighting in… 1, 2, 3 as part of Singapore Art Week. With 11 stops across 11 days, a bus becomes a moving platform for artistic expression, participation and connection. At the heart of the project is a re-imagining of the everyday act of alighting as a shared and intentional moment.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/alighting-300x169.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -2846,13 +2846,13 @@
    "closes": "2027-05-23",
    "venue": null,
    "organiser": "Singapore Art Museum (SAM)",
-   "address": null,
+   "address": "Level 3, Gallery 3, SAM at Tanjong Pagar Distripark, 39 Keppel Road, Singapore 089065",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Amanda Heng: A Pause returns to Singapore, following its presentation at the Singapore Pavilion at the 61st International Art Exhibition – La Biennale di Venezia in 2026. The Biennale is widely regarded as one of the most prestigious global platforms for contemporary art. For four decades, Amanda Heng has used familiar actions such as chatting, walking and cleaning to examine gender, particularly the place of women in society, cultural identity and the effects of urban change in Singapore.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/amanda-heng-300x249.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -2878,10 +2878,10 @@
    "address": null,
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "An Ambiguous Utopia presents a speculative proposition shaped by rising waters and environmental catastrophe. Bringing together works by artists Anthony Chin, Lee Chang Ming, Ezzam Rahman, Sharon Chin, Tzu-An Wu, alongside a series of intimate gatherings, the project asks: how might we live with the realities of a warming world, what does it mean to care across distance, precarity, and uneven vulnerability?",
    "thumb": "https://sagg.info/wp-content/uploads/2019/11/art-takes-over-300x169.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -2962,13 +2962,13 @@
    "closes": "2027-01-24",
    "venue": null,
    "organiser": "ART SG",
-   "address": null,
+   "address": "Marina Bay Sands, Singapore",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "ART SG returns to Marina Bay Sands for its fifth edition from 22 to 24 January 2027, with a VIP Preview and Vernissage on 21 January. Coinciding with Singapore Art Week’s 15th edition, the fair will once again co-present S.E.A. Focus—the homegrown platform championing Southeast Asian contemporary art now in its ninth edition—alongside expanded programming developed with strategic cultural partners and the return of key initiatives across the city.",
    "thumb": "https://sagg.info/wp-content/uploads/2022/11/artsg-300x169.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -2991,13 +2991,13 @@
    "closes": "2027-02-27",
    "venue": null,
    "organiser": "Richard Koh Fine Art",
-   "address": null,
-   "hours": null,
+   "address": "Richard Koh Fine Art, Blk 47 Malan Road #01-26 Gillman Barracks Singapore 109444",
+   "hours": "11am - 7pm Tuesday to Saturday",
    "opening": null,
-   "summary": null,
+   "summary": "Different Crossings, Same Horizon is an exhibition by Vietnamese-born artist Bao Vuong. The exhibition opens at RKFA Singapore, Gillman Barracks, and runs from 16 January to 27 February 2027. Rooted in the artist’s childhood experience of exile, the exhibition continues his exploration of the ocean as a space where personal memory and human destinies converge, reflecting on the journeys that shape our lives and the experiences that connect us beyond our individual differences.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/Bao-Vuong-300x236.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3050,12 +3050,12 @@
    "venue": null,
    "organiser": "Cuturi Gallery",
    "address": null,
-   "hours": null,
+   "hours": "12pm - 7pm",
    "opening": null,
-   "summary": null,
+   "summary": "Before I sink into the deep sleep, I want to hear the dawn chorus marks the first duo exhibition by Singaporean artists Aisha Rosli and Faris Heizer , whose distinct approaches to contemporary figuration chart the fragile thresholds between dreams, waking life and visibility. Since graduating from the Nanyang Academy of Fine Arts in 2018, Rosli and Heizer have cultivated independent artistic languages and exhibition histories spanning Asia, Europe and the US.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/1400x1000px-300x214.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3194,13 +3194,13 @@
    "closes": "2027-08-10",
    "venue": null,
    "organiser": "ArtScience Museum at Marina Bay Sands",
-   "address": null,
+   "address": "ArtScience Museum",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "ArtScience Museum is set to host the imaginative worlds of British artist and designer Es Devlin, as it welcomes the Southeast Asian premiere of a major retrospective exhibition celebrating one of the defining creative forces of our time. Opening on 23 January 2027 as a key anchor of Singapore Art Week 2027, the Es Devlin exhibition brings together nine monumental installations and immersive environments, offering an expansive encounter with three decades of Devlin’s genre-defying practice.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/es-devlin-300x153.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3426,13 +3426,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "T:>Works",
-   "address": null,
+   "address": "T:>Works, 72-13 Mohamed Sultan Road, Singapore 239007",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Ho Tzu Nyen’s P for Power: Growing Up, is an immersive, AI-generated and algorithmically edited work following five Singaporean child protagonists seeking to understand power. An acclaimed Singaporean contemporary artist, Ho works across a range of disciplines and has presented his work internationally, recently serving as Artistic Director of the Gwangju Biennale.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/growing-up-300x169.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3455,13 +3455,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "T:>Works",
-   "address": null,
+   "address": "72-13, 72-13 Mohamed Sultan Road, Singapore 239007",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Pinaree Sanpitak’s How We Hold What’s Possible — Movement II is curated by Victor Wang, Executive Director of Artspace Sydney. Held at 72-13, a heritage building and former rice warehouse, the exhibition is co-presented by ART SG and Artspace Sydney, with Presenting Partner T:>Works. This marks the second chapter of a three-year artistic and curatorial collaboration with Sanpitak.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/how-we-hold-300x169.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3571,13 +3571,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "National Heritage Board (NHB)",
-   "address": null,
+   "address": "Bedok Library, Level 3 Admission fees: Free",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Kisah-Kisah Kita: Tales and Traditions from the Malay World takes visitors on a journey through three beloved folktales that have traversed the Malay World. These stories have become deeply embedded in communities across Singapore, Malaysia, Indonesia, and Brunei, featuring characters that have become familiar to young and old alike. Follow the journeys of a poor boy who becomes a wealthy captain, an orphaned girl who discovers her happily-ever-after, and a clever mousedeer with endless tricks.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/kisah-239x300.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3629,13 +3629,13 @@
    "closes": "2026-12-30",
    "venue": null,
    "organiser": "The Columns Gallery",
-   "address": null,
+   "address": "The Columns Gallery, 22 Lock Road #01-35, Gillman Barracks, Singapore 108939",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Landscape of Earth is the first solo exhibition in Singapore by Korean artist Kim Hojung. Following its acclaimed presentation at New Spring Project in Seoul, the exhibition brings Kim’s recent ceramic works to Singapore, introducing her practice to a new audience. Kim extends ceramics beyond its conventional sculptural identity by treating the vessel’s surface as a pictorial field.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/kim-hojung-231x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3658,13 +3658,13 @@
    "closes": "2030-04-02",
    "venue": null,
    "organiser": "National Gallery Singapore",
-   "address": null,
+   "address": "National Gallery Singapore",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Organised by the National Archives of Singapore (NAS) and the National Library Board (NLB), this exhibition titled “Laws of Our Land: Foundations of a New Nation”, puts a spotlight on three laws pivotal to shaping modern Singapore – the Citizenship Ordinance, the Woman’s Charter, and the Employment Act.",
    "thumb": "https://sagg.info/wp-content/uploads/2024/07/law-1-300x175.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3687,13 +3687,13 @@
    "closes": "2027-09-26",
    "venue": null,
    "organiser": "National Gallery Singapore",
-   "address": null,
+   "address": "National Gallery Singapore, City Hall Wing, Level 4, Level 4 Gallery",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "This exhibition explores Southeast Asia through art that brings together people, stories, and places. From expressive portraits to environments that shape everyday life, each section offers different ways for everyone to encounter art and diverse perspectives across time and place in imaginative ways.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/ngs-300x213.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3716,13 +3716,13 @@
    "closes": "2027-03-31",
    "venue": null,
    "organiser": "ArtScience Museum at Marina Bay Sands",
-   "address": null,
-   "hours": null,
+   "address": "ArtScience Museum, The Sun, Basement 1",
+   "hours": "9am - 6pm",
    "opening": null,
-   "summary": null,
+   "summary": "Set within a specially themed environment, Let’s Play: Untitled Goose Game invites visitors to step into the role of a mischievous goose causing chaos in a quiet British village. Along the way, players can explore how different ways of moving can change the way things are seen, offering a fresh goose’s eye view of the world.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/Untitled-Goose-Game-KV-300x169.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3745,13 +3745,13 @@
    "closes": "2027-01-29",
    "venue": null,
    "organiser": "Singapore Art Week",
-   "address": null,
+   "address": "3791 Jalan Bukit Merah, E-Centre, #02-03, Singapore 431007",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Original lighted tape artworks by light artist Lee Wei Lieh, shown by House of VSE alongside his Verse 2027 installation, ‘What One Carries’. At The Arts House, a larger than life replica of his lighted tape artwork invites visitors to write what they carry. Here, collectors can see the originals up close and ask about acquiring or commissioning work.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/Lee-Wei-Lieh-Circles-in-Square-Emerald-2026-300x199.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3777,10 +3777,10 @@
    "address": null,
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Discover the Gallery buildings – comprising City Hall and former Supreme Court – as masterpieces in their own right. These iconic monuments,steeped in culture and history, have witnessed many defining moments in Singapore’s journey to nationhood. After an ambitious ten-year renovation, they are now a unified space that houses Southeast Asian art.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/01/architecture-300x201.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3803,13 +3803,13 @@
    "closes": "2027-04-18",
    "venue": null,
    "organiser": "Singapore Art Museum (SAM)",
-   "address": null,
-   "hours": null,
+   "address": "Level 3, Gallery 3, SAM at Tanjong Pagar Distripark",
+   "hours": "10am - 7pm",
    "opening": null,
-   "summary": null,
+   "summary": "Lost & Found: How We Remember explores how memories endure, through the body, in language and sound, or within objects and places. Bringing together works by 16 artists from Asia, the Asian diaspora and beyond, the exhibition looks at histories that have been overlooked, obscured or are at risk of disappearing. Some artists follow personal stories, while others work with endangered languages and oral traditions to examine how changes in the natural environment shape what we remember.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/10/Lost-Found-300x120.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3832,13 +3832,13 @@
    "closes": "2027-03-27",
    "venue": null,
    "organiser": "Sundaram Tagore Gallery Singapore",
-   "address": null,
+   "address": "Sundaram Tagore Singapore, 5 Lock Road 01-05, Gillman Barracks, Singapore 108933",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Miya Ando (b. 1973, Los Angeles) returns to Singapore with indigo drawings that explore how we perceive continual change in the natural world. She captures fleeting phenomena, including rain, waves, and the night sky, giving form to their shifting qualities through careful, sustained observation. The opening reception will feature a conversation between Ando and Nozomi Naoi, Associate Professor of Japanese Studies at the National University of Singapore.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/miya-ando-300x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3861,13 +3861,13 @@
    "closes": "2027-12-31",
    "venue": null,
    "organiser": "Singapore Art Museum (SAM)",
-   "address": null,
+   "address": "Various sites across Singapore’s CBD (from Raffles Place to Tanjong Pagar)",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Momentary Pulses is a public art trail that invites you to slow down and encounter art in the daily flow of life. Spanning overlooked and interstitial public spaces like linkways, open plazas and MRT passages, seven newly commissioned installations by Singapore based artists respond to the sights, sounds and commercial pulse of the Central Business District (CBD) — turning routine journeys into moments of reflection and imagination.",
    "thumb": "https://sagg.info/wp-content/uploads/2025/12/momentary-300x120.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3890,13 +3890,13 @@
    "closes": "2027-01-28",
    "venue": null,
    "organiser": "National Heritage Board (NHB)",
-   "address": null,
+   "address": "Children’s Museum Singapore",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Children’s Museum Singapore (CMSG) unveils a new special exhibition that invites young visitors to explore what money is, how it works, and the many roles it plays in their everyday lives. Co-developed with FRida & freD The Graz Children’s Museum through CMSG’s inaugural Curator Residency, and with UOB Foundation as Presenting Partner, the exhibition aims to help children build healthy money habits from an early age while uncovering the rich heritage of trade and currency in Singapore.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/09/money-town-300x248.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3919,13 +3919,13 @@
    "closes": "2030-10-01",
    "venue": null,
    "organiser": "Marina Bay",
-   "address": null,
+   "address": "Gardens by the Bay",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "“New Life” is a 7-meter-tall upcycled sculpture of a critically endangered mother orangutan and her baby, created by world-renowned Portuguese street artist Bordalo II at Gardens by the Bay in Singapore. Officially unveiled on October 22, 2026, the massive artwork serves as the centerpiece for a major sustainability initiative by insurer Singlife and is scheduled to remain on display at the Bayfront Pavilion for four years until October 2030.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/10/bordalo2-239x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3948,13 +3948,13 @@
    "closes": "2026-12-23",
    "venue": null,
    "organiser": "Ames Yavuz",
-   "address": null,
+   "address": "Ames Yavuz, 9 Lock Road #02-23, Singapore, 108937",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "old gods, new city, a group exhibition bringing together works by Rocky Cajigan, Bjorn Calleja, Is Jumalon, Kaloy Sanchez, Carina Santos, Derek Tumala and Yeo Kaa. Exploring the reinvention of mythologies within contemporary Filipino culture, the exhibition considers how ancestral beliefs, folklore and collective memory interact with popular culture and urban life, shaping new narratives and systems of meaning.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/yavuz-239x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -3977,13 +3977,13 @@
    "closes": "2027-01-03",
    "venue": null,
    "organiser": null,
-   "address": null,
+   "address": "Science Centre Singapore",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Science Centre Singapore presents ONE OCEAN: EVERY ACTION RIPPLES, a world-first exhibition in partnership with the Tara Ocean Foundation, produced by Ride FX. Making its exclusive debut in the world, this exhibition brings authentic ocean research directly to Singapore audiences in a multi-sensory and technologically advanced manner.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/04/one-ocean-300x168.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4006,13 +4006,13 @@
    "closes": "2026-12-31",
    "venue": null,
    "organiser": "Yeo Workshop",
-   "address": null,
-   "hours": null,
+   "address": "Yeo Workshop, Gillman Barracks, 47 Malan Road, #01-25, Singapore 109444",
+   "hours": "Tuesday to Saturday: 11am - 7pm | Sundays: 12pm - 6pm",
    "opening": null,
-   "summary": null,
+   "summary": "There are nuns with gold teeth, sacred caves, swans, playing cards and bells. Boards of Canada drifts into the picture. Ancient Hindu relics are coupled with clamps, cables and mechanical parts. A prehistoric Venus is plugged into electricity. Mineral dust becomes painting; LED light emerges through scratched surfaces.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/order-disorder-300x217.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4038,10 +4038,10 @@
    "address": null,
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "A dedicated showcase to honour Singapore’s Cultural Medallion recipients and celebrate their achievements, Our Cultural Medallion Story celebrates Singapore’s Cultural Medallion recipients and showcases their accomplishments through physical and digital presentations. Visitors to Our Cultural Medallion Story will receive a Near Field Communication (NFC) token device to interact with selected sections of the showcase.",
    "thumb": "https://sagg.info/wp-content/uploads/2021/11/cultural-300x157.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
