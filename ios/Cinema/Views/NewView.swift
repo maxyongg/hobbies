@@ -11,6 +11,11 @@ struct NewView: View {
         SplitTab(tab: .new, placeholder: .film) {
             let items = catalog.newItems(hiding: Hidden.decode(hiddenRaw)).filter { catalog.matches($0.title, query) }
             List {
+                Section {
+                    ModeSwitch()
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                 ForEach(groupByDay(items) { String(($0.firstSeen ?? "").prefix(10)) }) { day in
                     Section(SGT.pastDay(day.day)) {
                         ForEach(day.entries, id: \.key) { NewRow(item: $0) }

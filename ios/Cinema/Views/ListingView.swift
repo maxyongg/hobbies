@@ -20,8 +20,9 @@ struct ListingView: View {
             let films = sort.apply(catalog.search(cinema.isEmpty ? listed : listed.filter { $0.sources.contains(cinema) }, query))
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    ModeSwitch().padding(.horizontal).padding(.top, 4)
                     if sources.count > 1 {
-                        CinemaChips(only: $only, sources: sources).padding(.top, 4)
+                        CinemaChips(only: $only, sources: sources).padding(.top, 12)
                     }
                     if showing == .now, query.isEmpty {
                         highlights(films)

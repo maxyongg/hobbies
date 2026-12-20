@@ -33,7 +33,7 @@ struct NotificationsView: View {
                     }
                     Toggle(isOn: binding(.want)) {
                         row("Want to See", "When a film on your list starts showing, comes to another cinema, "
-                            + "goes on sale or gets new screenings.")
+                            + "goes on sale or gets new screenings, and a week before an exhibition on it closes.")
                     }
                     Toggle(isOn: binding(.problems)) {
                         row("Problems with the Cinema Check", "When a cinema's listings can't be read, and the "

@@ -9,6 +9,8 @@ final class AppModel {
     static let shared = AppModel()
 
     let catalog: Catalog
+    /// Exhibitions (the art beta, 2.0).
+    let art: ArtCatalog
     let personal: Personal
     let router = Router()
     let notifications = Notifications()
@@ -22,18 +24,35 @@ final class AppModel {
         // Lists from 1.0/1.1 move to where the widget can read them, before they're opened.
         Storage.moveOldLists()
         catalog = Catalog()
+        art = ArtCatalog()
         personal = Personal()
         catalog.loadCache()
+        art.loadCache()
     }
 
     /// The latest listings while the app isn't on screen (a silent push after each scheduled
     /// run, or iOS's background refresh), then Want to See notifications and the widget.
     func refreshInBackground() async -> Bool {
-        await catalog.refresh()
+        async let films: Void = catalog.refresh()
+        async let shows: Void = art.refresh()
+        _ = await (films, shows)
+        await syncReminders()
         guard catalog.error == nil else { return false }
         await checkWant()
         WidgetCenter.shared.reloadAllTimelines()
         return true
+    }
+
+    /// Both lists, on opening the app or pulling down.
+    func refreshAll() async {
+        async let films: Void = catalog.refresh()
+        async let shows: Void = art.refresh()
+        _ = await (films, shows)
+    }
+
+    /// Reminders a week before exhibitions on Want to See close (ArtReminders).
+    func syncReminders() async {
+        await ArtReminders.sync(personal: personal, art: art, notifications: notifications)
     }
 
     /// Notifications for Want to See films that changed since the last look (WantWatch).

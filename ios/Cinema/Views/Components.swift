@@ -27,23 +27,26 @@ final class ImageCache {
     }
 }
 
-/// A 2:3 poster: each cinema's in turn until one loads, else a film symbol.
+/// A 2:3 poster: each cinema's in turn until one loads, else a film symbol. Exhibitions use it
+/// wider (3:2), with a picture frame for the symbol.
 struct PosterImage: View {
     let urls: [URL]
     var cornerRadius: CGFloat = 10
+    var aspect: CGFloat = 2 / 3
+    var symbol = "film"
     @State private var image: UIImage?
     @State private var failed = false
 
     var body: some View {
         Color.clear
-            .aspectRatio(2 / 3, contentMode: .fit)
+            .aspectRatio(aspect, contentMode: .fit)
             .overlay {
                 if let shown = image ?? urls.lazy.compactMap({ ImageCache.shared.cached($0) }).first {
                     Image(uiImage: shown).resizable().scaledToFill()
                 } else if failed || urls.isEmpty {
                     ZStack {
                         Rectangle().fill(.fill.secondary)
-                        Image(systemName: "film").font(.title2).foregroundStyle(.secondary)
+                        Image(systemName: symbol).font(.title2).foregroundStyle(.secondary)
                     }
                 } else {
                     Rectangle().fill(.fill.tertiary)
@@ -330,8 +333,10 @@ struct BackupToolbar: ViewModifier {
             let url = try result.get()
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            let (films, tickets) = try personal.restore(Data(contentsOf: url))
-            message = "Restored \(films) film\(films == 1 ? "" : "s") and \(tickets) ticket\(tickets == 1 ? "" : "s")."
+            let (films, tickets, shows) = try personal.restore(Data(contentsOf: url))
+            var parts = ["\(films) film\(films == 1 ? "" : "s")", "\(tickets) ticket\(tickets == 1 ? "" : "s")"]
+            if shows > 0 { parts.append("\(shows) exhibition\(shows == 1 ? "" : "s")") }
+            message = "Restored \(ListFormatter.localizedString(byJoining: parts))."
         } catch {
             message = error.localizedDescription
         }

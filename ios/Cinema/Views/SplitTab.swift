@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// What a tab opens from its list or grid: a film or tickets.
+/// What a tab opens from its list or grid: a film, tickets or an exhibition.
 enum Pick: Hashable {
     case film(String)
     case ticket(String)
+    case show(String)
 }
 
 /// Opens a film or tickets from a tab's list (see SplitTab).
@@ -30,6 +31,8 @@ struct SplitPlaceholder {
                                        text: "Its cinemas, screenings and your tickets show here.")
     static let ticket = SplitPlaceholder(title: "Choose Tickets", image: "ticket",
                                          text: "The time, seats and e-ticket show here.")
+    static let show = SplitPlaceholder(title: "Choose an Exhibition", image: "photo.artframe",
+                                       text: "Its dates, opening hours and where it is show here.")
 }
 
 /// One tab: its list or grid, and the film or tickets picked from it.
@@ -43,6 +46,7 @@ struct SplitTab<Sidebar: View>: View {
     let placeholder: SplitPlaceholder
     @ViewBuilder var sidebar: Sidebar
     @Environment(Catalog.self) private var catalog
+    @Environment(ArtCatalog.self) private var art
     @Environment(Personal.self) private var personal
     @Environment(Router.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -94,6 +98,8 @@ struct SplitTab<Sidebar: View>: View {
             FilmDetailView(key: key)
         case .ticket(let id):
             TicketDetailView(id: id)
+        case .show(let id):
+            ExhibitionView(id: id)
         case nil:
             ContentUnavailableView(placeholder.title, systemImage: placeholder.image,
                                    description: Text(placeholder.text))
@@ -104,6 +110,7 @@ struct SplitTab<Sidebar: View>: View {
         switch pick {
         case .film(let key): catalog.byKey[key] != nil || personal.want[key] != nil
         case .ticket(let id): personal.tickets.contains { $0.id == id }
+        case .show(let id): art.show(id, personal.artWant[id]) != nil || personal.artWant[id] != nil
         case nil: true
         }
     }

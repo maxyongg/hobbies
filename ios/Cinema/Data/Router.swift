@@ -15,7 +15,8 @@ final class Router {
     var link: URL?
 }
 
-/// cinema://open?tab=new&film=<key>, …?tab=tickets&ticket=<id>&eticket=1 (see DeepLink).
+/// cinema://open?tab=new&film=<key>, …?tab=tickets&ticket=<id>&eticket=1, …?tab=want&show=<id>
+/// (see DeepLink).
 struct OpenRequest: Equatable {
     let id = UUID()
     let tab: AppTab
@@ -29,6 +30,8 @@ struct OpenRequest: Equatable {
             pick = .film(key)
         } else if let id = query["ticket"], !id.isEmpty {
             pick = .ticket(id)
+        } else if let id = query["show"], !id.isEmpty {
+            pick = .show(id)
         } else {
             pick = nil
         }

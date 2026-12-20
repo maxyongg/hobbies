@@ -1,0 +1,203 @@
+{
+ "checked": "2026-12-20T23:29:56+08:00",
+ "new_days": 30,
+ "sources": {
+  "sagg": {
+   "name": "sagg.info",
+   "url": "https://sagg.info/events/?event_type=exhibition",
+   "ok": true,
+   "count": 99,
+   "error": null,
+   "down": false,
+   "stale": false,
+   "last_new": "2026-12-20T23:28:41+08:00"
+  },
+  "artrabbit": {
+   "name": "ArtRabbit",
+   "url": "https://www.artrabbit.com/all-shows/singapore/current",
+   "ok": true,
+   "count": 91,
+   "error": null,
+   "down": false,
+   "stale": false,
+   "last_new": "2026-12-20T23:28:41+08:00"
+  }
+ },
+ "shows": [
+  {
+   "id": "sagg:old-gods-new-city",
+   "keys": [
+    "sagg:old-gods-new-city",
+    "artrabbit:old-gods-new-city"
+   ],
+   "title": "old gods, new city",
+   "opens": "2026-11-21",
+   "closes": "2026-12-23",
+   "showing": "now",
+   "venue": "Ames Yavuz",
+   "organiser": "Ames Yavuz",
+   "kind": "gallery",
+   "image": "https://sagg.info/wp-content/uploads/2026/11/yavuz.jpg",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/11/yavuz-239x300.jpg",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": false,
+   "links": [
+    {
+     "source": "sagg",
+     "url": "https://sagg.info/event/old-gods-new-city/"
+    },
+    {
+     "source": "artrabbit",
+     "url": "https://www.artrabbit.com/events/old-gods-new-city"
+    }
+   ]
+  },
+  {
+   "id": "sagg:deep-cuts-2",
+   "keys": [
+    "sagg:deep-cuts-2"
+   ],
+   "title": "DEEP CUTS",
+   "opens": "2025-01-17",
+   "closes": "2026-12-31",
+   "showing": "now",
+   "organiser": "Singapore Art Museum (SAM)",
+   "address": "Tanjong Pagar Distripark, Block 39, Cargo Lift, Lobby B, next to SAM Public outdoor work. Accessible at all times.",
+   "kind": "museum",
+   "image": "https://sagg.info/wp-content/uploads/2025/03/deep-cuts.jpg",
+   "thumb": "https://sagg.info/wp-content/uploads/2025/03/deep-cuts-300x200.jpg",
+   "summary": "Ian Tee in collaboration with Muhammad Dhiya Bin Rahman (MDRN) and Jovan Tong DEEP CUTS transforms the materials and surfaces of the artist’s studio into a striking visual narrative. Drawing from the surroundings that shape the artist’s practice, as well as the industrial character of the mural’s site, it reassembles fragments of raw, utilitarian materials and textures into a cohesive composition.",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": false,
+   "links": [
+    {
+     "source": "sagg",
+     "url": "https://sagg.info/event/deep-cuts-2/"
+    }
+   ]
+  },
+  {
+   "id": "artrabbit:david-attenboroughs-first-life",
+   "keys": [
+    "artrabbit:david-attenboroughs-first-life"
+   ],
+   "title": "David Attenboroughs First Life",
+   "opens": "2026-08-28",
+   "closes": "2026-12-31",
+   "showing": "now",
+   "venue": "ArtScience Museum",
+   "kind": "museum",
+   "image": "https://img.artrabbit.com/events/david-attenboroughs-first-life/images/KK8O1oOj6rU3/680x382/first-life-gallery01-1920x1080.jpg",
+   "thumb": "https://img.artrabbit.com/events/david-attenboroughs-first-life/images/wXcdAvm9IGrm/350x196/first-life-gallery01-1920x1080.jpg",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": false,
+   "links": [
+    {
+     "source": "artrabbit",
+     "url": "https://www.artrabbit.com/events/david-attenboroughs-first-life"
+    }
+   ]
+  },
+  {
+   "id": "sagg:christmas-sale-3",
+   "keys": [
+    "sagg:christmas-sale-3"
+   ],
+   "title": "Christmas Sale",
+   "opens": "2026-12-04",
+   "closes": "2026-12-20",
+   "showing": "now",
+   "organiser": "ArtBlue Studio",
+   "address": "ArtBlue Studio, 23 Yong Siak Street, Tiong Bahru, Singapore 168652",
+   "kind": "gallery",
+   "image": "https://sagg.info/wp-content/uploads/2026/12/artblue.jpg",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/12/artblue-300x160.jpg",
+   "summary": "Celebrate Christmas with ArtBlue Studio’s special selection of Vietnamese contemporary artworks, now available at up to 60% off.",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": false,
+   "links": [
+    {
+     "source": "sagg",
+     "url": "https://sagg.info/event/christmas-sale-3/"
+    }
+   ]
+  },
+  {
+   "id": "artrabbit:sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition",
+   "keys": [
+    "artrabbit:sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition"
+   ],
+   "title": "S.E.A. Focus 2027 Explores the Theme Better Worlds for its Ninth Edition",
+   "opens": "2027-01-21",
+   "closes": "2027-01-24",
+   "showing": "soon",
+   "venue": "Marina Bay Sands",
+   "opening": "2027-01-21T19:00",
+   "kind": "gallery",
+   "image": "https://img.artrabbit.com/events/sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition/images/tCr6TC6WJu6J/680x453/S-E-A-Focus-2026-at-ART-SG-Courtesy-of-S-E-A-Focus-1.jpg",
+   "thumb": "https://img.artrabbit.com/events/sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition/images/jfFjGqgAUdli/350x233/S-E-A-Focus-2026-at-ART-SG-Courtesy-of-S-E-A-Focus-1.jpg",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": false,
+   "links": [
+    {
+     "source": "artrabbit",
+     "url": "https://www.artrabbit.com/events/sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition"
+    }
+   ]
+  },
+  {
+   "id": "sagg:the-enduring-vision-of-l-s-james-a-commemorative-exhibition-of-life-and-faith",
+   "keys": [
+    "sagg:the-enduring-vision-of-l-s-james-a-commemorative-exhibition-of-life-and-faith",
+    "artrabbit:the-enduring-vision-of-ls-james-a-commemorative-exhibition-of-life-and-faith"
+   ],
+   "title": "The Enduring Vision of L.S. James - A Commemorative Exhibition of Life and Faith",
+   "opens": "2026-12-24",
+   "closes": "2026-12-27",
+   "showing": "soon",
+   "venue": "Visual Arts Centre Singapore",
+   "organiser": "Visual Arts Centre Exhibition Gallery",
+   "kind": "gallery",
+   "image": "https://sagg.info/wp-content/uploads/2026/10/zion.jpg",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/10/zion-206x300.jpg",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": false,
+   "links": [
+    {
+     "source": "sagg",
+     "url": "https://sagg.info/event/the-enduring-vision-of-l-s-james-a-commemorative-exhibition-of-life-and-faith/"
+    },
+    {
+     "source": "artrabbit",
+     "url": "https://www.artrabbit.com/events/the-enduring-vision-of-ls-james-a-commemorative-exhibition-of-life-and-faith"
+    }
+   ]
+  },
+  {
+   "id": "artrabbit:masterpiece-collectibles-show-2026-singapore-transport-culture",
+   "keys": [
+    "artrabbit:masterpiece-collectibles-show-2026-singapore-transport-culture"
+   ],
+   "title": "Masterpiece Collectibles Show 2026 - Singapore Transport Culture",
+   "opens": "2026-12-18",
+   "closes": "2026-12-20",
+   "showing": "now",
+   "venue": "Visual Arts Centre Singapore",
+   "kind": "gallery",
+   "image": "https://img.artrabbit.com/events/masterpiece-collectibles-show-2026-singapore-transport-culture/images/g5Ln06hLLKTP/680x659/image-1.jpg",
+   "thumb": "https://img.artrabbit.com/events/masterpiece-collectibles-show-2026-singapore-transport-culture/images/9zKQrxxWqpcq/350x339/image-1.jpg",
+   "first_seen": "2026-12-20T23:28:41+08:00",
+   "new": true,
+   "links": [
+    {
+     "source": "artrabbit",
+     "url": "https://www.artrabbit.com/events/masterpiece-collectibles-show-2026-singapore-transport-culture"
+    }
+   ]
+  },
+  {
+   "id": "broken:1",
+   "opens": "2026-12-01"
+  }
+ ]
+}

@@ -107,11 +107,15 @@ final class Notifications {
     }
 }
 
-/// Where a tapped notification goes: a film (Want to See's by key, a new film's by its title),
+/// Where a tapped notification goes: an exhibition (a closing reminder), a film (Want to See's
+/// by key, a new film's by its title),
 /// a tab (several new films), or a web page (a broken scraper's run on GitHub).
 enum NotificationLink {
     static func url(_ info: [AnyHashable: Any]) -> URL? {
         let tab = info["tab"] as? String
+        if let show = info["show"] as? String, !show.isEmpty {
+            return DeepLink.show(show, tab: tab ?? "want")
+        }
         if let key = info["key"] as? String, !key.isEmpty {
             return DeepLink.film(key, tab: tab ?? "want")
         }
