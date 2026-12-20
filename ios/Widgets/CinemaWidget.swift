@@ -28,6 +28,13 @@ struct CinemaWidget: Widget {
     }
 }
 
+/// A card's fill: the Marquee colour in full colour. On a tinted or clear Home Screen iOS draws the
+/// whole widget in one colour by how opaque each part is, so a solid card hid the text on it
+/// (seen on Max's clear Home Screen, 2026-12-20): there it's a faint fill.
+private func cardFill(_ color: Color, _ mode: WidgetRenderingMode) -> Color {
+    mode == .fullColor ? color : Color.white.opacity(0.14)
+}
+
 /// Titles in Space Grotesk SemiBold (the app's Marquee look), growing with the text size setting.
 private func titleFont(_ size: CGFloat, relativeTo style: Font.TextStyle) -> Font {
     .custom(Theme.semiboldFont, size: size, relativeTo: style)
@@ -73,7 +80,7 @@ private struct MediumView: View {
                 Text("New").font(.display(18, relativeTo: .headline))
                 Text(counts(entry)).font(.caption.weight(.medium)).foregroundStyle(Theme.secondary)
                 Spacer(minLength: 0)
-                Image(systemName: "popcorn.fill").font(.caption).foregroundStyle(Theme.amberText)
+                Image(systemName: "popcorn.fill").font(.caption).foregroundStyle(Theme.amberText).widgetAccentable()
             }
             if entry.new.isEmpty {
                 Spacer(minLength: 0)
@@ -119,7 +126,7 @@ private struct ExtraLargeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: "popcorn.fill").font(.headline).foregroundStyle(Theme.amberText)
+                Image(systemName: "popcorn.fill").font(.headline).foregroundStyle(Theme.amberText).widgetAccentable()
                 Text("Cinema").font(.display(24, relativeTo: .title2))
                 Spacer(minLength: 0)
                 Text(counts(entry)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.secondary)
@@ -178,6 +185,7 @@ private struct NewRow: View {
 /// Your next ticket, as in the app's Tickets tab: the day as a block, the time in amber.
 private struct TicketCard: View {
     let ticket: WidgetTicket
+    @Environment(\.widgetRenderingMode) private var mode
 
     var body: some View {
         let day = Theme.dayParts(ticket.dayKey)
@@ -188,7 +196,7 @@ private struct TicketCard: View {
                     Text(day.number).font(.display(18, relativeTo: .headline))
                 }
                 .frame(width: 46, height: 46)
-                .background(Theme.ground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(cardFill(Theme.ground, mode), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ticket.title).font(titleFont(15, relativeTo: .subheadline)).lineLimit(1)
                     Text([ticket.day, ticket.time, ticket.cinema].compactMap { $0 }.filter { !$0.isEmpty }
@@ -204,7 +212,7 @@ private struct TicketCard: View {
                 }
             }
             .padding(10)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(cardFill(Theme.surface, mode), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 }
@@ -252,6 +260,7 @@ private struct CinemaName: View {
 private struct Poster: View {
     let image: UIImage?
     let width: CGFloat
+    @Environment(\.widgetRenderingMode) private var mode
 
     var body: some View {
         Group {
@@ -261,7 +270,7 @@ private struct Poster: View {
                     .widgetAccentedRenderingMode(.fullColor)
                     .scaledToFill()
             } else {
-                Rectangle().fill(Theme.surface)
+                Rectangle().fill(cardFill(Theme.surface, mode))
                     .overlay { Image(systemName: "film").font(.caption2).foregroundStyle(Theme.secondary) }
             }
         }
