@@ -1,18 +1,26 @@
 # v2 plan: the art beta (museums and galleries)
 
-Draft, 2026-12-20. Nothing built yet. Waiting on Max's picks (see **Questions** at the end); phase 1 can start without them.
+Drafted 2026-12-20, with Max's answers the same day (below). Nothing built yet. One question left: see **Open question** at the end. Phase 1 can start either way.
 
 **Goal:** do for art what the app does for films: what's on now at Singapore's museums and galleries, what opens soon, and what's new, in the Cinema app. It's a beta: if it feels clunky, roll back to v1 (CLAUDE.md, Releases).
+
+## Max's answers (2026-12-20)
+
+1. **Where:** a Films | Art switch.
+2. **What:** everything on sagg.info, and "look into a sagg alternative in the event sagg one day blocks fetches or stops updating" (see **Backup source**).
+3. **Closing reminder:** yes. The phone reminds you a week before a show on your Want to See list closes.
+4. **App first.** The web app comes after the app beta.
+5. **Look:** "follow the style first": the Marquee look. UI changes can be explored later.
 
 ## Ground rules (so the rollback stays clean)
 
 - **Leave every file v1 reads unchanged:** `items.json`, `ratings.json`, `live.json`, `status.json`, `showtimes.json`. Art sources must stay out of `status.json` in particular, because the web app and the 1.5.1 app make their cinema chips from its sources.
-- **Art gets its own files:** `data/art.json` (every exhibition seen plus source health; committed, like `items.json`) and `data/art-live.json` (what the app reads; published, not committed, like `live.json`).
-- **No art pushes during the beta** (no ntfy, no Firebase topic). An art scraper that breaks shows up in the app ("last check failed"), not as a push.
+- **Art gets its own files:** `data/art.json` (every exhibition seen, per source, plus source health; committed, like `items.json`) and `data/art-live.json` (what the app reads; published, not committed, like `live.json`).
+- **No art pushes during the beta** (no ntfy, no Firebase topic). An art source that breaks or goes stale shows up as a line in the Art view. The closing reminder is a local notification on the phone, not a push.
 - **No workflow changes.** `python -m whatson run` does the films exactly as now, then the art in its own `try` block, so art can't fail the run or change its exit code. The workflow already commits `data/` with `git add -A` and publishes `data/*.json`, so Max has nothing to paste. The `ci.yml` live dry run covers art for free.
 - **Art lists on the phone go in their own file**, so the 1.5.1 app never sees them after a rollback.
 
-## Source: sagg.info (checked from this session, 2026-12-20)
+## Main source: sagg.info (checked 2026-12-20)
 
 Singapore Art & Gallery Guide. WordPress; robots.txt allows crawling; no REST route for its events, so we parse the HTML (small, stable markup).
 
@@ -22,52 +30,70 @@ Singapore Art & Gallery Guide. WordPress; robots.txt allows crawling; no REST ro
 - **Museums vs galleries:** `/venues/?venue_type=Museum` lists 20 museums (SAM, National Gallery, ACM, Peranakan, National Museum, ArtScience, NUS Museum, …), and their names match the cards' organisers exactly: 29 of the 75 current shows are at a museum. Esplanade, Indian Heritage Centre, SCCC and NHB aren't filed as museums; a short hand list groups them with the museums. Everything else counts as a gallery (sagg also has "Alternative Art Space", "Auction House", …; the beta lumps them in with galleries).
 - **Things to leave out or tuck away:** 3 online exhibitions ("… - Online Exhibition": leave out); 13 long-running shows that started before 2026 (Future World since 2016, Laws of Our Land until 2030: a folded "Long-running" group at the end, never in the shelves); organiser "n/a" (2); a "Christmas Sale".
 - **Out of scope for now:** sagg's other event types (talks, workshops, tours, festivals, performances, open calls). Its Film list might feed the cinema side later.
-- **Not on sagg:** Objectifs. Its exhibitions are WordPress category 38 (78 posts), with dates written in the text like its screenings, so `objectifs.dates_in` can be reused. That's phase 1b.
-- **Museum websites:** skip them (JavaScript-rendered or moved; sagg already covers them).
 - **Timing:** Singapore Art Week runs 18–31 Jan 2027 (ART SG 22–24 Jan), and most of the 23 upcoming shows open that week. **A beta on Max's phone by ~15 Jan would catch it.**
+
+## Backup source: ArtRabbit (checked 2026-12-20)
+
+www.artrabbit.com, an international, open-submission listings site (galleries and venues add their own shows).
+
+- **Listing:** `/all-shows/singapore/current` (61 shows, 20 a page sorted by closing date, `?page=2…4`) and `/all-shows/singapore/upcoming` (2 pages). The HTML is rendered on the server. Each card has the type ("Exhibition", "Art Fair"), the title, `05 Nov 2026 – 20 Dec 2026`, the venue (the actual place, e.g. "NUS Museum", "Yeo Workshop"), an image on `img.artrabbit.com`, the event link `/events/<slug>` and sometimes an opening night ("Opening: 22 Jan 2027, 19:00").
+- **Coverage vs sagg:** about half of ArtRabbit's shows are on sagg too. The rest are mostly what sagg misses: NUS Museum (8 shows), ArtScience Museum (4), the Natural History Museum, the National Library, Objectifs (so Objectifs needs no module of its own), and galleries such as Yeo Workshop, JW Projects, Gajah, Ames Yavuz and Queensway Television. If sagg went away, ArtRabbit alone would still show ~80 shows, with fewer of the small galleries.
+- **Terms:** ArtRabbit's terms ask for personal, non-commercial use and say nothing about automated access. **Its robots.txt allows the listing pages for ordinary bots but turns away AI crawlers by name (GPTBot, ClaudeBot).** The scheduled run is the app's own bot with its own User-Agent, not an AI crawler, but that's Max's call (see **Open question**). Either way, take only facts from ArtRabbit (title, dates, venue, link, image URL), not its descriptions, since `art-live.json` is public like the film data.
+- **Politeness:** ~6 pages a run, ≥2 s apart; no event pages needed.
+
+### How the two work together (recommended)
+
+- **Both sources run every time and are merged into one list.** A spare that only runs when sagg fails would be untested when it's needed, and running both also gets the shows sagg misses. A show counts as the same show when the closing dates match (±1 day) and the normalised titles match, or one contains the other (sagg's "Ai and Aiko: Love Can Happen Anywhere" is ArtRabbit's "Love Can Happen Anywhere"). The server does the merge, so the app (and later the web app) gets one list, with a link per source.
+- **Detecting trouble:** a source that fails twice in a row (HTTP 403/429, a captcha page, 0 shows) is flagged as down. A source that loads but adds no new show for 21 days is flagged as stale (sagg normally adds 7–10 a week). Both flags go in `art-live.json`, and the Art view shows one line ("sagg.info hasn't updated in 3 weeks; showing ArtRabbit's listings"). After the beta, those flags could go to the Problems notifications.
+
+### Looked at, not used
+
+- **Ocula** (ocula.com): its Singapore exhibitions page answers automated requests with a Cloudflare bot check. Don't try to get past it.
+- **Artforum artguide** (artguide.artforum.com): it has a public JSON API with exhibitions, opening nights and venue types, but only 2 Singapore shows out of 1,717 worldwide.
+- **Museum websites** (National Gallery, SAM, NHB's museums): their exhibition lists load with JavaScript, and NHB's museum pages have moved to new subdomains. Both sources above cover the museums anyway.
+- **STB's Tourism Information & Services Hub API:** it needs a registered key, its FAQ says most TIH features are being discontinued, and its site didn't answer from here. Don't build on it.
+- **Art Galleries Association Singapore (AGAS):** it runs Singapore Gallery Month (August) but has no ongoing listing. **Time Out / Honeycombers:** articles, not listings. **Instagram / Facebook:** their terms forbid scraping.
 
 ## Data
 
-An exhibition is an `Item` subclass (`type: "exhibition"`). It adds `opens` and `closes` (`YYYY-MM-DD`), `organiser`, `venue` (the address), `kind` (`museum` / `gallery`), `hours` and `summary` (the first ~500 characters of the description). `poster` is the full-size image.
+An exhibition is an `Item` subclass (`type: "exhibition"`), stored per source in `art.json`. It adds `opens` and `closes` (`YYYY-MM-DD`), `organiser` (sagg), `venue` (name; plus address from sagg's page), `kind` (`museum` / `gallery`), `hours` (sagg), `opening` (an opening night, ArtRabbit) and `summary` (sagg only: the first ~500 characters of the description, credited). `poster` is the full-size image.
 
-- **Showing:** `now` from `opens` to `closes`, `soon` before that. An exhibition is unlisted once it closes or drops off sagg.
-- **New** works as it does for films: first seen. The first run seeds silently, so the New list starts empty and fills at ~7–10 shows a week. Repeats are matched on title *and* organiser, so two galleries' "Untitled" aren't treated as one show.
+- **Showing:** `now` from `opens` to `closes`, `soon` before that. An exhibition is unlisted once it closes or drops off its source.
+- **New** works as it does for films: first seen. Each source's first run seeds silently, so the New list starts empty and fills at ~7–10 shows a week. A show already listed by one source is not new again when the other picks it up. Repeats are matched on title *and* venue, so two galleries' "Untitled" aren't one show.
 - **The app works out "Closing soon" (14 days or less) and "Long-running" (opened over a year ago) from the dates**, so they never go stale between runs.
-- **`art-live.json`:** `{checked, sources: {sagg: {ok, count, error}}, new_days, items}`, with listed shows plus those new in the last 30 days. About 100 items, ~10 KB gzipped.
-- `art.json` grows by ~500 shows a year (~300 KB with summaries). That's fine, and it only changes when listings do.
+- **`art-live.json`:** `{checked, sources: {sagg: {ok, count, error, stale}, artrabbit: {…}}, new_days, shows}`. `shows` holds the merged list: listed shows plus those new in the last 30 days, each with its sources' links. About 130 shows, ~15 KB gzipped.
+- `art.json` grows by ~700 shows a year (~350 KB). That's fine, and it only changes when listings do.
 
 ## Phase 1: server (one session; invisible to v1, so it can merge to `main` early)
 
-- `whatson/art.py`: `ART_SOURCES`, `Exhibition`, and the art pass (`Store("data/art.json")` → merge → fetch pages of new shows → write `art-live.json`). `__main__.py` calls it after the film run; with `--dry-run` it only logs.
-- `whatson/sources/sagg.py` (and later Objectifs' exhibitions).
+- `whatson/art.py`: `ART_SOURCES`, `Exhibition`, and the art pass (`Store("data/art.json")` → merge each source → fetch sagg pages of new shows → merge across sources → stale/down flags → write `art-live.json`). `__main__.py` calls it after the film run; with `--dry-run` it only logs.
+- `whatson/sources/sagg.py` and `whatson/sources/artrabbit.py`.
 - `store.py`: `Store` takes the item class (default `Item`). That's the only change to shared code; a test checks that `items.json` comes out byte-for-byte the same.
-- Tests, built from trimmed copies of today's pages: card and date parsing, museum vs gallery, online shows left out, the `art-live.json` build, and isolation (an art crash leaves the films' files and the exit code alone).
-- Check it from the branch's `ci.yml` live job, since sagg is unverified from GitHub's runners. Once merged, the next `update` run seeds `art.json` silently and publishes `art-live.json`.
+- Tests, built from trimmed copies of the pages saved on 2026-12-20: card and date parsing for both, museum vs gallery, online shows left out, the cross-source merge (the real pairs above), stale/down flags, the `art-live.json` build, and isolation (an art crash leaves the films' files and the exit code alone).
+- Check it from the branch's `ci.yml` live job, since neither site is verified from GitHub's runners yet. Once merged, the next `update` run seeds `art.json` silently and publishes `art-live.json`.
+- The "hobbies" cloud environment allows `sagg.info` and `www.artrabbit.com`, so a session there can fetch both directly.
 
 ## Phase 2: app 2.0 (branch only; TestFlight betas)
 
 - **A Films | Art switch at the top of Now, Soon and New** (a segmented control under the title; the app remembers it). The tab bar stays at five tabs; a sixth would hide behind "More" on an iPhone.
-- **Art Now:** chips All / Museums / Galleries; Closing Soon and Opened This Week shelves; then every show by closing date, with Long-running folded at the end. Cards are **landscape** (sagg's images are wide, not posters): one column on a phone, two on the open Duo.
-- **Art Soon:** grouped by opening week (Singapore Art Week will be one big group). **Art New:** grouped by the day first seen.
-- **Exhibition page:** image, title, organiser, "Until Sat 31 Jan" / "Opens Fri 16 Jan" / "Closing soon", hours, address (tap for Maps), the summary ("From sagg.info"), Open on sagg.info, ☆ Want to See.
-- **Want to See** gets an Art section (On Now / Opening Soon / Closed). Optional: an on-phone reminder a week before a wanted show closes (a local notification, not a push).
+- **In the Marquee look** (colours, fonts, chips and cards from `Palette.swift` / `Theme.swift`). New UI ideas wait until after the beta.
+- **Art Now:** chips All / Museums / Galleries; Closing Soon and Opened This Week shelves; then every show by closing date, with Long-running folded at the end. Cards are **landscape** (the images are wide, not posters): one column on a phone, two on the open Duo.
+- **Art Soon:** grouped by opening week (Singapore Art Week will be one big group), with opening nights when ArtRabbit has them. **Art New:** grouped by the day first seen.
+- **Exhibition page:** image, title, venue and organiser, "Until Sat 31 Jan" / "Opens Fri 16 Jan" / "Closing soon", opening night, hours, address (tap for Maps), the summary ("From sagg.info"), a button per source (Open on sagg.info / ArtRabbit), ☆ Want to See.
+- **Want to See** gets an Art section (On Now / Opening Soon / Closed), and **a local reminder a week before a wanted show closes** (at 10 am; one per show; cancelled if it's taken off the list; on the phone only). It respects the Want to See switch in ... → Notifications.
 - **Code:** `ArtCatalog` downloads and caches `art-live.json` on its own (the film `Catalog` is untouched). The art Want to See goes in `art-want.json` in the App Group. Backups gain an `art` key; 1.5.1 and the web app ignore unknown keys on restore (the web app's `restore` reads only `want`/`tickets`, and Swift's `Codable` skips extra keys).
-- **Unchanged:** the widget, notifications, film screens, Tickets.
+- **Unchanged:** the widget, server notifications, film screens, Tickets.
 - **Version 2.0.** Builds come from the branch (`-f 'inputs[ref]=<branch>' -F 'inputs[upload]=true'`). `main`'s `ios/` stays 1.5.1 until Max keeps v2, because every `ios/` change on `main` uploads a build.
 
-## Phase 3: web app (only if Max wants it; after the app beta)
+## Phase 3: web app (after the app beta; Max: app first)
 
 The same switch in the header, an art feed, an art Want to See in localStorage `cinema.art`, and an `art` key in backups. Site changes go live for everyone at merge, which is why this waits.
 
 ## After the beta
 
-- **Keep v2:** merge app 2.0 to `main`, and Max tags `v2.0.0`. Then decide: art alerts (none / a weekly digest of new museum shows / every new museum show), art in the widget, Objectifs' exhibitions if not yet in, sagg's talks and tours, and games later.
+- **Keep v2:** merge app 2.0 to `main`, and Max tags `v2.0.0`. Then decide: art alerts (none / a weekly digest of new museum shows / every new museum show), down/stale warnings as Problems notifications, art in the widget, UI changes, sagg's talks and tours, and games later.
 - **Roll back:** TestFlight → the 1.5.1 build (until ~2027-03-20; after that, rebuild from the tag). Server: `git checkout v1.5.1 -- whatson site tests ios` on a branch, merge. `data/art.json` can stay (v1 never reads it).
 
-## Questions for Max (defaults in bold)
+## Open question for Max
 
-1. **Where does art go?** **A Films | Art switch on Now / Soon / New** · or Art replaces the New tab · or something else.
-2. **What's in?** **Everything on sagg, with a Museums / Galleries filter** (75 now) · museums only (~29) · museums plus galleries he picks.
-3. **A reminder a week before a wanted show closes?** **Yes, on the phone** · no.
-4. **Web app in the beta?** **No, app first** · both.
-5. **Look:** **build straight into the Marquee look** · see a design canvas first (as for 1.4).
+**ArtRabbit as the backup:** run it alongside sagg all the time, merged (**recommended**: more shows, and the backup is always tested), or only when sagg is down or stale? And is it OK to use it at all, given that its robots.txt turns away AI crawlers by name (our scheduled bot isn't one)? If not, the beta runs on sagg alone, with the stale/down warning but no automatic fallback.
