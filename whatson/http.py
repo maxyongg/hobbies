@@ -30,7 +30,7 @@ class Http:
         if wait > 0:
             time.sleep(wait)
         try:
-            return self.session.request(method, url, timeout=TIMEOUT, **kw)
+            return self.session.request(method, url, timeout=kw.pop("timeout", TIMEOUT), **kw)
         finally:
             self._last[host] = time.monotonic()
 
