@@ -30,11 +30,15 @@ struct Ticket: Codable, Hashable, Identifiable {
 
 /// Want to See and Tickets: kept on this iPhone only (Storage.personal), never on the
 /// public site. Back up / restore uses the web app's backup format, so lists move both ways.
+/// Exhibitions on Want to See (the art beta, 2.0) have a file of their own, art-want.json, so
+/// going back to 1.5.1 leaves the film lists as they were.
 @MainActor @Observable
 final class Personal {
     /// By film key, so a film lights up at whichever cinemas list it.
     private(set) var want: [String: WantFilm] = [:]
     private(set) var tickets: [Ticket] = []
+    /// Exhibitions, by show id (ArtCatalog finds them by any of their sites' keys too).
+    private(set) var artWant: [String: WantShow] = [:]
     var saveError: String?
 
     /// A ticket counts as upcoming until 3 hours after the screening starts.
@@ -42,12 +46,14 @@ final class Personal {
 
     private let folder: URL
     private var file: URL { folder.appending(path: "lists.json") }
+    private var artFile: URL { folder.appending(path: "art-want.json") }
 
     init(folder: URL? = nil) {
         self.folder = folder ?? Storage.personal
         try? FileManager.default.createDirectory(at: self.folder.appending(path: "tickets", directoryHint: .isDirectory),
                                                  withIntermediateDirectories: true)
         load()
+        loadArt()
     }
 
     private struct Lists: Codable {
@@ -59,6 +65,21 @@ final class Personal {
         guard let data = try? Data(contentsOf: file), let lists = try? JSONDecoder().decode(Lists.self, from: data) else { return }
         want = Dictionary(lists.want.values.map { (FilmKey.key($0.title), $0) }, uniquingKeysWith: { first, _ in first })
         tickets = lists.tickets.filter(Self.isValid)
+    }
+
+    private func loadArt() {
+        guard let data = try? Data(contentsOf: artFile),
+              let saved = try? JSONDecoder().decode([String: Failable<WantShow>].self, from: data) else { return }
+        artWant = saved.compactMapValues(\.value)
+    }
+
+    private func persistArt() {
+        do {
+            let data = try JSONEncoder().encode(artWant)
+            try data.write(to: artFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        } catch {
+            saveError = "Couldn't save your exhibitions on this iPhone (\(error.localizedDescription))."
+        }
     }
 
     private func persist() {
@@ -92,6 +113,34 @@ final class Personal {
     func removeWant(_ key: String) {
         want[key] = nil
         persist()
+    }
+
+    // MARK: Want to See: exhibitions
+
+    /// The id a show is on the list under: its own, or one saved when another site's listing
+    /// came first.
+    func wantedID(_ show: Show) -> String? {
+        if artWant[show.id] != nil { return show.id }
+        let keys = Set(show.allKeys)
+        return artWant.first { id, saved in keys.contains(id) || !keys.isDisjoint(with: saved.keys ?? []) }?.key
+    }
+
+    func wants(_ show: Show) -> Bool { wantedID(show) != nil }
+
+    func toggleWant(_ show: Show) {
+        if let id = wantedID(show) {
+            artWant[id] = nil
+        } else {
+            var saved = show.snapshot
+            saved.added = ISO.now()
+            artWant[show.id] = saved
+        }
+        persistArt()
+    }
+
+    func removeWantedShow(_ id: String) {
+        artWant[id] = nil
+        persistArt()
     }
 
     // MARK: Tickets
@@ -156,6 +205,8 @@ final class Personal {
         var want: [String: Failable<WantFilm>]?
         var tickets: [Failable<Ticket>]?
         var images: [String: String]?
+        /// Exhibitions (2.0). The web app and 1.5.1 skip it when they restore.
+        var art: [String: Failable<WantShow>]?
     }
 
     enum RestoreError: LocalizedError {
@@ -171,12 +222,13 @@ final class Personal {
             }
         }
         let backup = Backup(app: "cinema", version: 1, saved: ISO.now(), want: want.mapValues { Failable(value: $0) },
-                            tickets: tickets.map { Failable(value: $0) }, images: images)
+                            tickets: tickets.map { Failable(value: $0) }, images: images,
+                            art: artWant.isEmpty ? nil : artWant.mapValues { Failable(value: $0) })
         return (try? JSONEncoder().encode(backup)) ?? Data()
     }
 
     /// Adds what the backup has and this iPhone doesn't; never deletes anything.
-    func restore(_ data: Data) throws -> (films: Int, tickets: Int) {
+    func restore(_ data: Data) throws -> (films: Int, tickets: Int, shows: Int) {
         guard let backup = try? JSONDecoder().decode(Backup.self, from: data), backup.app == "cinema" else {
             throw RestoreError.notABackup
         }
@@ -199,8 +251,14 @@ final class Personal {
             tickets.append(ticket)
             added += 1
         }
+        var shows = 0
+        for (id, show) in (backup.art ?? [:]).compactMapValues(\.value) where !id.isEmpty && artWant[id] == nil {
+            artWant[id] = show
+            shows += 1
+        }
         persist()
-        return (films, added)
+        if shows > 0 { persistArt() }
+        return (films, added, shows)
     }
 }
 

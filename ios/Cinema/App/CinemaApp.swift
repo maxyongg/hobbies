@@ -15,12 +15,14 @@ struct CinemaApp: App {
         WindowGroup {
             RootView()
                 .environment(model.catalog)
+                .environment(model.art)
                 .environment(model.personal)
                 .environment(model.router)
                 .environment(model.notifications)
                 .task {
-                    await model.catalog.refresh()
+                    await model.refreshAll()
                     await model.notifications.askIfUndecided()
+                    await model.syncReminders()
                 }
                 // The widget shows the same listings and lists: redraw it when they change.
                 // New listings: anything new for Want to See?
@@ -30,9 +32,19 @@ struct CinemaApp: App {
                 }
                 .onChange(of: model.personal.tickets) { WidgetCenter.shared.reloadAllTimelines() }
                 .onChange(of: model.personal.want) { WidgetCenter.shared.reloadAllTimelines() }
+                // Exhibitions on Want to See: a reminder a week before each closes.
+                .onChange(of: model.personal.artWant) { Task { await model.syncReminders() } }
+                .onChange(of: model.art.lastRefresh) { Task { await model.syncReminders() } }
+                .onChange(of: model.notifications.want) { Task { await model.syncReminders() } }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await model.catalog.refreshIfStale() } }
+            if phase == .active {
+                Task {
+                    async let films: Void = model.catalog.refreshIfStale()
+                    async let shows: Void = model.art.refreshIfStale()
+                    _ = await (films, shows)
+                }
+            }
             if phase == .background { model.scheduleRefresh() }
         }
         .backgroundTask(.appRefresh(AppModel.refreshTask)) {
@@ -49,24 +61,26 @@ struct RootView: View {
     @Environment(Personal.self) private var personal
     @Environment(Router.self) private var router
     @AppStorage("tab") private var tab: AppTab = .now
+    /// Films or art on Now, Soon and New (the switch at the top of each).
+    @AppStorage("mode") private var mode: BrowseMode = .films
 
     var body: some View {
         @Bindable var router = router
         // Short labels (as in the web app) so five tabs fit without crowding; pages keep the full titles.
         TabView(selection: $tab) {
-            Tab("Now", systemImage: "popcorn", value: AppTab.now) {
-                ListingView(showing: .now)
+            Tab("Now", systemImage: mode == .art ? "photo.artframe" : "popcorn", value: AppTab.now) {
+                ModeTab { ListingView(showing: .now) } art: { ArtListingView(showing: .now) }
             }
             Tab("Soon", systemImage: "calendar", value: AppTab.soon) {
-                ListingView(showing: .soon)
+                ModeTab { ListingView(showing: .soon) } art: { ArtListingView(showing: .soon) }
             }
             Tab("New", systemImage: "sparkles", value: AppTab.new) {
-                NewView()
+                ModeTab { NewView() } art: { ArtNewView() }
             }
             Tab("Want to See", systemImage: "star", value: AppTab.want) {
                 WantView()
             }
-            .badge(personal.want.count)
+            .badge(personal.want.count + personal.artWant.count)
             Tab("Tickets", systemImage: "ticket", value: AppTab.tickets) {
                 TicketsView()
             }
@@ -102,6 +116,12 @@ extension RootView {
         guard let request = OpenRequest(url: url) else {
             Browser.open(url)
             return
+        }
+        // A film opens in the film lists, an exhibition in the art ones.
+        switch request.pick {
+        case .film?: mode = .films
+        case .show?: mode = .art
+        default: break
         }
         tab = request.tab
         router.request = request

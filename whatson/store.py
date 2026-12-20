@@ -21,15 +21,20 @@ REPEAT_DAYS = 120
 
 
 class Store:
-    def __init__(self, path: Path):
+    """`item_class`: what the file holds (Item for films; art.Exhibition for data/art.json). A class can
+    widen what a listing may update (`MUTABLE`) and say when two listings are one (`repeat_key()`)."""
+
+    def __init__(self, path: Path, item_class: type[Item] = Item):
         self.path = Path(path)
+        self.item_class = item_class
+        self.mutable = getattr(item_class, "MUTABLE", MUTABLE_FIELDS)
         self.items: dict[tuple[str, str], Item] = {}
         self.sources: dict[str, dict] = {}
         if self.path.exists():
             data = json.loads(self.path.read_text(encoding="utf-8"))
             self.sources = data.get("sources", {})
             for d in data.get("items", []):
-                item = Item.from_dict(d)
+                item = item_class.from_dict(d)
                 self.items[item.key] = item
 
     def has_source(self, source: str) -> bool:
@@ -50,7 +55,7 @@ class Store:
             if old is None:
                 item.first_seen = now
                 item.listed = True
-                key = film_key(item.title)
+                key = self.repeat_key(item)
                 item.alert = "repeat" if alert == "pending" and key in known else alert
                 known.add(key)
                 item.sale_alert = "skip" if item.on_sale else None
@@ -58,7 +63,7 @@ class Store:
                 new.append(item)
             else:
                 was_soon = old.showing == "soon"
-                for f in MUTABLE_FIELDS:
+                for f in self.mutable:
                     value = getattr(item, f)
                     if value:
                         setattr(old, f, value)
@@ -72,8 +77,13 @@ class Store:
     def recent_films(self, source: str, now: str) -> set[str]:
         """Film keys of the source's items that are listed or were first seen in the last REPEAT_DAYS."""
         since = datetime.fromisoformat(now) - timedelta(days=REPEAT_DAYS)
-        return {film_key(i.title) for k, i in self.items.items()
+        return {self.repeat_key(i) for k, i in self.items.items()
                 if k[0] == source and (i.listed or (i.first_seen and datetime.fromisoformat(i.first_seen) >= since))}
+
+    @staticmethod
+    def repeat_key(item: Item) -> str:
+        own = getattr(item, "repeat_key", None)
+        return own() if own else film_key(item.title)
 
     @staticmethod
     def update_sale(old: Item, on_sale: bool | None, was_soon: bool, alert: str) -> None:

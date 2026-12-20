@@ -1,6 +1,6 @@
 """CLI.
 
-    python -m whatson run [--dry-run] [--source KEY ...]
+    python -m whatson run [--dry-run] [--source KEY ...]   films, then the art beta (whatson/art.py)
     python -m whatson wake [--hello]   silent push to the iPhone app, once the site is published
                                        (--hello: also a visible test, to phones with Problems on)
     python -m whatson sources
@@ -13,7 +13,7 @@ import logging
 import sys
 from pathlib import Path
 
-from . import live, notify, ratings, runner
+from . import art, live, notify, ratings, runner
 from .http import Http
 from .sources import SOURCES
 from .store import Store
@@ -26,7 +26,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="fetch all sources, record new items, alert")
     r.add_argument("--dry-run", action="store_true", help="fetch and report; write nothing, alert nobody")
-    r.add_argument("--source", action="append", choices=[s.key for s in SOURCES], help="limit to these sources")
+    r.add_argument("--source", action="append", choices=[s.key for s in SOURCES + art.SOURCES],
+                   help="limit to these sources (film or art)")
     r.add_argument("--data", type=Path, default=ROOT / "data" / "items.json")
     r.add_argument("--status", type=Path, default=ROOT / "data" / "status.json")
     w = sub.add_parser("wake", help="silent push so the iPhone app checks the new listings (after deploy)")
@@ -37,7 +38,7 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     if args.cmd == "sources":
-        for s in SOURCES:
+        for s in SOURCES + art.SOURCES:
             print(f"{s.key:10} {s.name:22} {s.url}")
         return 0
 
@@ -54,6 +55,15 @@ def main(argv=None) -> int:
         return 0
 
     sources = [s for s in SOURCES if not args.source or s.key in args.source]
+    arts = [s for s in art.SOURCES if not args.source or s.key in args.source]
+    code = run_films(args, sources, notifier, http) if sources else 0
+    if arts:
+        # The art beta: its own files, no alerts, and nothing it does can fail the run.
+        art.run_safely(http, args.data.parent, dry_run=args.dry_run, sources=arts)
+    return code
+
+
+def run_films(args, sources, notifier, http) -> int:
     if not notifier.configured:
         logging.warning("NTFY_TOPIC and FCM_SERVICE_ACCOUNT not set: new items are logged, not pushed")
     store = Store(args.data)

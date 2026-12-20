@@ -67,6 +67,11 @@ enum DeepLink {
         url(["tab": "tickets", "ticket": id, "eticket": eticket ? "1" : nil])
     }
 
+    /// An exhibition (the art beta), in a tab.
+    static func show(_ id: String, tab: String) -> URL {
+        url(["tab": tab, "show": id])
+    }
+
     static func tab(_ tab: String) -> URL {
         url(["tab": tab])
     }
