@@ -17,7 +17,7 @@ NEW_DAYS = 30
 def build(store, ratings: dict | None, now: str) -> dict:
     cutoff = datetime.fromisoformat(now) - timedelta(days=NEW_DAYS)
     items = [i for i in store.items.values()
-             if i.listed or (i.alert != "seed" and i.first_seen and datetime.fromisoformat(i.first_seen) >= cutoff)]
+             if i.listed or (i.alert not in ("seed", "repeat") and i.first_seen and datetime.fromisoformat(i.first_seen) >= cutoff)]
     items.sort(key=lambda i: (i.source, i.id))
     by_item, films = {}, {}
     for i in items:

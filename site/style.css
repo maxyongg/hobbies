@@ -11,6 +11,7 @@
   --afa: #7a4bb0;
   --gv: #b8860b;
   --sfs: #2e7d32;
+  --objectifs: #00838f;
   --other: #6d6a63;
 }
 @media (prefers-color-scheme: dark) {
@@ -26,6 +27,7 @@
     --afa: #b48ae8;
     --gv: #e5b84b;
     --sfs: #74c77a;
+    --objectifs: #4dd0e1;
     --other: #9b998f;
   }
 }
@@ -93,6 +95,7 @@ a { color: inherit; }
 .src-afa { --c: var(--afa); }
 .src-gv { --c: var(--gv); }
 .src-sfs { --c: var(--sfs); }
+.src-objectifs { --c: var(--objectifs); }
 .dot-src { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
 
 /* Film grid */

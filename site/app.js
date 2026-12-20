@@ -2,14 +2,14 @@
 //   Now showing / Coming soon: one card per film, merged across cinemas by title.
 //   New: listings first seen since tracking began, by day.
 //   Runtime and ratings (IMDb, Letterboxd) come from data/ratings.json (TMDb), keyed by "<source>:<id>".
-//   Screening times (Filmhouse, AFA, SFS) come from data/showtimes.json, keyed the same way.
+//   Screening times (Filmhouse, AFA, SFS, Objectifs) come from data/showtimes.json, keyed the same way.
 //   Want to see / Tickets: personal lists kept in this browser only (see "Personal lists").
 //   Coming soon films with tickets already on sale (item.on_sale) get a badge and their own section.
 "use strict";
 
 const NAMES = {
   filmhouse: "Filmhouse", shaw: "Shaw Theatres", afa: "Asian Film Archive", gv: "Golden Village",
-  sfs: "Singapore Film Society",
+  sfs: "Singapore Film Society", objectifs: "Objectifs",
 };
 const SHORT = {
   "Shaw Theatres": "Shaw", "Asian Film Archive": "AFA", "Golden Village": "GV", "Singapore Film Society": "SFS",
@@ -218,7 +218,7 @@ function ratings(f) {
 // --- Rendering ------------------------------------------------------------------------
 
 // Poster hosts that load reliably from another site come first; Shaw's image proxy refuses some.
-const POSTER_ORDER = ["filmhouse", "gv", "sfs", "afa", "shaw"];
+const POSTER_ORDER = ["filmhouse", "gv", "sfs", "afa", "shaw", "objectifs"]; // Objectifs: wide banners
 const PLACEHOLDER = /noimage|no-image|placeholder/i;
 
 function posterCandidates(items) {
@@ -345,7 +345,8 @@ function render() {
   state.byKey = new Map(groupFilms(listed).map(g => [g.key, g])); // every cinema, for the personal lists
   const visible = state.items.filter(i => !state.hidden.has(i.source));
   const films = state.hidden.size ? groupFilms(visible.filter(i => i.listed)) : [...state.byKey.values()];
-  const fresh = visible.filter(i => i.alert !== "seed");
+  // New listings; not the first run's ("seed") or a film the cinema lists again ("repeat").
+  const fresh = visible.filter(i => i.alert !== "seed" && i.alert !== "repeat");
   state.counts = {
     now: films.filter(g => g.showing === "now").length,
     soon: films.filter(g => g.showing === "soon").length,

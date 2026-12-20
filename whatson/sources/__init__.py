@@ -7,12 +7,13 @@ from .afa import AsianFilmArchive
 from .base import Source, SourceError
 from .filmhouse import Filmhouse
 from .gv import GoldenVillage
+from .objectifs import Objectifs
 from .sfs import SingaporeFilmSociety
 from .shaw import Shaw
 
 SOURCES: list[Source] = [
     Filmhouse(), Shaw(), AsianFilmArchive(),  # alert on new films
-    GoldenVillage(), SingaporeFilmSociety(),  # web app only
+    GoldenVillage(), SingaporeFilmSociety(), Objectifs(),  # web app only
 ]
 
 __all__ = ["SOURCES", "Source", "SourceError"]

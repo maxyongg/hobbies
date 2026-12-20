@@ -44,7 +44,7 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
         health = store.health(src.key)
         try:
             items = dedupe(src.fetch(http))
-            error = None if items else "returned 0 items"
+            error = None if items or getattr(src, "may_be_empty", False) else "returned 0 items"
         except SourceError as e:
             items, error = [], str(e)
         except Exception as e:  # noqa: BLE001 - one broken source must not stop the others
@@ -72,7 +72,11 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
         health["consecutive_failures"] = 0
         health["last_error"] = None
 
-        seed = not store.has_source(src.key)
+        # The first good run records what's listed without alerting. A source that listed nothing
+        # then (may_be_empty) has started all the same: its first listing later is news.
+        seed = not store.has_source(src.key) and not health.get("started")
+        if seed and not items:
+            health["started"] = True
         new = store.merge(src.key, items, now, alert="seed" if seed else "pending" if src.alerts else "quiet")
         if seed:
             log.info("%s: seeded %d items (no alerts on first run)", src.key, len(new))
@@ -83,7 +87,7 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
             log.info("%s: %d listed (%d now, %d soon of which %d on sale, %d with posters), %d new",
                      src.key, len(items), showing["now"], showing["soon"], on_sale, posters, len(new))
         for i in new:
-            log.info("  + %s | %s | %s", i.id, i.title, i.url)
+            log.info("  + %s | %s | %s%s", i.id, i.title, i.url, " (repeat: no alert)" if i.alert == "repeat" else "")
 
     if enrich:
         enrich(store)

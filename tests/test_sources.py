@@ -35,11 +35,29 @@ def test_afa_rest_merges_repeat_screenings(http):
     assert all(i.on_sale for i in items)  # AFA sells tickets on the event page from the start
 
 
+def test_afa_leaves_out_talks_and_programme_pages(http):
+    base = "https://asianfilmarchive.org"
+
+    def post(slug, title, *cats):
+        return {"slug": slug, "title": {"rendered": title}, "link": f"{base}/event-calendar/{slug}/",
+                "class_list": ["mep_events", *(f"mep_cat-{c}" for c in cats)]}
+
+    http.routes[f"{base}/wp-json/wp/v2/mep_events"] = [
+        post("talk-amoy", "[TALK] Amoy-dialect Cinema", "talks"),
+        post("past-time", "Past Time", "programme"),
+        post("sgiff-landmark", "Singapore International Film Festival 2026 – Landmark", "partner-programme"),
+        post("hush-2016", "Hush", "screening", "talks"),  # a screening with a talk after it
+        post("mother-2009", "Mother"),  # no category: kept
+    ]
+    assert [i.id for i in AsianFilmArchive().fetch(http)] == ["hush-2016", "mother-2009"]
+
+
 def test_afa_falls_back_to_listing_pages(http):
     base = "https://asianfilmarchive.org"
     http.routes[f"{base}/whatson/"] = """
       <a href="/event-calendar/hush-2016/"><img src="/p.jpg" alt="Hush"></a>
       <a href="/event-calendar/hush-2016/">Buy Tickets</a>
+      <a href="/event-calendar/talk-amoy/">[TALK] Amoy-dialect Cinema</a>
       <a href="https://asianfilmarchive.org/event-calendar/hush-2016-2/">Hush</a>
       <a href="/about/">About</a>"""
     items = AsianFilmArchive().fetch(http)
@@ -306,3 +324,37 @@ def test_sfs_screenings_in_singapore_time_with_venue_and_note():
                                      "venue": "Shaw Lido", "note": "Members-Only"}]
     assert items["f4"].sessions == [{"start": "2026-10-31T16:00", "url": "https://events.singaporefilmsociety.com/films/f4",
                                      "venue": "GV Cineleisure Hall 6 (SFS Somerset)"}]
+
+
+def test_objectifs_reads_screening_dates_from_the_post_text(http, monkeypatch):
+    # Shaped like /wp-json/wp/v2/posts?tags=<Film Screening>&_fields=...; text as Objectifs writes it.
+    from whatson.sources import objectifs
+    from whatson.sources.objectifs import Objectifs, dates_in
+
+    base = "https://objectifs.com.sg/wp-json/wp/v2"
+    http.routes[f"{base}/tags"] = [{"id": 19}]
+
+    def post(slug, title, posted, body):
+        return {"id": 1, "slug": slug, "link": f"https://www.objectifs.com.sg/{slug}/", "date": posted,
+                "title": {"rendered": title}, "content": {"rendered": body},
+                "yoast_head_json": {"og_image": [{"url": f"https://x/{slug}.png"}]}}
+
+    http.routes[f"{base}/posts"] = [
+        post("tomorrows-future", "Now Showing: Tomorrow&#8217;s Future", "2026-12-01T10:00:00",
+             "<p>Objectifs Annexe<br>14/01/2027, 7.30pm to 9pm</p><p>Screening Rating: TBC</p>"),
+        post("freshtake-2026", "Freshtake! Screening 2026", "2026-12-10T10:00:00",
+             "<p>21/12/2026 – 23/12/2026</p><p>Mon 21 Dec, 7.30pm – 9pm</p>"
+             "<p>BENEATH THE NOISE | 23 DEC 2026, 7.30 to 9PM</p><p>Forum: Tue 22 Dec, 8pm via Zoom</p>"),
+        post("dead-funny", "Now Showing: Dead Funny", "2025-10-13T10:00:00", "<p>31/10/2025, 7.30pm to 9.30pm</p>"),
+    ]
+    monkeypatch.setattr(objectifs, "datetime", type("D", (datetime,), {"now": staticmethod(lambda tz=None: datetime(2026, 12, 20, 12, 0, tzinfo=tz))}))
+    items = {i.id: i for i in Objectifs().fetch(http)}
+    assert set(items) == {"tomorrows-future", "freshtake-2026"}  # Dead Funny is over
+    tf, ft = items["tomorrows-future"], items["freshtake-2026"]
+    assert (tf.title, tf.showing, tf.poster) == ("Tomorrow’s Future", "soon", "https://x/tomorrows-future.png")
+    assert [s["start"] for s in tf.sessions] == ["2027-01-14T19:30"]
+    assert ft.showing == "now"
+    assert [s["start"] for s in ft.sessions] == ["2026-12-21T19:30", "2026-12-23T19:30"]  # not the Zoom forum
+    assert Objectifs.may_be_empty and not Objectifs.alerts
+    # A date without a year takes the year of the nearest one that has it.
+    assert [d.year for d, _ in dates_in("14 Jul to 11 Sep 2022\nWed 20 Jul, 7.30pm", date(2025, 9, 23))] == [2022] * 3
