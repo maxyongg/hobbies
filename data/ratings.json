@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:let-me-hear-it-barefoot-2021": "893845",
@@ -1152,7 +1152,7 @@
    "title": "We Are All Strangers",
    "year": 2026,
    "imdb_id": "tt13848364",
-   "imdb": 7.1,
+   "imdb": 7.0,
    "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/we-are-all-strangers/",
    "runtime": 157,
@@ -1235,7 +1235,7 @@
    "title": "Avengers: Doomsday",
    "year": 2026,
    "imdb_id": "tt21357150",
-   "imdb": 7.0,
+   "imdb": 6.9,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/avengers-doomsday/",
    "runtime": 152,
@@ -1309,7 +1309,7 @@
    "title": "Bitter Christmas",
    "year": 2026,
    "imdb_id": "tt28088049",
-   "imdb": 6.3,
+   "imdb": 6.2,
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/bitter-christmas/",
    "runtime": 111,
@@ -2463,7 +2463,7 @@
    "year": 2026,
    "imdb_id": "tt10098420",
    "runtime": 129,
-   "imdb": 7.1,
+   "imdb": 7.0,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/drummer-boy/",
    "overview": "As America’s fight for independence begins, a young drummer boy, an enslaved woman, and a divided family search for freedom. Through battle and loss, music carries hope in a deeply human story of faith and forgiveness."
@@ -3561,7 +3561,7 @@
   },
   "the last sunset by dawn ng": {
    "tmdb": null,
-   "checked": "2026-12-13"
+   "checked": "2026-12-20"
   },
   "the lord of the rings the fellowship of the ring": {
    "tmdb": 120,
