@@ -4789,13 +4789,13 @@
    "closes": "2027-01-03",
    "venue": null,
    "organiser": "Gajah Gallery",
-   "address": null,
+   "address": "Gajah Gallery Singapore, 39 Keppel Rd, #03-04, Singapore 089065",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Singular Season is a focused presentation of new works by Singaporean artist Loi Cai Xiang. Marking a significant departure from his established realist practice, the presentation considers the relationship between artistic identity, psychological repression and the social expectations that shape our sense of self. Central to the new works is Carl Jung’s concept of the Shadow, which encompasses aspects of the psyche that individuals learn to repress.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/gajah-224x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4818,13 +4818,13 @@
    "closes": "2027-10-17",
    "venue": null,
    "organiser": "National Gallery Singapore",
-   "address": null,
+   "address": "City Hall Courtyard, National Gallery Singapore",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Arranged in a northbound formation above the City Hall Courtyard, Suspension serves as a navigational map tracing the layered histories and landscapes of the Gallery and its surroundings. The kites feature a vibrant collage of celestial, geological, and historical motifs, drawing inspiration from constellations visible above the Gallery during its opening hours, vegetation from Fort Canning, maritime references to Marina Bay, and the ancient kingdom of Temasek.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/suspension-300x221.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4847,13 +4847,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "Minchah Arts",
-   "address": null,
-   "hours": null,
+   "address": "Minchah Arts, Blk 28 Sin Ming Lane, Midivew City #08-138 Singapore 573972",
+   "hours": "12noon - 7pm",
    "opening": null,
-   "summary": null,
+   "summary": "Synthesis is a multidisciplinary exhibition featuring 5 artists from Southeast Asia. Part of Singapore Art Week 2027, it will be held at her independent art studio – Minchah Arts at Midview City. The artists explore themes on different social-environmental issues and experiences that influence and impact their art. The exhibition showcases their diverse voices, recognizing that their divergence and hybridity is a catalyst that binds them together.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/synthesis1-300x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4876,13 +4876,13 @@
    "closes": "2026-12-23",
    "venue": null,
    "organiser": "Ames Yavuz",
-   "address": null,
+   "address": "Ames Yavuz, 9 Lock Road #02-23, Singapore, 108937",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Beneath the Calm exhibits his new encaustic wax works — each a catalyst for revealing what societal hegemonies would rather conceal. Wax has long been a fascination of the spiritual world. With its haunting translucency and malleable-durability, the material was used as a preservation technique for devotional objects. Pigments were added to beeswax, then painted and shaped in layers to create volumetric works that could endure the elements and time.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/Walkway-to-the-beach-223x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4905,13 +4905,13 @@
    "closes": "2027-01-27",
    "venue": null,
    "organiser": "Cape of Good Hope Art Gallery",
-   "address": null,
+   "address": "Cape of Good Hope Art Gallery, Bras Basah Complex Level 3, Unit 03-19, Singapore 180232",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "A special showcase featuring 20 ink paintings and 6 calligraphy pieces by artist Tan Oe Pang, highlighted by a rare work painted 50 years ago.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/tan-oe-pang-207x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4934,13 +4934,13 @@
    "closes": "2026-12-27",
    "venue": null,
    "organiser": "Visual Arts Centre Exhibition Gallery",
-   "address": null,
-   "hours": null,
+   "address": "Visual Arts Centre, 10 Penang Road, #01-02, Dhoby Ghaut Green, Singapore 238469",
+   "hours": "10am - 6pm",
    "opening": null,
-   "summary": null,
+   "summary": "L.S. James was a self-taught, multidisciplinary artist whose engaging style bridged a spectrum from Impressionism to Pop Art as it evolved. It was only in his latter years that he assumed his divine calling and pursued it relentlessly, with a biblical slant along a road less traveled. He is the author of Abraham’s Journey to Christ (2005), which narrates the evolution of God’s chosen people, threading through biblical history right up to the birth of modern Israel on 14 May 1948.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/10/zion-206x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4963,13 +4963,13 @@
    "closes": "2026-12-31",
    "venue": null,
    "organiser": "Singapore Art Museum (SAM)",
-   "address": null,
+   "address": "Tanjong Pagar Distripark",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Singapore Art Museum (SAM) presents an evolving series of public art commissions at Tanjong Pagar Distripark as part of The Everyday Museum (TEM), a long-term public art initiative by SAM that extends art beyond museum walls and into the rhythms of daily life. Tanjong Pagar Distripark has long been a site of movement and transformation—a place where histories, industries, and communities intersect.",
    "thumb": "https://sagg.info/wp-content/uploads/2023/04/the-everyday-museum-300x200.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -4992,13 +4992,13 @@
    "closes": "2027-05-29",
    "venue": null,
    "organiser": "NUS Museum, NUS Centre For the Arts (CFA)",
-   "address": null,
+   "address": "NUS Museum",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "How does an artist develop a visual language of his own? What imagery, common or unique, does he draw from? How are these sources reconfigured through artistic practice? What messages are conveyed through this newly formed language? The Evocative Head revisits Ng Eng Teng’s (1934 – 2001) interest in fragmenting the human body, specifically the head, as a means of developing his artistic expression.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/05/evocative-head-300x150.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5021,13 +5021,13 @@
    "closes": "2027-01-03",
    "venue": null,
    "organiser": "Esplanade",
-   "address": null,
+   "address": "Esplanade Concourse",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "The Loft Pavilion presents the most developed iteration of Khairullah Rahim’s ongoing research project, initiated in 2020 as Boor-Koo. The project interrogates the politics of visibility and counter-surveillance strategies through the entangled relations between bodies, objects and the everyday, while introducing new perspectives on queerness and marginalised lived experiences within hostile environments.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/07/loft-pavilion-300x207.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5050,13 +5050,13 @@
    "closes": "2027-03-27",
    "venue": null,
    "organiser": "LOY Contemporary Art Gallery",
-   "address": null,
+   "address": "LOY Contemporary Art Gallery, 133–135 Tanglin Road, Tudor Court, Singapore 247926",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "The solo exhibition The Neverland （理想之地） by Chinese multidisciplinary artist Wang Xiaolin explores and documents the shifts of human consciousness. Set within Singapore’s fast-paced urban metropolis, the exhibition off ers a contemplative space for local audiences and collectors drawn to these Eastern philosophical concepts.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/Wang-Xiaolin-300x179.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5079,13 +5079,13 @@
    "closes": "2027-02-13",
    "venue": null,
    "organiser": "STPI – Creative Workshop & Gallery",
-   "address": null,
+   "address": "STPI, 41 Robertson Quay",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Featuring over 30 artists and artist collectives, The Print Show brings together diverse ideas surrounding the cosmos. Discover works by Olafur Eliasson, Jitish Kallat, Takesada Matsutani, Emma McIntyre, Hiroshi Sugimoto, James Turrell and more, through galleries and publishers such as BORCH Editions, Nature Morte, Hauser & Wirth, David Zwirner, Gallery Koyanagi and Pace Prints.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/print-show-300x225.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5108,13 +5108,13 @@
    "closes": "2027-07-04",
    "venue": null,
    "organiser": "Marina Bay",
-   "address": null,
+   "address": "Gardens by the Bay",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "The Story of Studio Ghibli, the immersive exhibition featuring world premiere experiences will be opening on 18 December 2026 at Gardens by the Bay. It will run till 4 July 2027. The Singapore edition of The Story of Studio Ghibli will span nearly 3,500 square metres, making it the largest presentation of The Story of Studio Ghibli to date.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/09/studio-ghibli-300x157.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5137,13 +5137,13 @@
    "closes": "2027-07-25",
    "venue": null,
    "organiser": "Singapore Art Museum (SAM)",
-   "address": null,
+   "address": "Level 3, Gallery 4, SAM at Tanjong Pagar Distripark",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "This exhibition brings together works from the collection of SAM, inviting visitors to encounter changing selections of artworks and evolving curatorial perspectives.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/05/two-1-300x182.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5167,12 +5167,12 @@
    "venue": null,
    "organiser": "Cuturi Gallery",
    "address": null,
-   "hours": null,
+   "hours": "12pm - 7pm",
    "opening": null,
-   "summary": null,
+   "summary": "Cuturi Gallery presents Two of a Kind II , the second edition of its paired concurrent solo exhibition series, featuring Singaporean artists Ching Kai and Marla Bendini . From the pursuit of power and control to the bonds of intimacy, solidarity and chosen family, both artists consider how our desires, relationships and lived experiences shape the worlds we inhabit.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/1840-x-900px--300x147.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5195,13 +5195,13 @@
    "closes": "2027-03-31",
    "venue": null,
    "organiser": "National Gallery Singapore",
-   "address": null,
+   "address": "City Hall Wing, Level 1, City Hall Foyer",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "What If It Could Be Softer? brings together Singapore-based artist Masuri Mazlan and dsm-firmenich Principal Perfumer Alexandre Freile in the first collaboration between National Gallery Singapore and dsm-firmenich. Inspired by techniques such as cake decorating and icing, Masuri gives industrial materials the appearance of softness. Fragrances woven throughout the installation invite visitors to explore how scent can evoke memories of care and everyday life.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/what-if-211x300.jpg",
    "kind": "museum",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5224,13 +5224,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "Singapore International Photography Festival (SIPF)",
-   "address": null,
+   "address": "STORIES by Joo Chiat, a Hotel by Cove, 51 Joo Chiat Rd, Singapore 427373",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "What We Carry Forward explores memory as a living process—shaped by grief, cultural inheritance, migration and the search for belonging. Through photography, poetry, ritual and material practice, Noor Iskandar, Mintio & Budi Agung Kuswara, and Alecia Neo trace what remains when people and places change.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/09/what-we-carry-forward-300x200.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5253,13 +5253,13 @@
    "closes": "2027-01-28",
    "venue": null,
    "organiser": "Visual Arts Centre Exhibition Gallery",
-   "address": null,
+   "address": "Visual Arts Centre, 10, Penang Rd, #01-02, Singapore 238469",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "where light falls introduces handcrafted ceramics into dialogue with light, highlighting the individual forms shaped by hand. Drawing from flora and fauna, the exhibition reflects on the relationship between structure and light. Take a moment to celebrate the handmade works of ten local ceramicists.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/11/where-light-falls-300x199.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5282,13 +5282,13 @@
    "closes": "2027-01-31",
    "venue": null,
    "organiser": "Singapore International Photography Festival (SIPF)",
-   "address": null,
+   "address": "Guoco Midtown Square, Bugis MRT (Downtown Line) Exit G1, Guoco Midtown, 128 Beach Rd, Singapore 189773",
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Where We Stand explores place as a living, shifting terrain shaped by development, labour, consumption, memory, identity and movement. Through diverse photographic perspectives, the exhibition considers how cities and landscapes are inhabited, regulated, transformed and remembered. From Singapore’s streets and housing estates to the quiet landscapes of the Mekong Delta, the works move between the intimate and the collective, the familiar and the unseen.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/09/where-we-stand-300x200.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5311,13 +5311,13 @@
    "closes": "2027-02-10",
    "venue": null,
    "organiser": "Prestige Gallery",
-   "address": null,
-   "hours": null,
+   "address": "Prestige Gallery, 39 Keppel Rd #03-01, Tanjong Pagar Distripark, Singapore 089065",
+   "hours": "11am - 7pm Tuesday to Sunday",
    "opening": null,
-   "summary": null,
+   "summary": "World Stress Test: What Holds Us Together? is an international group exhibition bringing together twelve artists whose practices engage with some of the most pressing political, social and technological questions of our time.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/prestige-212x300.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   },
   {
    "source": "sagg",
@@ -5343,10 +5343,10 @@
    "address": null,
    "hours": null,
    "opening": null,
-   "summary": null,
+   "summary": "Presented across Sullivan+Strumpf Singapore and the historic Tiong Bahru Air Raid Shelter, Yanyun Chen brings together drawing, sculpture, installation, moving image, sound and performance, to investigate the maternal as body, ground and shelter. ​ At Sullivan+Strumpf, Mother Earth presents new works from Detritus Bouquets (2025-present), in which discarded flora and fauna gathered from parks, gardens, florist shops and kitchen waste are reconstructed into dramatic bouquets.",
    "thumb": "https://sagg.info/wp-content/uploads/2026/12/mother-earth-300x250.jpg",
    "kind": "gallery",
-   "details": false
+   "details": true
   }
  ]
 }

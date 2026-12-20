@@ -1,0 +1,1199 @@
+{
+ "directory_checked": "2026-12-21T02:33:06+08:00",
+ "shows": {
+  "artrabbit:an-chen-tunnels-and-candles": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:art-sg-2027": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:artscience-encounters-sounding-lines-by-stijn-demeulenaere": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:ceramics-from-the-alice-peter-tan-collection": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:david-attenboroughs-first-life": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:fistful-of-colours-moments-of-chinese-cosmopolitanism": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:funtastical-world-of-fungi": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:lost-found-sea-chanty-project": {
+   "checked": "2026-12-21T02:33:06+08:00",
+   "image": "https://www.singaporeartmuseum.sg/-/media/SAM/Images/Lost-and-found/WebSCP640x531.jpg",
+   "name": "Singapore Art Museum (SAM)",
+   "summary": "Lost & Found: Sea Chanty Project is the first pillar of Lost & Found, a multi-phased curatorial project by the Singapore Art Museum",
+   "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Lost-found-sea-chanty-project"
+  },
+  "artrabbit:preproom-the-hull-and-the-rig": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:radio-malaya-abridged-conversations-about-art": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:rewind-france-singapore-a-reel-connection": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:soft-power-clouds-durians-flowers-nail-salons-and-peranakan-tiles": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:verse-2027": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:what-lingers": {
+   "checked": "2026-12-21T02:33:06+08:00"
+  }
+ },
+ "venues": {
+  "*SCAPE": {
+   "page": "https://sagg.info/venue/63"
+  },
+  "1961 Projects": {
+   "page": "https://sagg.info/venue/494"
+  },
+  "33 Auction": {
+   "page": "https://sagg.info/venue/274"
+  },
+  "39+ Art Space": {
+   "page": "https://sagg.info/venue/68"
+  },
+  "A Gallery": {
+   "page": "https://sagg.info/venue/527"
+  },
+  "AC43 Gallery": {
+   "page": "https://sagg.info/venue/416"
+  },
+  "ACT 3 International": {
+   "page": "https://sagg.info/venue/182"
+  },
+  "ART NOW": {
+   "page": "https://sagg.info/venue/507"
+  },
+  "ART SG": {
+   "page": "https://sagg.info/venue/546"
+  },
+  "ART-2 Gallery": {
+   "page": "https://sagg.info/venue/96"
+  },
+  "ART:DIS": {
+   "page": "https://sagg.info/venue/72"
+  },
+  "ARTBLOVK Pop-Up Gallery": {
+   "page": "https://sagg.info/venue/458"
+  },
+  "ARTS FISSION": {
+   "page": "https://sagg.info/venue/572"
+  },
+  "ARTitude Galería": {
+   "page": "https://sagg.info/venue/486"
+  },
+  "ARTualize": {
+   "page": "https://sagg.info/venue/506"
+  },
+  "ASIA TREND GALLERY": {
+   "page": "https://sagg.info/venue/307"
+  },
+  "Addicted Art Gallery": {
+   "page": "https://sagg.info/venue/409"
+  },
+  "Affordable Art Fair": {
+   "page": "https://sagg.info/venue/205"
+  },
+  "Aliwal Arts Centre": {
+   "page": "https://sagg.info/venue/372"
+  },
+  "Alliance française de Singapour": {
+   "checked": "2026-12-21T02:33:06+08:00",
+   "failed": "2026-12-21T02:33:06+08:00",
+   "page": "https://sagg.info/venue/29",
+   "site": "https://www.alliancefrancaise.org.sg"
+  },
+  "Ames Yavuz": {
+   "page": "https://sagg.info/venue/138"
+  },
+  "Anticipate Pictures": {
+   "page": "https://sagg.info/venue/497"
+  },
+  "Appetite": {
+   "page": "https://sagg.info/venue/559"
+  },
+  "Art Agenda, S.E.A.": {
+   "page": "https://sagg.info/venue/503"
+  },
+  "Art Apart Fair": {
+   "page": "https://sagg.info/venue/293"
+  },
+  "Art Continuum": {
+   "page": "https://sagg.info/venue/578"
+  },
+  "Art District SG": {
+   "page": "https://sagg.info/venue/542"
+  },
+  "Art Forum Singapore": {
+   "page": "https://sagg.info/venue/3"
+  },
+  "Art Galleries Association Singapore": {
+   "page": "https://sagg.info/venue/355"
+  },
+  "Art ImA": {
+   "page": "https://sagg.info/venue/573"
+  },
+  "Art Outreach": {
+   "page": "https://sagg.info/venue/112"
+  },
+  "Art Porters": {
+   "page": "https://sagg.info/venue/364"
+  },
+  "Art Seasons Singapore": {
+   "page": "https://sagg.info/venue/4"
+  },
+  "Art SoHyang": {
+   "page": "https://sagg.info/venue/568"
+  },
+  "Art Therapists’ Association Singapore (ATAS)": {
+   "page": "https://sagg.info/venue/127"
+  },
+  "Art Works Gallery": {
+   "page": "https://sagg.info/venue/533"
+  },
+  "Art@Suntec": {
+   "page": "https://sagg.info/venue/391"
+  },
+  "ArtBlue Studio": {
+   "page": "https://sagg.info/venue/114"
+  },
+  "ArtScience Museum at Marina Bay Sands": {
+   "checked": "2026-12-21T02:33:06+08:00",
+   "failed": "2026-12-21T02:33:06+08:00",
+   "page": "https://sagg.info/venue/160",
+   "site": "https://www.marinabaysands.com/ArtScienceMuseum"
+  },
+  "ArtWorks - Kelly Reedy": {
+   "page": "https://sagg.info/venue/22"
+  },
+  "Artesan Gallery + Studio": {
+   "page": "https://sagg.info/venue/48"
+  },
+  "Artredot Gallery": {
+   "page": "https://sagg.info/venue/462"
+  },
+  "Artspace @ Helutrans": {
+   "page": "https://sagg.info/venue/424"
+  },
+  "Asia Art Collective (Art Gallery & Consultancy)": {
+   "page": "https://sagg.info/venue/256"
+  },
+  "Asian Art Platform": {
+   "page": "https://sagg.info/venue/392"
+  },
+  "Asian Civilisations Museum (ACM)": {
+   "page": "https://sagg.info/venue/38"
+  },
+  "Association of Comic Artists (Singapore) - ACAS": {
+   "page": "https://sagg.info/venue/208"
+  },
+  "BOL Gallery": {
+   "page": "https://sagg.info/venue/528"
+  },
+  "Baroque House Art Gallery": {
+   "page": "https://sagg.info/venue/558"
+  },
+  "Basheer Graphic Books": {
+   "page": "https://sagg.info/venue/69"
+  },
+  "Be One Gallery": {
+   "page": "https://sagg.info/venue/543"
+  },
+  "Benaka Art Conservation Pte Ltd": {
+   "page": "https://sagg.info/venue/84"
+  },
+  "Blue Lotus Fine Art": {
+   "page": "https://sagg.info/venue/294"
+  },
+  "Blueprint Art Space": {
+   "page": "https://sagg.info/venue/534"
+  },
+  "BooksActually": {
+   "page": "https://sagg.info/venue/377"
+  },
+  "Bras Basah Complex Art Galleries": {
+   "page": "https://sagg.info/venue/464"
+  },
+  "British Council": {
+   "page": "https://sagg.info/venue/13"
+  },
+  "Bruno Gallery": {
+   "page": "https://sagg.info/venue/149"
+  },
+  "Buds Theatre Company": {
+   "page": "https://sagg.info/venue/353"
+  },
+  "By Fable": {
+   "page": "https://sagg.info/venue/564"
+  },
+  "COMBINART": {
+   "page": "https://sagg.info/venue/107"
+  },
+  "Cabaleiro Atelier & Art School": {
+   "page": "https://sagg.info/venue/435"
+  },
+  "Cape of Good Hope Art Gallery": {
+   "page": "https://sagg.info/venue/8"
+  },
+  "Centre 42": {
+   "page": "https://sagg.info/venue/429"
+  },
+  "Chan + Hori Contemporary": {
+   "page": "https://sagg.info/venue/240"
+  },
+  "Chang He Gallery": {
+   "page": "https://sagg.info/venue/404"
+  },
+  "Chaos Gallery by Knuckles & Notch": {
+   "page": "https://sagg.info/venue/557"
+  },
+  "Checkpoint Theatre": {
+   "page": "https://sagg.info/venue/250"
+  },
+  "Chen Shi Jin Gallery": {
+   "page": "https://sagg.info/venue/570"
+  },
+  "Chieu Shuey Fook Studio": {
+   "page": "https://sagg.info/venue/117"
+  },
+  "Christie's Asia - Singapore Office": {
+   "page": "https://sagg.info/venue/383"
+  },
+  "Chryse Fine Art": {
+   "page": "https://sagg.info/venue/343"
+  },
+  "City Chinese Orchestra (CCO)": {
+   "page": "https://sagg.info/venue/218"
+  },
+  "Clare Haxby Fine Art": {
+   "page": "https://sagg.info/venue/318"
+  },
+  "Clay Cove": {
+   "page": "https://sagg.info/venue/70"
+  },
+  "Club 21": {
+   "page": "https://sagg.info/venue/325"
+  },
+  "Coda Culture": {
+   "page": "https://sagg.info/venue/474"
+  },
+  "Collectors Contemporary Pte Ltd": {
+   "page": "https://sagg.info/venue/52"
+  },
+  "Comma Space": {
+   "page": "https://sagg.info/venue/496"
+  },
+  "Con-Temporary Art Gallery": {
+   "page": "https://sagg.info/venue/550"
+  },
+  "Confluence Art Space": {
+   "page": "https://sagg.info/venue/512"
+  },
+  "Corcovado Arts": {
+   "page": "https://sagg.info/venue/259"
+  },
+  "Crown Fine Arts": {
+   "page": "https://sagg.info/venue/76"
+  },
+  "Curate International": {
+   "page": "https://sagg.info/venue/501"
+  },
+  "Cuturi Gallery": {
+   "page": "https://sagg.info/venue/456"
+  },
+  "DECK": {
+   "page": "https://sagg.info/venue/366"
+  },
+  "DLR Gallery": {
+   "page": "https://sagg.info/venue/265"
+  },
+  "DaTang Fine Arts": {
+   "page": "https://sagg.info/venue/150"
+  },
+  "Degiosart Pte Ltd": {
+   "page": "https://sagg.info/venue/476"
+  },
+  "DesignSingapore Council": {
+   "page": "https://sagg.info/venue/199"
+  },
+  "Di Legno Gallery": {
+   "page": "https://sagg.info/venue/258"
+  },
+  "Difference Engine": {
+   "page": "https://sagg.info/venue/539"
+  },
+  "Dong Lee": {
+   "page": "https://sagg.info/venue/488"
+  },
+  "Drama Box": {
+   "page": "https://sagg.info/venue/577"
+  },
+  "Drama Centre": {
+   "page": "https://sagg.info/venue/191"
+  },
+  "Dynasties Antique & Art Gallery": {
+   "page": "https://sagg.info/venue/549"
+  },
+  "Eagle's Eye Art Gallery": {
+   "page": "https://sagg.info/venue/419"
+  },
+  "Edit Life": {
+   "page": "https://sagg.info/venue/340"
+  },
+  "Element Art Space": {
+   "page": "https://sagg.info/venue/116"
+  },
+  "Esplanade": {
+   "page": "https://sagg.info/venue/88"
+  },
+  "FOST Gallery": {
+   "page": "https://sagg.info/venue/12"
+  },
+  "Farm": {
+   "page": "https://sagg.info/venue/180"
+  },
+  "Fever Exhibition Hall": {
+   "page": "https://sagg.info/venue/553"
+  },
+  "Fiidaa Art": {
+   "page": "https://sagg.info/venue/295"
+  },
+  "Fine Art Logistics": {
+   "page": "https://sagg.info/venue/368"
+  },
+  "Friends of the Museums (FOM)": {
+   "page": "https://sagg.info/venue/247"
+  },
+  "Fullerton Hotel Singapore (The Fullerton Heritage)": {
+   "page": "https://sagg.info/venue/334"
+  },
+  "Fussy": {
+   "page": "https://sagg.info/venue/487"
+  },
+  "GALERIE K MOELLER - Vietnamese Art": {
+   "page": "https://sagg.info/venue/174"
+  },
+  "Gajah Gallery": {
+   "page": "https://sagg.info/venue/14"
+  },
+  "Galerie Belvedere (S) Pte Ltd": {
+   "page": "https://sagg.info/venue/15"
+  },
+  "Galeries Bartoux Singapore": {
+   "page": "https://sagg.info/venue/283"
+  },
+  "Gallery 1819": {
+   "page": "https://sagg.info/venue/495"
+  },
+  "Gallery @ CRC Spaces": {
+   "page": "https://sagg.info/venue/336"
+  },
+  "Gallery.sg": {
+   "page": "https://sagg.info/venue/262"
+  },
+  "German Centre for Industry and Trade Pte Ltd": {
+   "page": "https://sagg.info/venue/268"
+  },
+  "Gillman Barracks": {
+   "page": "https://sagg.info/venue/252"
+  },
+  "Glasgow School of Art": {
+   "page": "https://sagg.info/venue/327"
+  },
+  "Global-Artwork.com": {
+   "page": "https://sagg.info/venue/485"
+  },
+  "Gnani Arts": {
+   "page": "https://sagg.info/venue/66"
+  },
+  "Goethe-Institut Singapur": {
+   "page": "https://sagg.info/venue/54"
+  },
+  "Goldmann SAGG": {
+   "page": "https://sagg.info/venue/361"
+  },
+  "Goodman Arts Centre": {
+   "page": "https://sagg.info/venue/171"
+  },
+  "Goshen Art Gallery": {
+   "page": "https://sagg.info/venue/395"
+  },
+  "Great Wall Gallery": {
+   "page": "https://sagg.info/venue/308"
+  },
+  "Grey Projects": {
+   "page": "https://sagg.info/venue/58"
+  },
+  "Habitual": {
+   "page": "https://sagg.info/venue/432"
+  },
+  "Haque Centre of Acting and Creativity": {
+   "page": "https://sagg.info/venue/347"
+  },
+  "Haridas Contemporary": {
+   "page": "https://sagg.info/venue/530"
+  },
+  "Hatch Art Project": {
+   "page": "https://sagg.info/venue/477"
+  },
+  "Haw Par Villa & Hell's Museum": {
+   "page": "https://sagg.info/venue/73"
+  },
+  "Heartroom Gallery": {
+   "page": "https://sagg.info/venue/433"
+  },
+  "Heartware Store & Gallery": {
+   "page": "https://sagg.info/venue/560"
+  },
+  "Heng Artland": {
+   "page": "https://sagg.info/venue/417"
+  },
+  "Hermès Aloft": {
+   "page": "https://sagg.info/venue/270"
+  },
+  "Highlight Art": {
+   "page": "https://sagg.info/venue/536"
+  },
+  "Hillside1820 (Temenggong 18/20)": {
+   "page": "https://sagg.info/venue/480"
+  },
+  "Hopsfield Art": {
+   "page": "https://sagg.info/venue/551"
+  },
+  "Hotlotz": {
+   "page": "https://sagg.info/venue/544"
+  },
+  "I Theatre Ltd": {
+   "page": "https://sagg.info/venue/139"
+  },
+  "I.F. Gallery": {
+   "page": "https://sagg.info/venue/545"
+  },
+  "INSTINC": {
+   "page": "https://sagg.info/venue/18"
+  },
+  "ION Art Gallery": {
+   "page": "https://sagg.info/venue/219"
+  },
+  "IPA Invisible Photographer Asia": {
+   "page": "https://sagg.info/venue/87"
+  },
+  "I_S_L_A_N_D_S": {
+   "page": "https://sagg.info/venue/469"
+  },
+  "Icon Gallery": {
+   "page": "https://sagg.info/venue/280"
+  },
+  "Ikkan Art": {
+   "page": "https://sagg.info/venue/271"
+  },
+  "Independent Archive & Resource Centre (iARC)": {
+   "page": "https://sagg.info/venue/470"
+  },
+  "Indian Heritage Centre": {
+   "page": "https://sagg.info/venue/185"
+  },
+  "Intercultural Theatre Institute": {
+   "page": "https://sagg.info/venue/529"
+  },
+  "Intersections Gallery": {
+   "page": "https://sagg.info/venue/356"
+  },
+  "Istituto Italiano di Cultura (Italian Cultural Institute)": {
+   "page": "https://sagg.info/venue/341"
+  },
+  "JW Projects": {
+   "page": "https://sagg.info/venue/535"
+  },
+  "Jalan Besar Salon": {
+   "page": "https://sagg.info/venue/491"
+  },
+  "Japan Creative Centre": {
+   "page": "https://sagg.info/venue/134"
+  },
+  "Jeremy Ramsey Fine Art": {
+   "page": "https://sagg.info/venue/21"
+  },
+  "KULT Gallery": {
+   "page": "https://sagg.info/venue/297"
+  },
+  "Kamal Arts": {
+   "page": "https://sagg.info/venue/504"
+  },
+  "Keelat Theatre Ensemble": {
+   "page": "https://sagg.info/venue/214"
+  },
+  "Kim Association": {
+   "page": "https://sagg.info/venue/563"
+  },
+  "Kumari Nahappan": {
+   "page": "https://sagg.info/venue/146"
+  },
+  "Kwai Fung Hin Art Gallery": {
+   "page": "https://sagg.info/venue/566"
+  },
+  "Kwan Hua Art Gallery": {
+   "page": "https://sagg.info/venue/98"
+  },
+  "LASALLE College of the Arts": {
+   "page": "https://sagg.info/venue/165"
+  },
+  "LOY Contemporary Art Gallery": {
+   "page": "https://sagg.info/venue/540"
+  },
+  "Larasati Auctioneers": {
+   "page": "https://sagg.info/venue/75"
+  },
+  "Leica Galerie Singapore": {
+   "page": "https://sagg.info/venue/414"
+  },
+  "Li Fine Art": {
+   "page": "https://sagg.info/venue/67"
+  },
+  "Linda Gallery": {
+   "page": "https://sagg.info/venue/99"
+  },
+  "Lionheart Studio": {
+   "page": "https://sagg.info/venue/448"
+  },
+  "Lotus Fine Art Logistics": {
+   "page": "https://sagg.info/venue/79"
+  },
+  "Lumas Singapore": {
+   "page": "https://sagg.info/venue/422"
+  },
+  "M Social Singapore": {
+   "page": "https://sagg.info/venue/475"
+  },
+  "MA Collections | Miaja Gallery": {
+   "page": "https://sagg.info/venue/399"
+  },
+  "MINT Museum of Toys": {
+   "page": "https://sagg.info/venue/123"
+  },
+  "MOCA@Singapore": {
+   "page": "https://sagg.info/venue/158"
+  },
+  "Malay Heritage Centre": {
+   "page": "https://sagg.info/venue/122"
+  },
+  "Marina Bay": {
+   "page": "https://sagg.info/venue/210"
+  },
+  "Masterpiece Global Auction Pte Ltd": {
+   "page": "https://sagg.info/venue/81"
+  },
+  "Maven Art Gallery": {
+   "page": "https://sagg.info/venue/524"
+  },
+  "Maya Dance Theatre LTD": {
+   "page": "https://sagg.info/venue/128"
+  },
+  "Maya Gallery": {
+   "page": "https://sagg.info/venue/202"
+  },
+  "Mazing Gallery": {
+   "page": "https://sagg.info/venue/420"
+  },
+  "Merlin Gallery": {
+   "page": "https://sagg.info/venue/390"
+  },
+  "Metis Art Education": {
+   "page": "https://sagg.info/venue/502"
+  },
+  "Milica Bravacic": {
+   "page": "https://sagg.info/venue/351"
+  },
+  "Minchah Arts": {
+   "page": "https://sagg.info/venue/575"
+  },
+  "Mireya Marsan Art Gallery": {
+   "page": "https://sagg.info/venue/431"
+  },
+  "Mizuma Gallery": {
+   "page": "https://sagg.info/venue/235"
+  },
+  "Modern Art Society, Singapore (MASS)": {
+   "page": "https://sagg.info/venue/201"
+  },
+  "Momentous Arts": {
+   "page": "https://sagg.info/venue/103"
+  },
+  "Mr Lim’s Shop of Visual Treasures": {
+   "page": "https://sagg.info/venue/538"
+  },
+  "Mucciaccia Gallery": {
+   "page": "https://sagg.info/venue/253"
+  },
+  "Mulan Gallery": {
+   "page": "https://sagg.info/venue/241"
+  },
+  "My Art Space": {
+   "page": "https://sagg.info/venue/408"
+  },
+  "NAFA": {
+   "page": "https://sagg.info/venue/23"
+  },
+  "NPE Art Residency - NPE Gallery": {
+   "page": "https://sagg.info/venue/453"
+  },
+  "NTU - Nanyang Technological University": {
+   "page": "https://sagg.info/venue/90"
+  },
+  "NTU Centre for Contemporary Art Singapore (NTU CCA Singapore)": {
+   "page": "https://sagg.info/venue/16"
+  },
+  "NUS - Lee Kong Chian Natural History Museum": {
+   "page": "https://sagg.info/venue/386"
+  },
+  "NUS Baba House": {
+   "page": "https://sagg.info/venue/157"
+  },
+  "NUS Museum, NUS Centre For the Arts (CFA)": {
+   "checked": "2026-12-21T02:33:06+08:00",
+   "page": "https://sagg.info/venue/37",
+   "site": "https://museum.nus.edu.sg"
+  },
+  "NUS University Cultural Centre": {
+   "page": "https://sagg.info/venue/498"
+  },
+  "Nanman Art": {
+   "page": "https://sagg.info/venue/194"
+  },
+  "National Arts Council (NAC)": {
+   "page": "https://sagg.info/venue/183"
+  },
+  "National Design Centre (NDC)": {
+   "page": "https://sagg.info/venue/263"
+  },
+  "National Gallery Singapore": {
+   "page": "https://sagg.info/venue/151"
+  },
+  "National Heritage Board (NHB)": {
+   "page": "https://sagg.info/venue/184"
+  },
+  "National Institute of Education (NIE) Art Gallery": {
+   "page": "https://sagg.info/venue/120"
+  },
+  "National Library Board": {
+   "page": "https://sagg.info/venue/42"
+  },
+  "National Museum of Singapore": {
+   "page": "https://sagg.info/venue/39"
+  },
+  "Neon Lights": {
+   "page": "https://sagg.info/venue/402"
+  },
+  "New Bahru": {
+   "page": "https://sagg.info/venue/555"
+  },
+  "Ngee Ann Cultural Centre": {
+   "page": "https://sagg.info/venue/207"
+  },
+  "Nine Years Theatre": {
+   "page": "https://sagg.info/venue/556"
+  },
+  "Noise Singapore": {
+   "page": "https://sagg.info/venue/190"
+  },
+  "Nonage Gallery": {
+   "page": "https://sagg.info/venue/521"
+  },
+  "Not Gallery": {
+   "page": "https://sagg.info/venue/519"
+  },
+  "Nüwa": {
+   "page": "https://sagg.info/venue/461"
+  },
+  "OCBC Art Space": {
+   "page": "https://sagg.info/venue/423"
+  },
+  "OH! Open House": {
+   "page": "https://sagg.info/venue/321"
+  },
+  "Objectifs": {
+   "page": "https://sagg.info/venue/77"
+  },
+  "Ode To Art": {
+   "page": "https://sagg.info/venue/95"
+  },
+  "Oevaali Art Gallery": {
+   "page": "https://sagg.info/venue/569"
+  },
+  "Olal' Art": {
+   "page": "https://sagg.info/venue/547"
+  },
+  "One East Asia": {
+   "page": "https://sagg.info/venue/173"
+  },
+  "Opera Gallery Singapore": {
+   "page": "https://sagg.info/venue/104"
+  },
+  "Orange Gallery Singapore": {
+   "page": "https://sagg.info/venue/428"
+  },
+  "Orient Painting": {
+   "page": "https://sagg.info/venue/326"
+  },
+  "Ota Fine Arts": {
+   "page": "https://sagg.info/venue/234"
+  },
+  "Padimai Art & Tech Studio": {
+   "page": "https://sagg.info/venue/565"
+  },
+  "Paintings etc": {
+   "page": "https://sagg.info/venue/273"
+  },
+  "Pan Pacific Singapore - Public Art Space": {
+   "page": "https://sagg.info/venue/394"
+  },
+  "Paul James Gallery": {
+   "page": "https://sagg.info/venue/427"
+  },
+  "People's Association": {
+   "page": "https://sagg.info/venue/397"
+  },
+  "Peranakan Museum": {
+   "page": "https://sagg.info/venue/65"
+  },
+  "Photographic Society of Singapore": {
+   "page": "https://sagg.info/venue/74"
+  },
+  "Phunk Studio": {
+   "page": "https://sagg.info/venue/179"
+  },
+  "Pin Xuan Ge": {
+   "page": "https://sagg.info/venue/463"
+  },
+  "Polar Bear Gallery": {
+   "page": "https://sagg.info/venue/438"
+  },
+  "Pop and Contemporary Fine Art": {
+   "page": "https://sagg.info/venue/209"
+  },
+  "Post-Museum": {
+   "page": "https://sagg.info/venue/301"
+  },
+  "Prestige Gallery": {
+   "page": "https://sagg.info/venue/525"
+  },
+  "Primz Gallery": {
+   "page": "https://sagg.info/venue/554"
+  },
+  "Prudential Eye Programme": {
+   "page": "https://sagg.info/venue/257"
+  },
+  "Queensway Television": {
+   "checked": "2026-12-21T02:33:06+08:00",
+   "page": "https://sagg.info/venue/552",
+   "site": "https://dddd.pictures/"
+  },
+  "RAW Moves": {
+   "page": "https://sagg.info/venue/452"
+  },
+  "REDSEA Gallery": {
+   "page": "https://sagg.info/venue/27"
+  },
+  "RHEMA EVENTS & ARTS SERVICES PTE LTD": {
+   "page": "https://sagg.info/venue/148"
+  },
+  "ReDot Fine Art Gallery": {
+   "page": "https://sagg.info/venue/45"
+  },
+  "Red Dot Design Museum Singapore": {
+   "page": "https://sagg.info/venue/172"
+  },
+  "Republic Polytechnic": {
+   "page": "https://sagg.info/venue/91"
+  },
+  "Resorts World Sentosa": {
+   "page": "https://sagg.info/venue/302"
+  },
+  "Richard Koh Fine Art": {
+   "page": "https://sagg.info/venue/162"
+  },
+  "Ritz-Carlton": {
+   "page": "https://sagg.info/venue/393"
+  },
+  "Robin": {
+   "page": "https://sagg.info/venue/511"
+  },
+  "Room To Imagine": {
+   "page": "https://sagg.info/venue/473"
+  },
+  "Round & Round": {
+   "page": "https://sagg.info/venue/574"
+  },
+  "Royal Plaza on Scotts": {
+   "page": "https://sagg.info/venue/400"
+  },
+  "S.E.A. Focus": {
+   "page": "https://sagg.info/venue/520"
+  },
+  "SAM at 8Q": {
+   "page": "https://sagg.info/venue/92"
+  },
+  "SIRI HOUSE": {
+   "page": "https://sagg.info/venue/489"
+  },
+  "SPRMRKT": {
+   "page": "https://sagg.info/venue/349"
+  },
+  "STPI – Creative Workshop & Gallery": {
+   "page": "https://sagg.info/venue/30"
+  },
+  "Sana Gallery": {
+   "page": "https://sagg.info/venue/228"
+  },
+  "School of the Arts Singapore (SOTA)": {
+   "page": "https://sagg.info/venue/145"
+  },
+  "Sculpture Society (Singapore)": {
+   "page": "https://sagg.info/venue/178"
+  },
+  "Sealey Brandt Photography": {
+   "page": "https://sagg.info/venue/100"
+  },
+  "Sentosa HarbourFront Business Association": {
+   "page": "https://sagg.info/venue/358"
+  },
+  "Serenity Gallery": {
+   "page": "https://sagg.info/venue/561"
+  },
+  "ShanghART Singapore": {
+   "page": "https://sagg.info/venue/233"
+  },
+  "Shophouse 5": {
+   "page": "https://sagg.info/venue/454"
+  },
+  "Sidharta Auctioneer": {
+   "page": "https://sagg.info/venue/499"
+  },
+  "Silk Studios": {
+   "page": "https://sagg.info/venue/505"
+  },
+  "Sing'Theatre": {
+   "page": "https://sagg.info/venue/350"
+  },
+  "Singapore Art Museum (SAM)": {
+   "checked": "2026-12-21T02:33:06+08:00",
+   "page": "https://sagg.info/venue/36",
+   "site": "https://www.singaporeartmuseum.sg/"
+  },
+  "Singapore Art Society": {
+   "page": "https://sagg.info/venue/371"
+  },
+  "Singapore Art Week": {
+   "page": "https://sagg.info/venue/407"
+  },
+  "Singapore Arts Club": {
+   "page": "https://sagg.info/venue/344"
+  },
+  "Singapore Ballet": {
+   "page": "https://sagg.info/venue/189"
+  },
+  "Singapore Biennale": {
+   "page": "https://sagg.info/venue/168"
+  },
+  "Singapore Botanic Gardens": {
+   "page": "https://sagg.info/venue/269"
+  },
+  "Singapore Chinese Cultural Centre": {
+   "page": "https://sagg.info/venue/449"
+  },
+  "Singapore Contemporary Young Artists (SCYA)": {
+   "page": "https://sagg.info/venue/159"
+  },
+  "Singapore Fringe Festival": {
+   "page": "https://sagg.info/venue/154"
+  },
+  "Singapore International Festival of Arts": {
+   "page": "https://sagg.info/venue/266"
+  },
+  "Singapore International Film Festival (SGIFF)": {
+   "page": "https://sagg.info/venue/387"
+  },
+  "Singapore International Foundation (SIF)": {
+   "page": "https://sagg.info/venue/224"
+  },
+  "Singapore International Photography Festival (SIPF)": {
+   "page": "https://sagg.info/venue/131"
+  },
+  "Singapore Lyric Opera (SLO)": {
+   "page": "https://sagg.info/venue/221"
+  },
+  "Singapore Malay Film Society (SMFS)": {
+   "page": "https://sagg.info/venue/136"
+  },
+  "Singapore Management University": {
+   "page": "https://sagg.info/venue/49"
+  },
+  "Singapore Musical Box Museum": {
+   "page": "https://sagg.info/venue/413"
+  },
+  "Singapore Philatelic Museum": {
+   "page": "https://sagg.info/venue/43"
+  },
+  "Singapore River Festival": {
+   "page": "https://sagg.info/venue/440"
+  },
+  "Singapore Street Festival": {
+   "page": "https://sagg.info/venue/296"
+  },
+  "Singapore Symphony Orchestra": {
+   "page": "https://sagg.info/venue/187"
+  },
+  "Singapore Theatre Company": {
+   "page": "https://sagg.info/venue/166"
+  },
+  "Singapore Writers Festival (SWF)": {
+   "page": "https://sagg.info/venue/188"
+  },
+  "Sky One Art Gallery": {
+   "page": "https://sagg.info/venue/34"
+  },
+  "Social Creatives": {
+   "page": "https://sagg.info/venue/176"
+  },
+  "Sotheby's Auction": {
+   "page": "https://sagg.info/venue/143"
+  },
+  "Spot Art": {
+   "page": "https://sagg.info/venue/255"
+  },
+  "Straits Gallery": {
+   "page": "https://sagg.info/venue/514"
+  },
+  "Studio 67": {
+   "page": "https://sagg.info/venue/322"
+  },
+  "Stuttgart Blackforest Boutique S-Café": {
+   "page": "https://sagg.info/venue/376"
+  },
+  "Sullivan+Strumpf": {
+   "page": "https://sagg.info/venue/426"
+  },
+  "Sun Yat Sen Nanyang Memorial Hall": {
+   "page": "https://sagg.info/venue/405"
+  },
+  "Sundaram Tagore Gallery Singapore": {
+   "page": "https://sagg.info/venue/238"
+  },
+  "Supernormal": {
+   "page": "https://sagg.info/venue/457"
+  },
+  "Supper House SG": {
+   "page": "https://sagg.info/venue/548"
+  },
+  "Sustainable Singapore Gallery": {
+   "page": "https://sagg.info/venue/492"
+  },
+  "Swayam Folkart Painting by Swati Palekar": {
+   "page": "https://sagg.info/venue/446"
+  },
+  "T U Collab": {
+   "page": "https://sagg.info/venue/484"
+  },
+  "T.H.E Dance Company Ltd (Singapore)": {
+   "page": "https://sagg.info/venue/225"
+  },
+  "T.H.E.O. Arts Professionals": {
+   "page": "https://sagg.info/venue/291"
+  },
+  "T:>Works": {
+   "page": "https://sagg.info/venue/2"
+  },
+  "TAKSU Singapore": {
+   "page": "https://sagg.info/venue/56"
+  },
+  "TOKYO GALLERY by MUSÉE COLLECTION": {
+   "page": "https://sagg.info/venue/401"
+  },
+  "Tang Contemporary Art Gallery": {
+   "page": "https://sagg.info/venue/541"
+  },
+  "Tanoto Art Foundation": {
+   "page": "https://sagg.info/venue/478"
+  },
+  "Telok Ayer Arts Club": {
+   "page": "https://sagg.info/venue/483"
+  },
+  "Telok Kurau Studios": {
+   "page": "https://sagg.info/venue/32"
+  },
+  "Tembusu Art Gallery": {
+   "page": "https://sagg.info/venue/108"
+  },
+  "That Spare Room @ The Fabulous Baker Boy": {
+   "page": "https://sagg.info/venue/388"
+  },
+  "The Art Space SG": {
+   "page": "https://sagg.info/venue/571"
+  },
+  "The Artists Village (TAV)": {
+   "page": "https://sagg.info/venue/381"
+  },
+  "The Artling": {
+   "page": "https://sagg.info/venue/287"
+  },
+  "The Arts House at the Old Parliament": {
+   "page": "https://sagg.info/venue/6"
+  },
+  "The Bridge Gallery": {
+   "page": "https://sagg.info/venue/576"
+  },
+  "The Canvas Gallery - Immagini Gallery": {
+   "page": "https://sagg.info/venue/330"
+  },
+  "The Columns Gallery": {
+   "page": "https://sagg.info/venue/493"
+  },
+  "The Culture Story": {
+   "page": "https://sagg.info/venue/468"
+  },
+  "The Finger Players": {
+   "page": "https://sagg.info/venue/517"
+  },
+  "The Fluxus House Gallery": {
+   "page": "https://sagg.info/venue/508"
+  },
+  "The Glass Hut": {
+   "page": "https://sagg.info/venue/513"
+  },
+  "The Jungle": {
+   "page": "https://sagg.info/venue/359"
+  },
+  "The Little Arts Academy": {
+   "page": "https://sagg.info/venue/169"
+  },
+  "The Luxe Art Museum": {
+   "page": "https://sagg.info/venue/85"
+  },
+  "The Parkview Museum Singapore": {
+   "page": "https://sagg.info/venue/443"
+  },
+  "The Playtent": {
+   "page": "https://sagg.info/venue/418"
+  },
+  "The Private Museum Singapore": {
+   "page": "https://sagg.info/venue/220"
+  },
+  "The Select Centre": {
+   "page": "https://sagg.info/venue/398"
+  },
+  "The Social Store": {
+   "page": "https://sagg.info/venue/64"
+  },
+  "The Studio in Art": {
+   "page": "https://sagg.info/venue/442"
+  },
+  "The Substation": {
+   "page": "https://sagg.info/venue/31"
+  },
+  "The Theatre Practice": {
+   "page": "https://sagg.info/venue/472"
+  },
+  "The Tiffin Gallery": {
+   "page": "https://sagg.info/venue/451"
+  },
+  "Tiandu Art Gallery": {
+   "page": "https://sagg.info/venue/46"
+  },
+  "Tingyu Art Studio": {
+   "page": "https://sagg.info/venue/465"
+  },
+  "Toy Factory Productions Ltd": {
+   "page": "https://sagg.info/venue/175"
+  },
+  "UOB": {
+   "page": "https://sagg.info/venue/328"
+  },
+  "UltraSuperNew": {
+   "page": "https://sagg.info/venue/455"
+  },
+  "Urban Redevelopment Authority, Singapore City Gallery": {
+   "page": "https://sagg.info/venue/348"
+  },
+  "Utterly Art": {
+   "page": "https://sagg.info/venue/105"
+  },
+  "VAC Art Gallery and Studio": {
+   "page": "https://sagg.info/venue/567"
+  },
+  "Victoria Theatre & Concert Hall": {
+   "page": "https://sagg.info/venue/62"
+  },
+  "Visionairs Gallery Asia": {
+   "page": "https://sagg.info/venue/292"
+  },
+  "Visual Arts Centre Exhibition Gallery": {
+   "page": "https://sagg.info/venue/410"
+  },
+  "W!LD RICE": {
+   "page": "https://sagg.info/venue/93"
+  },
+  "WOAW Gallery Singapore": {
+   "page": "https://sagg.info/venue/522"
+  },
+  "Wasuka Art": {
+   "page": "https://sagg.info/venue/532"
+  },
+  "White Space Art Asia": {
+   "page": "https://sagg.info/venue/310"
+  },
+  "Whitestone Gallery - New Art Museum": {
+   "page": "https://sagg.info/venue/523"
+  },
+  "Wonder by WJ": {
+   "page": "https://sagg.info/venue/531"
+  },
+  "Y2ARTS Gallery": {
+   "page": "https://sagg.info/venue/289"
+  },
+  "Yang Gallery Pte Ltd": {
+   "page": "https://sagg.info/venue/50"
+  },
+  "Yeo Workshop": {
+   "page": "https://sagg.info/venue/254"
+  },
+  "Zion Fine Arts": {
+   "page": "https://sagg.info/venue/490"
+  },
+  "aNERDgallery": {
+   "page": "https://sagg.info/venue/537"
+  },
+  "art-management.com": {
+   "page": "https://sagg.info/venue/324"
+  },
+  "artcommune gallery": {
+   "page": "https://sagg.info/venue/124"
+  },
+  "iPRECIATION": {
+   "page": "https://sagg.info/venue/20"
+  },
+  "n/a": {
+   "page": "https://sagg.info/venue/1"
+  },
+  "starch": {
+   "page": "https://sagg.info/venue/510"
+  },
+  "tcc – The Connoisseur Concerto": {
+   "page": "https://sagg.info/venue/11"
+  },
+  "whitepyramidg": {
+   "page": "https://sagg.info/venue/509"
+  }
+ }
+}
