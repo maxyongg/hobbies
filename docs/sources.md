@@ -68,7 +68,7 @@ Surveyed and verified 2026-10-29 through the CI `live` job (Claude cloud session
 
 # Art (the v2 beta) — exhibitions, not films
 
-Separate from the film sources (not in `whatson/sources/__init__.py`'s registry): `whatson/art.py` lists them, stores them in `data/art.json` and publishes `data/art-live.json`, so the v1 rollback stays clean (CLAUDE.md, Releases). Never alert. Both run every time and are merged into one show per exhibition (`art.same_show`: closing within a day, one title inside the other). Plan and the sources looked at and not used: `docs/v2-plan.md`. Checked from a Claude session (environment "hobbies") on 2026-12-20: a live run found sagg 99, ArtRabbit 91, merged into 156 shows (34 listed by both; 74 at museums).
+Separate from the film sources (not in `whatson/sources/__init__.py`'s registry): `whatson/art.py` lists them, stores them in `data/art.json` and publishes `data/art-live.json`, so the v1 rollback stays clean (CLAUDE.md, Releases). Never alert. Both run every time and are merged into one show per exhibition (`art.same_show`: closing within a day and one title inside the other; or opening and closing within a day and the same first part of the title, "Singular Season by …"; or the same title at the same place whatever the dates, since the sites disagree on long-running shows' dates). Plan and the sources looked at and not used: `docs/v2-plan.md`. Checked from a Claude session (environment "hobbies") on 2026-12-20: a live run found sagg 99, ArtRabbit 91, merged into 156 shows (34 listed by both; 74 at museums).
 
 ## sagg.info — https://sagg.info (Singapore Art & Gallery Guide)
 

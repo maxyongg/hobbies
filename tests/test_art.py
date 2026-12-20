@@ -293,6 +293,25 @@ def test_one_show_listed_by_both_sources(tmp_path):
     assert shows["sagg:lets-imagine"]["new"] is True
 
 
+def test_same_show_other_titles_and_dates():
+    # Real pairs from 2026-12-20 that the first rule missed.
+    assert art.same_show(ex("sagg", "s", "Singular Season by Loi Cai Xiang", opens="2026-12-11", closes="2027-01-03"),
+                         ex("artrabbit", "a", "Singular Season : A Feature of New Works by Loi Cai Xiang",
+                            opens="2026-12-11", closes="2027-01-03", venue="gajah gallery"))
+    assert art.same_show(ex("sagg", "s", "Listening to Architecture: The Gallery’s Histories and Transformations",
+                            opens="2017-06-30", closes="2026-12-31", organiser="National Gallery Singapore"),
+                         ex("artrabbit", "a", "Listening to Architecture: The Gallery’s Histories and Transformations",
+                            opens="2025-06-01", closes="2030-04-03", venue="National Gallery Singapore"))
+    # The same title at another place, and a shared first part with other dates, are other shows.
+    assert not art.same_show(ex("sagg", "s", "Present-Tense", opens="2026-08-21", closes="2027-01-03", organiser="Esplanade"),
+                             ex("artrabbit", "a", "Present Tense", opens="2027-01-14", closes="2027-07-14",
+                                venue="Singapore Art Museum (SAM)"))
+    assert not art.same_show(ex("sagg", "s", "Lost & Found: How We Remember", opens="2026-11-27", closes="2027-04-18"),
+                             ex("artrabbit", "a", "Lost & Found: Sea Chanty Project", opens="2026-06-15", closes="2026-12-31"))
+    assert not art.same_show(ex("sagg", "s", "Solo Exhibition: Vulnerable", opens="2027-01-21", closes="2027-02-20"),
+                             ex("artrabbit", "a", "Solo Exhibition: No Superhero", opens="2027-01-21", closes="2027-02-21"))
+
+
 def test_closed_and_long_gone_shows_drop_out(tmp_path):
     store = Store(tmp_path / "art.json", Exhibition)
     store.merge("sagg", [ex("sagg", "closed", "Closed Show", closes="2026-12-19"),

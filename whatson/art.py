@@ -222,15 +222,46 @@ def run_safely(http, data_dir: Path, dry_run: bool = False, sources=None) -> dic
 
 # --- art-live.json: one show per exhibition, merged across sources -------------------------
 
+_GENERIC = {"solo", "group", "exhibition", "show", "art", "new", "works", "a", "an", "in", "by"}
+
+
+def lead(title: str) -> str:
+    """A title's first part: "Singular Season : A Feature of New Works by …" → "singular season"."""
+    return film_key(re.split(r"\s+(?:by|[-–—])\s+|\s*:\s*", title, maxsplit=1, flags=re.I)[0])
+
+
+def same_place(a: Exhibition, b: Exhibition) -> bool:
+    """One place's name inside the other's ("National Gallery Singapore" in itself)."""
+    pa, pb = (words(i.venue or i.organiser or "") - _LITTLE for i in (a, b))
+    return bool(pa and pb) and (pa <= pb or pb <= pa)
+
+
+def days_apart(a: str | None, b: str | None) -> int:
+    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days) if a and b else 9999
+
+
 def same_show(a: Exhibition, b: Exhibition) -> bool:
-    """Two sources' listings of one exhibition: closing within a day of each other, and one title
-    inside the other ("Love Can Happen Anywhere" in "Ai and Aiko: Love Can Happen Anywhere")."""
+    """Two sources' listings of one exhibition. Any of:
+    - closing within a day of each other, and one title inside the other ("Love Can Happen
+      Anywhere" in "Ai and Aiko: Love Can Happen Anywhere");
+    - opening and closing within a day, and the titles' first parts the same ("Singular Season :
+      A Feature of New Works by Loi Cai Xiang" and "Singular Season by Loi Cai Xiang");
+    - the same longer title at the same place, whatever the dates: the sites disagree on long-running
+      shows (sagg files "Listening to Architecture" at the National Gallery as 2017–2026, ArtRabbit
+      as 2025–2030). Same title at another place is another show ("Present Tense", SAM and Esplanade).
+    """
     if a.source == b.source or not (a.closes and b.closes):
         return False
-    if abs((date.fromisoformat(a.closes) - date.fromisoformat(b.closes)).days) > 1:
-        return False
     ta, tb = sorted((film_key(a.title), film_key(b.title)), key=len)
-    return ta == tb or (len(ta) >= 8 and f" {ta} " in f" {tb} ")
+    if len(ta) >= 12 and ta == tb and same_place(a, b):
+        return True
+    if days_apart(a.closes, b.closes) > 1:
+        return False
+    if ta == tb or (len(ta) >= 8 and f" {ta} " in f" {tb} "):
+        return True
+    la, lb = lead(a.title), lead(b.title)
+    return (la == lb and bool(set(la.split()) - _GENERIC - _LITTLE) and len(la) >= 8
+            and days_apart(a.opens, b.opens) <= 1)
 
 
 ORDER = ["sagg", "artrabbit"]  # whose title, organiser and description a merged show takes first
