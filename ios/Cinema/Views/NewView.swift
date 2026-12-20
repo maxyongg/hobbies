@@ -21,20 +21,26 @@ struct NewView: View {
                         ForEach(day.entries, id: \.key) { NewRow(item: $0) }
                     }
                 }
-                if catalog.loaded {
+                if items.isEmpty, catalog.loaded {
+                    // A row under the switch, not laid over the list (see ArtNewView).
+                    Section {
+                        Group {
+                            if query.isEmpty {
+                                ContentUnavailableView("Nothing New", systemImage: "sparkles",
+                                                       description: Text("Nothing new in the last \(catalog.newDays) days."))
+                            } else {
+                                ContentUnavailableView.search(text: query)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 24)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                } else if catalog.loaded {
                     Section {
                     } footer: {
                         Text("Films first listed in the last \(catalog.newDays) days. Filmhouse, Shaw and AFA also send an alert.")
-                    }
-                }
-            }
-            .overlay {
-                if items.isEmpty, catalog.loaded {
-                    if query.isEmpty {
-                        ContentUnavailableView("Nothing New", systemImage: "sparkles",
-                                               description: Text("Nothing new in the last \(catalog.newDays) days."))
-                    } else {
-                        ContentUnavailableView.search(text: query)
                     }
                 }
             }
