@@ -7,8 +7,10 @@ these on 2026-12-20, museums and galleries alike.
 1. The venue's website: sagg.info's venue directory (/venues/, read once a month) matched to the
    show's place by name, then that venue's page ("Internet: http://…"), kept for 90 days. A few
    places by hand (SITES).
-2. The show's page: the site's sitemap (robots.txt "Sitemap:" lines, else /sitemap.xml), the
-   address that holds the title's words (exhibition pages first). The site's robots rules are kept.
+2. The show's page: the site's sitemap (robots.txt "Sitemap:" lines, else /sitemap.xml), plus the
+   links on its home page and up to three exhibition pages it links to (ACM has no sitemap): the
+   address or link text that holds the title's words (exhibition pages first). The site's robots
+   rules are kept.
 3. Checked before it's used: the page's title has the show's title words, and the page mentions a
    year the show is on (SAM's "Present Tense" of 2027 is not its 2024 drawing contest "Present Tense").
 4. Kept: the page's link preview (og:image, og:description), which a site publishes for others to
@@ -44,6 +46,8 @@ LOOKUPS_PER_RUN = 15
 TIME_BUDGET = 180  # seconds a run
 TIMEOUT = 15  # seconds a request (some sites never answer bots: Marina Bay Sands)
 SITEMAP_FILES = 8  # sitemap files read per site
+LISTING_PAGES = 3  # a site's exhibition pages read for links
+LISTING = re.compile(r"exhibition|what.?s.?on|current|upcoming|now.?showing", re.I)
 CANDIDATES = 3  # pages checked per show
 SUMMARY = 500
 DIRECTORY_EVERY = timedelta(days=30)
@@ -73,6 +77,21 @@ def words(text: str | None, drop: set[str]) -> set[str]:
 
 def path_words(url: str) -> list[str]:
     return [w for w in re.split(r"[^a-z0-9]+", urlparse(url).path.lower()) if w]
+
+
+def host(url: str) -> str:
+    return (urlparse(url).hostname or "").removeprefix("www.")
+
+
+def page_links(page: str, base: str) -> dict[str, str]:
+    """{address: link text} for a page's links to its own site, without #fragments."""
+    links = {}
+    for a in BeautifulSoup(page, "lxml").select("a[href]"):
+        url = urljoin(base, a["href"]).split("#")[0]
+        if url.startswith("http") and host(url) == host(base):
+            text = " ".join(a.get_text(" ").split())
+            links[url] = links.get(url) or text
+    return links
 
 
 # --- The venue's website -------------------------------------------------------------------
@@ -131,10 +150,10 @@ def sitemap_links(xml: bytes) -> tuple[list[str], list[str]]:
             [loc.get_text(strip=True) for loc in soup.select("url > loc")])
 
 
-def candidates(title: str, urls: list[str]) -> list[str]:
-    """Pages whose address holds the title's words (all of them for a title of one or two words,
-    else three in four), exhibition pages first, then others that aren't press or shop pages,
-    then the shortest."""
+def candidates(title: str, urls: list[str], texts: dict[str, str] | None = None) -> list[str]:
+    """Pages whose address or link text holds the title's words (all of them for a title of one
+    or two words, else three in four), exhibition pages first, press and news pages last, then
+    the shortest; never tour, workshop or shop pages."""
     want = words(title, LITTLE)
     if not want:
         return []
@@ -142,7 +161,7 @@ def candidates(title: str, urls: list[str]) -> list[str]:
     scored = []
     for url in urls:
         got = set(path_words(url))
-        hit = len(want & got)
+        hit = len(want & (got | words((texts or {}).get(url), set())))
         if hit >= need and not got & NOT_SHOW:
             scored.append((-hit, "exhibition" not in " ".join(got), bool(got & SIDE), len(urlparse(url).path), url))
     return [s[-1] for s in sorted(scored)[:CANDIDATES]]
@@ -161,15 +180,17 @@ def years(show: dict) -> set[str]:
     return {str(y) for y in range(max(first, last - 5), last + 1)}  # long-running shows: the last few
 
 
-def read_page(page: str, url: str, show: dict, generic: set[str]) -> dict | None:
-    """The show's picture and description from its page, if the page is the show's."""
+def read_page(page: str, url: str, show: dict, generic: set[str], link: str | None = None) -> dict | None:
+    """The show's picture and description from its page, if the page is the show's: its title (or
+    the site's own link to it, `link`) has the show's title words, and it mentions a year the show is on."""
     soup = BeautifulSoup(page, "lxml")
     heading = " ".join(filter(None, [meta(soup, "og:title"), soup.title.get_text(" ") if soup.title else None,
-                                     soup.h1.get_text(" ") if soup.h1 else None]))
+                                     soup.h1.get_text(" ") if soup.h1 else None, link]))
     want, got = words(show["title"], LITTLE), words(heading, set())
     if not want or len(want & got) < (len(want) if len(want) <= 2 else -(-3 * len(want) // 4)):
         return None
-    if not years(show) & set(re.findall(r"\b(20\d\d)\b", soup.get_text(" ") + " " + url)):
+    said = " ".join([soup.get_text(" "), url] + [m.get("content", "") for m in soup.select("meta[content]")])
+    if not years(show) & set(re.findall(r"\b(20\d\d)\b", said)):
         return None
     image = meta(soup, "og:image", "og:image:url", "twitter:image")
     summary = meta(soup, "og:description", "description", "twitter:description")
@@ -243,9 +264,9 @@ class Finder:
         if url in self.sites:
             return self.sites[url]
         self.sites[url] = None
-        home = self.get(url)  # follows redirects: museum.nus.edu.sg is nus.edu.sg/museum
+        home = self.get(url)  # follows redirects: acm.org.sg is www.acm.nhb.gov.sg:443
         base = home.url
-        root = f"{urlparse(base).scheme}://{urlparse(base).netloc}"
+        root = f"{urlparse(base).scheme}://{urlparse(base).hostname}"
         robots = urllib.robotparser.RobotFileParser()
         try:
             r = self.http.get(root + "/robots.txt", timeout=TIMEOUT)
@@ -266,12 +287,21 @@ class Finder:
                 log.info("art: venues: sitemap %s: %s: %s", m, type(e).__name__, e)
                 continue
             maps += children
-            urls += [p for p in pages if urlparse(p).netloc.removeprefix("www.") == urlparse(base).netloc.removeprefix("www.")
-                     and urlparse(p).path.startswith(prefix)]
+            urls += [p for p in pages if host(p) == host(base) and urlparse(p).path.startswith(prefix)]
+        # The links on the home page and on the exhibition pages it links to.
+        texts = page_links(home.text, base)
+        listings = [u for u, t in texts.items() if LISTING.search(f"{t} {urlparse(u).path}")
+                    and robots.can_fetch(USER_AGENT, u)][:LISTING_PAGES]
+        for listing in listings:
+            try:
+                texts |= {u: t for u, t in page_links(self.get(listing).text, listing).items() if u not in texts}
+            except Exception as e:  # noqa: BLE001
+                log.info("art: venues: %s: %s: %s", listing, type(e).__name__, e)
+        urls = list(dict.fromkeys(urls + [u for u in texts if urlparse(u).path.startswith(prefix)]))
         soup = BeautifulSoup(home.text, "lxml")
         generic = {d for d in (meta(soup, "og:description"), meta(soup, "description")) if d}
-        self.sites[url] = {"robots": robots, "urls": urls, "generic": generic, "base": base}
-        log.info("art: venues: %s: %d pages in %d sitemaps", base, len(urls), read)
+        self.sites[url] = {"robots": robots, "urls": urls, "texts": texts, "generic": generic, "base": base}
+        log.info("art: venues: %s: %d pages (%d sitemaps, %d pages of links)", base, len(urls), read, 1 + len(listings))
         return self.sites[url]
 
     def find(self, show: dict) -> dict:
@@ -293,10 +323,10 @@ class Finder:
             raise
         if not site:
             return result
-        for page in candidates(show["title"], site["urls"]):
+        for page in candidates(show["title"], site["urls"], site["texts"]):
             if not site["robots"].can_fetch(USER_AGENT, page):
                 continue
-            found = read_page(self.get(page).text, page, show, site["generic"])
+            found = read_page(self.get(page).text, page, show, site["generic"], site["texts"].get(page))
             if not found:
                 continue
             if found["image"] and not self.picture(found["image"]):

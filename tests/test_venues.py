@@ -220,3 +220,32 @@ def test_published_shows_take_the_venues_picture_and_description(tmp_path):
     assert described["image"] == "p.jpg" and described["summary"] == "sagg's words." and "summary_from" not in described
     assert described["links"][-1]["source"] == "venue"
     assert "image" not in {s["id"]: s for s in art.shows(store, NOW)}["artrabbit:sea"]  # no lookups: no picture
+
+
+def test_sites_without_a_sitemap_are_read_by_their_links():
+    # ACM: acm.org.sg answers from www.acm.nhb.gov.sg:443, has no sitemap, and links its shows from
+    # the home page and its exhibitions page (one only by its link text).
+    home = "https://www.acm.nhb.gov.sg:443/"
+    listing = "https://www.acm.nhb.gov.sg:443/whats-on/overview?category=Exhibitions"
+    me = "https://www.acm.nhb.gov.sg:443/whats-on/exhibitions/acm-and-me"
+    sounds = "https://www.acm.nhb.gov.sg/whats-on/exhibitions/2031"
+    http = FakeHttp({
+        "https://sagg.info/venues/": '<a href="https://sagg.info/venue/38">Asian Civilisations Museum (ACM)</a>',
+        "https://sagg.info/venue/38": "<p>Internet:<br>http://www.acm.org.sg</p>",
+        "https://www.acm.org.sg": ("redirect", home),
+        home: f'<a href="{listing}">Exhibitions</a><a href="{me}">ACM &amp; Me</a><a href="https://elsewhere.example/x">x</a>',
+        listing: f'<a href="{sounds}"><h3>Elegant Sounds: Music, Craft, and the Literati</h3></a>',
+        "https://www.acm.nhb.gov.sg/robots.txt": "User-agent: *\nDisallow:\n",
+        me: '<title>ACM &amp; Me</title><meta property="og:description" content="A gallery for families to explore Asian cultures together, open until 2027.">',
+        sounds: '<title>Elegant Sounds | ACM</title><meta property="og:image" content="/sounds.jpg">From 2026 to 2030',
+        "https://www.acm.nhb.gov.sg/sounds.jpg": Response("https://www.acm.nhb.gov.sg/sounds.jpg", b"\x89PNG", ctype="image/png"),
+    })
+    data = {}
+    shows = [show("artrabbit:acm-me", "ACM & Me", "Asian Civilisations Museum", opens="2025-05-23", closes="2027-06-30"),
+             show("artrabbit:sounds", "Elegant Sounds: Music, Craft, and the Literati", "Asian Civilisations Museum",
+                  opens="2026-05-23", closes="2030-12-31")]
+    venues.update(shows, http, data, NOW)
+    assert data["shows"]["artrabbit:acm-me"]["url"] == me and data["shows"]["artrabbit:acm-me"]["summary"]
+    assert data["shows"]["artrabbit:sounds"]["url"] == sounds  # by its link text
+    assert data["shows"]["artrabbit:sounds"]["image"] == "https://www.acm.nhb.gov.sg/sounds.jpg"
+    assert "https://elsewhere.example/x" not in http.asked
