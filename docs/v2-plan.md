@@ -1,6 +1,6 @@
 # v2 plan: the art beta (museums and galleries)
 
-Drafted 2026-12-20, with Max's answers the same day (below). Nothing built yet. One question left: see **Open question** at the end. Phase 1 can start either way.
+Drafted 2026-12-20, with Max's answers the same day (below). **Max then chose ArtRabbit ("use artrabbit"), run alongside sagg as recommended, and asked for the build to start. Phase 1 (server) is built on the branch** (see CLAUDE.md, Next steps 4); phase 2 (the app) is next.
 
 **Goal:** do for art what the app does for films: what's on now at Singapore's museums and galleries, what opens soon, and what's new, in the Cinema app. It's a beta: if it feels clunky, roll back to v1 (CLAUDE.md, Releases).
 
@@ -94,6 +94,6 @@ The same switch in the header, an art feed, an art Want to See in localStorage `
 - **Keep v2:** merge app 2.0 to `main`, and Max tags `v2.0.0`. Then decide: art alerts (none / a weekly digest of new museum shows / every new museum show), down/stale warnings as Problems notifications, art in the widget, UI changes, sagg's talks and tours, and games later.
 - **Roll back:** TestFlight → the 1.5.1 build (until ~2027-03-20; after that, rebuild from the tag). Server: `git checkout v1.5.1 -- whatson site tests ios` on a branch, merge. `data/art.json` can stay (v1 never reads it).
 
-## Open question for Max
+## Settled
 
-**ArtRabbit as the backup:** run it alongside sagg all the time, merged (**recommended**: more shows, and the backup is always tested), or only when sagg is down or stale? And is it OK to use it at all, given that its robots.txt turns away AI crawlers by name (our scheduled bot isn't one)? If not, the beta runs on sagg alone, with the stale/down warning but no automatic fallback.
+**ArtRabbit as the backup (Max, 2026-12-20: "use artrabbit"):** it runs alongside sagg every time, merged, as recommended. Its robots.txt turns away AI crawlers by name; the scheduled run is the app's own bot.

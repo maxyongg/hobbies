@@ -20,5 +20,7 @@ node_modules/
 data/status.json
 data/showtimes.json
 data/live.json
+# the art beta (whatson/art.py): data/art.json is committed, this one is published
+data/art-live.json
 _site/
 .pytest_cache/
