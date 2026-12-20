@@ -24,7 +24,12 @@ struct ArtListingView: View {
                     if art.loaded, !all.isEmpty {
                         KindChips(kind: $kind).padding(.top, 12)
                     }
-                    if showing == .now {
+                    if shows.isEmpty {
+                        // In the scroll view, not over it (see ListingView).
+                        ArtEmptyState(query: query, title: "Nothing Here",
+                                      text: showing == .now ? "No exhibitions on for this choice." : "Nothing announced yet for this choice.")
+                            .frame(maxWidth: .infinity).padding(.top, 48)
+                    } else if showing == .now {
                         nowSections(shows, today: today)
                     } else {
                         soonSections(shows, today: today)
@@ -37,12 +42,6 @@ struct ArtListingView: View {
                 proxy.size.width
             } action: { newWidth in
                 width = newWidth
-            }
-            .overlay {
-                if shows.isEmpty {
-                    ArtEmptyState(query: query, title: "Nothing Here",
-                                  text: showing == .now ? "No exhibitions on for this choice." : "Nothing announced yet for this choice.")
-                }
             }
             .navigationTitle(showing == .now ? "On Now" : "Opening Soon")
             .searchable(text: $query, prompt: "Search exhibitions")
@@ -160,19 +159,24 @@ struct ArtNewView: View {
                         }
                     }
                 }
-                if art.loaded {
+                if shows.isEmpty {
+                    // A row under the switch, not laid over the list: there it overlapped the
+                    // switch and the footer whenever the list moved (Max's recording, 2.0).
+                    Section {
+                        ArtEmptyState(query: query, title: "Nothing New Yet",
+                                      text: "Exhibitions show here when they're first listed, about 7–10 a week. "
+                                          + "The art listings began in December 2026, so this fills up over the coming weeks.")
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 24)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                } else if art.loaded {
                     Section {
                     } footer: {
                         Text("Exhibitions first listed on sagg.info or ArtRabbit in the last \(art.newDays) days. "
                              + "They don't send notifications during the beta.")
                     }
-                }
-            }
-            .overlay {
-                if shows.isEmpty {
-                    ArtEmptyState(query: query, title: "Nothing New Yet",
-                                  text: "Exhibitions show here when they're first listed, about 7–10 a week. "
-                                      + "The art listings began in December 2026, so this fills up over the coming weeks.")
                 }
             }
             .groundBackground()

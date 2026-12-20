@@ -24,14 +24,20 @@ struct ListingView: View {
                     if sources.count > 1 {
                         CinemaChips(only: $only, sources: sources).padding(.top, 12)
                     }
-                    if showing == .now, query.isEmpty {
-                        highlights(films)
-                    }
-                    if showing == .soon, films.contains(where: { !$0.onSale.isEmpty }) {
-                        grid("Tickets on Sale", films.filter { !$0.onSale.isEmpty })
-                        grid("Not on Sale Yet", films.filter { $0.onSale.isEmpty })
+                    if films.isEmpty {
+                        // In the scroll view, not over it: laid over, it slid across the switch
+                        // and the chips when the list moved (2.0).
+                        empty(films).frame(maxWidth: .infinity).padding(.top, 48)
                     } else {
-                        grid(showing == .now && query.isEmpty ? "All Films" : nil, films)
+                        if showing == .now, query.isEmpty {
+                            highlights(films)
+                        }
+                        if showing == .soon, films.contains(where: { !$0.onSale.isEmpty }) {
+                            grid("Tickets on Sale", films.filter { !$0.onSale.isEmpty })
+                            grid("Not on Sale Yet", films.filter { $0.onSale.isEmpty })
+                        } else {
+                            grid(showing == .now && query.isEmpty ? "All Films" : nil, films)
+                        }
                     }
                     if catalog.loaded { StatusFooter() }
                 }
@@ -42,7 +48,6 @@ struct ListingView: View {
             } action: { newWidth in
                 width = newWidth
             }
-            .overlay { empty(films) }
             .navigationTitle(showing == .now ? "Now Showing" : "Coming Soon")
             .searchable(text: $query, prompt: "Search films")
             .refreshable { await catalog.refresh() }

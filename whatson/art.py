@@ -138,9 +138,11 @@ def is_museum(place: str | None, museums: set[str]) -> bool:
 # --- The run -------------------------------------------------------------------------------
 
 def run(sources, store: Store, http, now: str | None = None, dry_run: bool = False,
-        live_path: Path | None = None, details_per_run: int = DETAILS_PER_RUN) -> dict:
+        live_path: Path | None = None, details_per_run: int = DETAILS_PER_RUN,
+        venues_path: Path | None = None) -> dict:
     """Fetch each art source, record what's new (quietly: no alerts), read new shows' pages, flag
-    sources that are down or stale, then save data/art.json and write art-live.json."""
+    sources that are down or stale, look shows up on their venues' sites (venues.py), then save
+    data/art.json and data/art-venues.json and write art-live.json."""
     now = now or now_sgt()
     status = {"checked": now, "sources": {}}
     museums = set(MUSEUMS)
@@ -180,10 +182,25 @@ def run(sources, store: Store, http, now: str | None = None, dry_run: bool = Fal
                 read_details(src, store, http, details_per_run)
         status["sources"][key] = source_status(src, health, len(items), error, now)
 
+    found = {}
+    if venues_path:
+        from . import venues
+        data = venues.load(venues_path)
+        # sagg's own page may still describe these: read it first.
+        readers = {src.key for src in sources if hasattr(src, "details")}
+        wait = {f"{i.source}:{i.id}" for i in store.items.values() if i.source in readers and i.listed and not i.details}
+        try:
+            venues.update(shows(store, now), http, data, now, wait=wait)
+        except Exception:  # noqa: BLE001 - the listings don't depend on it
+            log.exception("art: venues: the lookups failed (the listings are not affected)")
+        found = venues.found(data)
+        if not dry_run:
+            venues.save(venues_path, data)
+
     if not dry_run:
         store.save()
         if live_path:
-            write(live_path, store, status, now)
+            write(live_path, store, status, now, found)
     return status
 
 
@@ -214,7 +231,7 @@ def run_safely(http, data_dir: Path, dry_run: bool = False, sources=None) -> dic
     try:
         store = Store(data_dir / "art.json", Exhibition)
         return run(sources if sources is not None else SOURCES, store, http, dry_run=dry_run,
-                   live_path=data_dir / "art-live.json")
+                   live_path=data_dir / "art-live.json", venues_path=data_dir / "art-venues.json")
     except Exception:  # noqa: BLE001
         log.exception("art: the art check failed (the films are not affected)")
         return None
@@ -270,8 +287,9 @@ ORDER = ["sagg", "artrabbit"]  # whose title, organiser and description a merged
 NO_PICTURES = {"artrabbit"}
 
 
-def shows(store: Store, now: str) -> list[dict]:
-    """Shows that are open or opening, plus recent new ones, merged across sources."""
+def shows(store: Store, now: str, found: dict[str, dict] | None = None) -> list[dict]:
+    """Shows that are open or opening, plus recent new ones, merged across sources; with a picture
+    and description from the venue's own site where sagg has none (`found`: venues.found)."""
     today = datetime.fromisoformat(now).date()
     cutoff = datetime.fromisoformat(now) - timedelta(days=NEW_DAYS)
 
@@ -288,10 +306,10 @@ def shows(store: Store, now: str) -> list[dict]:
                 break
         else:
             groups.append([i])
-    return sorted((show(g, today, cutoff) for g in groups), key=lambda s: (s["closes"], s["title"].lower()))
+    return sorted((show(g, today, cutoff, found or {}) for g in groups), key=lambda s: (s["closes"], s["title"].lower()))
 
 
-def show(group: list[Exhibition], today: date, cutoff: datetime) -> dict:
+def show(group: list[Exhibition], today: date, cutoff: datetime, found: dict[str, dict] | None = None) -> dict:
     first = group[0]  # first seen: its key stays the show's id while that listing lasts
     ranked = sorted(group, key=lambda i: ORDER.index(i.source) if i.source in ORDER else 9)
 
@@ -319,16 +337,23 @@ def show(group: list[Exhibition], today: date, cutoff: datetime) -> dict:
         "new": first.alert == "quiet" and bool(first.first_seen) and datetime.fromisoformat(first.first_seen) >= cutoff,
         "links": [{"source": i.source, "url": i.url} for i in ranked],
     }
+    if hit := next((found[k] for k in d["keys"] if k in found), None) if found else None:
+        if hit.get("image") and not d["image"]:
+            d["image"], d["thumb"] = hit["image"], d["thumb"] or hit["image"]
+        if hit.get("summary") and not d["summary"]:
+            d["summary"], d["summary_from"] = hit["summary"], hit["name"]
+        d["links"].append({"source": "venue", "url": hit["url"], "name": hit["name"]})
     return {k: v for k, v in d.items() if v not in (None, "")}
 
 
-def build(store: Store, status: dict, now: str) -> dict:
-    return {"checked": now, "new_days": NEW_DAYS, "sources": status.get("sources", {}), "shows": shows(store, now)}
+def build(store: Store, status: dict, now: str, found: dict[str, dict] | None = None) -> dict:
+    return {"checked": now, "new_days": NEW_DAYS, "sources": status.get("sources", {}),
+            "shows": shows(store, now, found)}
 
 
-def write(path: Path, store: Store, status: dict, now: str) -> None:
+def write(path: Path, store: Store, status: dict, now: str, found: dict[str, dict] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(build(store, status, now), ensure_ascii=False, separators=(",", ":")) + "\n",
+    path.write_text(json.dumps(build(store, status, now, found), ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8")
 
 
