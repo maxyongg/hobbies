@@ -278,7 +278,7 @@ struct ShowActions: View {
                 Button {
                     Browser.open(link.url)
                 } label: {
-                    Label("Open on \(art.sourceName(link.source))", systemImage: "safari")
+                    Label("Open on \(art.linkName(link))", systemImage: "safari")
                 }
             }
         }

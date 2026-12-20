@@ -46,6 +46,10 @@ final class ArtTests: XCTestCase {
         XCTAssertEqual(art.show("artrabbit:old-gods-new-city")?.id, merged, "found by either site's key")
         XCTAssertEqual(show.place, "Ames Yavuz")
         XCTAssertEqual(try XCTUnwrap(art.show(longRunning)).place, "Singapore Art Museum (SAM)", "sagg's organiser when there's no venue")
+        let museum = try XCTUnwrap(art.show("artrabbit:david-attenboroughs-first-life"))
+        XCTAssertEqual(museum.summaryFrom, "ArtScience Museum", "a description from the museum's own site")
+        XCTAssertEqual(museum.links?.map { art.linkName($0) }, ["ArtRabbit", "ArtScience Museum"])
+        XCTAssertNil(show.summaryFrom, "sagg's description")
         XCTAssertFalse(art.ingest(Data("<html>".utf8)))
         XCTAssertEqual(art.shows.count, 7, "a bad download keeps the last listings")
     }

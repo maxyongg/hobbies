@@ -43,7 +43,7 @@ private struct ExhibitionDetail: View {
                     }
                     visit.padding(.top, 28)
                     if let summary = show.summary, !summary.isEmpty {
-                        about(summary).padding(.top, 28)
+                        about(summary, from: show.summaryFrom ?? "sagg.info").padding(.top, 28)
                     }
                     if let links = show.links, !links.isEmpty {
                         sites(links).padding(.top, 28)
@@ -213,14 +213,14 @@ private struct ExhibitionDetail: View {
         if let url = parts?.url { openURL(url) }
     }
 
-    private func about(_ summary: String) -> some View {
+    private func about(_ summary: String, from: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionTitle("About")
             Text(summary)
                 .font(.body)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("From sagg.info")
+            Text("From \(from)")
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)
         }
@@ -236,7 +236,7 @@ private struct ExhibitionDetail: View {
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "safari").foregroundStyle(Theme.amberText).frame(width: 24)
-                        Text(link.source.isEmpty ? "The Last Page It Was On" : art.sourceName(link.source))
+                        Text(link.source.isEmpty ? "The Last Page It Was On" : art.linkName(link))
                             .font(.body.weight(.semibold))
                             .foregroundStyle(Theme.ink)
                         Spacer(minLength: 8)

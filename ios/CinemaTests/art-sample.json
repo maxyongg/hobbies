@@ -95,8 +95,15 @@
     {
      "source": "artrabbit",
      "url": "https://www.artrabbit.com/events/david-attenboroughs-first-life"
+    },
+    {
+     "source": "venue",
+     "url": "https://www.marinabaysands.com/museum/exhibitions/david-attenboroughs-first-life.html",
+     "name": "ArtScience Museum"
     }
-   ]
+   ],
+   "summary": "Journey back in time to discover the earliest life forms on Earth.",
+   "summary_from": "ArtScience Museum"
   },
   {
    "id": "sagg:christmas-sale-3",

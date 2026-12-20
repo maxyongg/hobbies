@@ -29,10 +29,12 @@ struct ArtSourceStatus: Codable, Hashable {
     enum CodingKeys: String, CodingKey { case name, url, ok, count, error, down, stale, lastNew = "last_new" }
 }
 
-/// A link to the show on one of the sites that list it.
+/// A link to the show on one of the sites that list it, or on the museum's or gallery's own site
+/// (source "venue", with its name).
 struct ShowLink: Codable, Hashable {
     var source: String
     var url: String
+    var name: String?
 }
 
 /// One exhibition, merged across the sites that list it.
@@ -55,15 +57,17 @@ struct Show: Codable, Hashable, Identifiable {
     var kind: String?
     var image: String?
     var thumb: String?
-    /// The first ~500 characters of sagg.info's description.
+    /// The first ~500 characters of a description: sagg.info's, else the venue's own site's.
     var summary: String?
+    /// Whose description it is ("Singapore Art Museum"); none means sagg.info.
+    var summaryFrom: String?
     var firstSeen: String?
     var new: Bool?
     var links: [ShowLink]?
 
     enum CodingKeys: String, CodingKey {
         case id, keys, title, opens, closes, venue, organiser, address, hours, opening, kind, image, thumb, summary
-        case firstSeen = "first_seen", new, links
+        case summaryFrom = "summary_from", firstSeen = "first_seen", new, links
     }
 
     var allKeys: [String] { unique([id] + (keys ?? [])) }
