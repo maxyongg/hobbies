@@ -99,7 +99,9 @@ Restore from a Backup… and pick that file. Backups also go the other way.
   `whatson/art.py`; the film `Catalog` never reads it); `Model/Art.swift` has its shapes and
   works out on, opening, closing soon (14 days) and long-running (opened over a year ago) from
   the dates. Lists in `Views/ArtViews.swift` (landscape cards, `ShowCard`), the page in
-  `Views/ExhibitionView.swift`. Want to See keeps exhibitions in `art-want.json` next to
+  `Views/ExhibitionView.swift`. Many shows have no picture (ArtRabbit's refuse other sites, so
+  the server publishes none of them): cards and rows show `ArtPlaceholder` (columns for a
+  museum, a frame for a gallery), and the page leaves the picture out (2.0.1). Want to See keeps exhibitions in `art-want.json` next to
   `lists.json` (which 1.5.1 reads, untouched), by show id, matched by any site's key; backups
   gain an `art` key that the web app and 1.5.1 skip. `Data/ArtReminders.swift` schedules a
   local notification at 10 am a week before a wanted show closes (Want to See switch).

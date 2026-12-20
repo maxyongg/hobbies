@@ -66,6 +66,11 @@ final class ArtCatalog {
         sources[source]?.name ?? ["sagg": "sagg.info", "artrabbit": "ArtRabbit"][source] ?? source
     }
 
+    /// "sagg.info", or the museum's or gallery's name for a link to its own site.
+    func linkName(_ link: ShowLink) -> String {
+        link.name ?? sourceName(link.source)
+    }
+
     /// Lines for the footer: a site that couldn't be read, or has added nothing in weeks.
     var problems: [String] {
         sources.keys.sorted().compactMap { key in

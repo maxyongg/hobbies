@@ -32,7 +32,9 @@ private struct ExhibitionDetail: View {
         let today = SGT.day()
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ArtPicture(urls: show.images)
+                if !show.images.isEmpty {
+                    ArtPicture(urls: show.images)
+                }
                 VStack(alignment: .leading, spacing: 0) {
                     heading(today)
                     wantButton(today).padding(.top, 18)
@@ -41,7 +43,7 @@ private struct ExhibitionDetail: View {
                     }
                     visit.padding(.top, 28)
                     if let summary = show.summary, !summary.isEmpty {
-                        about(summary).padding(.top, 28)
+                        about(summary, from: show.summaryFrom ?? "sagg.info").padding(.top, 28)
                     }
                     if let links = show.links, !links.isEmpty {
                         sites(links).padding(.top, 28)
@@ -211,14 +213,14 @@ private struct ExhibitionDetail: View {
         if let url = parts?.url { openURL(url) }
     }
 
-    private func about(_ summary: String) -> some View {
+    private func about(_ summary: String, from: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionTitle("About")
             Text(summary)
                 .font(.body)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("From sagg.info")
+            Text("From \(from)")
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)
         }
@@ -234,7 +236,7 @@ private struct ExhibitionDetail: View {
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "safari").foregroundStyle(Theme.amberText).frame(width: 24)
-                        Text(link.source.isEmpty ? "The Last Page It Was On" : art.sourceName(link.source))
+                        Text(link.source.isEmpty ? "The Last Page It Was On" : art.linkName(link))
                             .font(.body.weight(.semibold))
                             .foregroundStyle(Theme.ink)
                         Spacer(minLength: 8)
@@ -254,34 +256,33 @@ private struct ExhibitionDetail: View {
 }
 
 /// The exhibition's picture, whole (artworks aren't cropped), on the page's ground.
+/// If none loads, the page goes without (no empty box at the top).
 struct ArtPicture: View {
     let urls: [URL]
     @State private var image: UIImage?
     @State private var failed = false
 
     var body: some View {
-        Group {
+        VStack(spacing: 0) {  // a stack, not a Group: the task below must outlive a failed load
             if let shown = image ?? urls.lazy.compactMap({ ImageCache.shared.cached($0) }).first {
                 Image(uiImage: shown)
                     .resizable()
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .frame(maxWidth: .infinity, maxHeight: 420)
-            } else {
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+            } else if !failed {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(Theme.surface)
                     .aspectRatio(3 / 2, contentMode: .fit)
-                    .overlay {
-                        if failed || urls.isEmpty {
-                            Image(systemName: "photo.artframe").font(.largeTitle).foregroundStyle(Theme.secondary)
-                        }
-                    }
+                    .padding(.horizontal)
+                    .padding(.top, 8)
             }
         }
-        .padding(.horizontal)
-        .padding(.top, 8)
         .accessibilityHidden(true)
         .task(id: urls) {
+            image = nil
             failed = false
             for url in urls {
                 if let loaded = await ImageCache.shared.load(url) {
