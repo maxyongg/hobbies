@@ -1,6 +1,6 @@
 # v2 plan: the art beta (museums and galleries)
 
-Drafted 2026-12-20, with Max's answers the same day (below). **Max then chose ArtRabbit ("use artrabbit"), run alongside sagg as recommended, and asked for the build to start. Phase 1 (server) and phase 2 (app 2.0) are built on the branch, and 2.0 is on TestFlight; both are in PR #30, waiting for Max to merge** (see CLAUDE.md, Next steps 4).
+Drafted 2026-12-20, with Max's answers the same day (below). **Max then chose ArtRabbit ("use artrabbit"), run alongside sagg as recommended, and asked for the build to start. Phase 1 (server) and phase 2 (app 2.0) were merged to `main` in PR #30 on 2026-12-20 and are live; 2.0 is on TestFlight. Phase 3 (the web app) waits for Max's verdict on the beta** (see CLAUDE.md: Status, "Art beta"; Next steps, "The art beta's verdict").
 
 **Goal:** do for art what the app does for films: what's on now at Singapore's museums and galleries, what opens soon, and what's new, in the Cinema app. It's a beta: if it feels clunky, roll back to v1 (CLAUDE.md, Releases).
 
