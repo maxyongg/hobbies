@@ -48,11 +48,20 @@
   "artrabbit:desire-lines-2026": {
    "checked": "2026-12-21T05:39:34+08:00"
   },
+  "artrabbit:elegant-sounds-music-craft-and-the-literati": {
+   "checked": "2026-12-21T23:21:54+08:00"
+  },
   "artrabbit:fistful-of-colours-moments-of-chinese-cosmopolitanism": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:francis-poon-solo-exhibition-some-things-dont-change": {
+   "checked": "2026-12-21T23:21:54+08:00"
+  },
   "artrabbit:funtastical-world-of-fungi": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:held-structures-by-the-pierre-lorinet-collection": {
+   "checked": "2026-12-21T23:21:54+08:00"
   },
   "artrabbit:hope-as-a-chain-of-submission": {
    "checked": "2026-12-21T13:43:11+08:00",
@@ -125,6 +134,9 @@
   "artrabbit:radio-malaya-abridged-conversations-about-art": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:refrain-reframe-baba-house-displaced": {
+   "checked": "2026-12-21T23:21:54+08:00"
+  },
   "artrabbit:rewind-france-singapore-a-reel-connection": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
@@ -133,6 +145,13 @@
   },
   "artrabbit:sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:silence-ground-by-sanitas-pradittasnee": {
+   "checked": "2026-12-21T23:21:54+08:00",
+   "image": "https://www.nationalgallery.sg/content/dam/whats-on/exhibitions/silence-ground-by-sanitas-pradittasnee/SILENCE-Ground-by-Sanitas-Pradittasnee-web-placeholder.jpg.thumb.800.480.png",
+   "name": "National Gallery Singapore",
+   "summary": "Inspired by Southeast Asia’s history, < SILENCE > GROUND offers a sanctuary for slowing down and contemplating existence and nothingness.",
+   "url": "https://www.nationalgallery.sg/sg/en/exhibitions/Silence-Ground-by-Sanitas-Pradittasnee.html"
   },
   "artrabbit:silence-has-too-much-to-say": {
    "checked": "2026-12-21T05:39:34+08:00"
@@ -143,6 +162,13 @@
    "name": "National Gallery Singapore",
    "summary": "SINGAPORAMA is a site-specific and multimodal installation by Thai artist, Navin Rawanchaikul and Navin Production, presenting a panorama of diverse peoples and stories in Singapore.",
    "url": "https://www.nationalgallery.sg/sg/en/exhibitions/Singaporama-by-Navin-Rawanchaikul.html"
+  },
+  "artrabbit:singapore-stories-pathways-and-detours-in-art": {
+   "checked": "2026-12-21T23:21:54+08:00",
+   "image": "https://www.nationalgallery.sg/content/dam/media-releases/singapore-stories-pathways-and-detours-in-art/singapore-stories-og.webp.thumb.800.480.png",
+   "name": "National Gallery Singapore",
+   "summary": "Get a first look at Singapore Stories: ​Pathways and Detours in Art​ , National Gallery Singapore’s new long-term exhibition",
+   "url": "https://www.nationalgallery.sg/sg/en/about/media-centre/singapore-stories--pathways-and-detours-in-art--national-gallery.html"
   },
   "artrabbit:soft-power-clouds-durians-flowers-nail-salons-and-peranakan-tiles": {
    "checked": "2026-12-21T02:33:06+08:00"
@@ -158,6 +184,9 @@
   },
   "artrabbit:terrains-a-solo-exhibition-by-yong-wee-loon": {
    "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:the-albatross-file-singapores-independence-declassified": {
+   "checked": "2026-12-21T23:21:54+08:00"
   },
   "artrabbit:tunas-rindu": {
    "checked": "2026-12-21T05:39:34+08:00"
@@ -306,7 +335,9 @@
    "page": "https://sagg.info/venue/462"
   },
   "Artspace @ Helutrans": {
-   "page": "https://sagg.info/venue/424"
+   "checked": "2026-12-21T23:21:54+08:00",
+   "page": "https://sagg.info/venue/424",
+   "site": "https://www.helutrans.com"
   },
   "Asia Art Collective (Art Gallery & Consultancy)": {
    "page": "https://sagg.info/venue/256"

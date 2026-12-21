@@ -2,6 +2,7 @@
  "updated": "2026-12-21",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
+  "afa:hearing-2026": "1662776",
   "afa:let-me-hear-it-barefoot-2021": "893845",
   "afa:permata-di-perlimbahan-jewel-in-the-slum-1952": "561483",
   "afa:raja-bersiong-fanged-king-1963": "249101",
@@ -2157,7 +2158,8 @@
    "runtime": 120,
    "imdb": 7.0,
    "letterboxd": 3.5,
-   "letterboxd_url": "https://letterboxd.com/film/another-day-2026/"
+   "letterboxd_url": "https://letterboxd.com/film/another-day-2026/",
+   "overview": "Over an eight-year journey in Paris, a struggling young actress turns to alcohol to cope with her anxieties, spiraling into self-destruction before finding a path toward recovery through a new romance and her ailing sister."
   },
   "1509659": {
    "title": "Badak",
@@ -2441,6 +2443,16 @@
    "letterboxd": 2.8,
    "letterboxd_url": "https://letterboxd.com/film/nayyi-navelli/"
   },
+  "1662776": {
+   "title": "Hearing",
+   "year": 2026,
+   "imdb_id": "tt38857159",
+   "runtime": 128,
+   "overview": "Ninh lives with his mother and misses his ex-wife Ngoc and their young children. In his work as a mechanic who installs decibel meters in public spaces and homes, Ninh observes the silence that haunts relationships. Wishing for his parents, who live apart and do not speak to each other, to reconcile, his fear of losing connection to his loved ones forces Ninh to face life’s unpredictable rhythms.",
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1679026": {
    "title": "Itam: A Sun Bear Story",
    "year": 2026,
@@ -2551,6 +2563,10 @@
   "2026 2027 and team concert tour mark on you": {
    "tmdb": null,
    "checked": "2026-12-17"
+  },
+  "4 short films by le bao q and a session": {
+   "tmdb": null,
+   "checked": "2026-12-21"
   },
   "9 temples to heaven": {
    "tmdb": 1046304,
@@ -3007,6 +3023,10 @@
   "gunmaaster g9": {
    "tmdb": 1510775,
    "checked": "2026-11-24"
+  },
+  "hearing q and a session": {
+   "tmdb": 1662776,
+   "checked": "2026-12-21"
   },
   "heart of the beast": {
    "tmdb": 1263337,

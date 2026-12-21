@@ -1,8 +1,8 @@
 {
  "sources": {
   "afa": {
-   "consecutive_failures": 3,
-   "last_error": "the site showed a bot check (captcha) instead of its listings"
+   "consecutive_failures": 0,
+   "last_error": null
   },
   "filmhouse": {
    "consecutive_failures": 0,
@@ -13,8 +13,8 @@
    "last_error": null
   },
   "objectifs": {
-   "consecutive_failures": 3,
-   "last_error": "the site didn't answer",
+   "consecutive_failures": 0,
+   "last_error": null,
    "started": true
   },
   "sfs": {
@@ -27,6 +27,45 @@
   }
  },
  "items": [
+  {
+   "source": "afa",
+   "id": "4-short-films-by-le-bao",
+   "title": "4 Short Films by Lê Bảo + Q&A Session",
+   "url": "https://asianfilmarchive.org/event-calendar/4-short-films-by-le-bao/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/4-Shorts-by-Le-Bao_Web.jpg",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Le bao"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-21T23:21:19+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "afa",
+   "id": "hearing-2026",
+   "title": "Hearing (Thính Giác, 2026) + Q&A session",
+   "url": "https://asianfilmarchive.org/event-calendar/hearing-2026-2/",
+   "type": "film",
+   "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/Hearing-still-2.jpg",
+   "release_date": null,
+   "tags": [
+    "Screening",
+    "Hearing",
+    "Le bao"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-21T23:21:19+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": "skip"
+  },
   {
    "source": "shaw",
    "id": "1778",
@@ -1102,7 +1141,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-11-30T04:31:36+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": null
   },
