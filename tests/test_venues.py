@@ -107,6 +107,11 @@ def test_venue_names_match_by_their_own_words():
     assert venues.match_venue("Singapore Art Museum (SAM)", names) == "Singapore Art Museum (SAM)"
     assert venues.match_venue("CDL Green Gallery", names) is None  # only "gallery" in common
     assert venues.match_venue("", names) is None
+    # A name of only generic words matches the one name that has them all; "SG" is "Singapore".
+    more = names + ["The Arts House at the Old Parliament", "Sundaram Tagore Gallery Singapore", "Art Space Asia"]
+    assert venues.match_venue("The Arts House", more) == "The Arts House at the Old Parliament"
+    assert venues.match_venue("Sundaram Tagore Gallery SG", more) == "Sundaram Tagore Gallery Singapore"
+    assert venues.match_venue("Art Gallery", more) is None and venues.match_venue("The Gallery", more) is None
 
 
 def test_pages_found_by_the_titles_words():
@@ -134,6 +139,25 @@ def test_a_page_counts_only_if_it_is_the_shows():
     assert venues.read_page(SHOW_PAGE, url, other, set()) is None  # another show's page
     generic = {"Lost & Found: Sea Chanty Project is the first pillar of Lost & Found, a curatorial project by the Singapore Art Museum."}
     assert venues.read_page(SHOW_PAGE, url, sea, generic)["summary"] is None  # the site's description for every page
+
+
+# Shaped like artshousegroup.sg/verse-2027 (2026-12-21): the preview is another page's.
+LEFTOVER_PREVIEW = """<html><head><title>VERSE 2027</title><meta property="og:title" content="GAC Artventure">
+<meta name="description" content="Arts House Group (AHG) is a not-for-profit organisation committed to enriching lives through the arts.">
+</head><body><img src="/images/tah-microsite-logo.png"><img src="/images/events/2027/verse/verse-desktop.png">
+<img src="/images/events/2027/verse/Portals-of-Patterns.png"><h1>Programmes</h1>
+<p>Join us 15 Jan 2027 – 30 Jan 2027 VERSE 2027 transforms The Arts House at the Old Parliament into a vibrant
+literary playground where Singapore literature comes alive beyond the page.</p>
+<p>The Portal of Patterns first came to life during the Light to Night Festival 2018, with 63 local volunteer crocheters.</p>
+</body></html>"""
+
+
+def test_a_preview_left_over_from_another_page_is_not_used():
+    verse = show("artrabbit:verse-2027", "Verse 2027", "The Arts House", opens="2027-01-15", closes="2027-01-30")
+    url = "https://artshousegroup.sg/verse-2027"
+    got = venues.read_page(LEFTOVER_PREVIEW, url, verse, set(), link="VERSE 2027")
+    assert got["image"] == "https://artshousegroup.sg/images/events/2027/verse/verse-desktop.png"  # named after the show
+    assert got["summary"].startswith("Join us 15 Jan 2027 – 30 Jan 2027 VERSE 2027 transforms")  # not the group's blurb
 
 
 def test_lookups_find_store_and_publish(tmp_path):

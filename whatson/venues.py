@@ -61,6 +61,8 @@ SITES = {
 # Words that say what a place is, not which: "CDL Green Gallery" is not "Gallery.sg".
 GENERIC = {"gallery", "galleries", "art", "arts", "museum", "space", "centre", "center", "house", "studio",
            "the", "at", "of", "and", "for", "on", "singapore", "sg", "contemporary", "fine", "projects"}
+CONNECTIVES = {"the", "at", "of", "and", "for", "on"}
+PLACE = {"singapore", "sg"}  # "Sundaram Tagore Gallery SG" is sagg's "Sundaram Tagore Gallery Singapore"
 # Title words too common to find a page by.
 LITTLE = {"the", "a", "an", "of", "and", "at", "in", "by", "for", "to", "on", "with", "from", "singapore",
           "exhibition", "solo", "group", "show", "art", "new", "works"}
@@ -120,14 +122,25 @@ def parse_venue(page: str) -> str | None:
     return re.sub(r"^http://", "https://", site)  # the cloud sessions' proxy only passes https
 
 
+def in_order(name: str) -> list[str]:
+    return [w for w in film_key(name.replace("(", " ").replace(")", " ")).split() if w not in CONNECTIVES | PLACE]
+
+
 def match_venue(place: str, names: list[str]) -> str | None:
     """The directory's name for a place: one's words inside the other's, sharing a word that says
     which place it is; the closest by those words if several ("NUS Museum" is "NUS Museum, NUS
     Centre For the Arts (CFA)", not "NUS - Lee Kong Chian Natural History Museum")."""
-    own = words(place, set())
+    own = words(place, PLACE)
+    if own and not own - GENERIC:
+        # A name of only such words ("The Arts House"): the one directory name that starts with
+        # them ("The Arts House at the Old Parliament", not "Baroque House Art Gallery" for "Art
+        # Gallery"), if there's just one, and never a bare "Gallery".
+        start = in_order(place)
+        hits = [name for name in names if in_order(name)[:len(start)] == start]
+        return hits[0] if len(start) >= 2 and len(hits) == 1 else None
     best, score = None, 0.0
     for name in names:
-        theirs = words(name, set())
+        theirs = words(name, PLACE)
         if not own or not theirs or not (own <= theirs or theirs <= own):
             continue
         mine, its = own - GENERIC, theirs - GENERIC
@@ -186,17 +199,35 @@ def read_page(page: str, url: str, show: dict, generic: set[str], link: str | No
     soup = BeautifulSoup(page, "lxml")
     heading = " ".join(filter(None, [meta(soup, "og:title"), soup.title.get_text(" ") if soup.title else None,
                                      soup.h1.get_text(" ") if soup.h1 else None, link]))
-    want, got = words(show["title"], LITTLE), words(heading, set())
-    if not want or len(want & got) < (len(want) if len(want) <= 2 else -(-3 * len(want) // 4)):
+    want = words(show["title"], LITTLE)
+    if not names(want, words(heading, set())):
         return None
     said = " ".join([soup.get_text(" "), url] + [m.get("content", "") for m in soup.select("meta[content]")])
     if not years(show) & set(re.findall(r"\b(20\d\d)\b", said)):
         return None
-    image = meta(soup, "og:image", "og:image:url", "twitter:image")
-    summary = meta(soup, "og:description", "description", "twitter:description")
+    # The page's link preview, unless its preview title names something else: then the preview is
+    # left over from another page (artshousegroup.sg/verse-2027 says "GAC Artventure" and the group's blurb).
+    own = meta(soup, "og:title")
+    trusted = not own or names(want, words(own, set()))
+    image = trusted and meta(soup, "og:image", "og:image:url", "twitter:image")
+    summary = trusted and meta(soup, "og:description", "description", "twitter:description")
     if summary and (summary in generic or len(summary) < 40):
         summary = None
+    # Else a picture whose file is named after the show ("verse-desktop.png"), and the first
+    # paragraph that names it.
+    named = {w for w in want if not w.isdigit()}
+    if not image and named:
+        image = next((img["src"] for img in soup.find_all("img", src=True)
+                      if named <= set(path_words(img["src"].rsplit("/", 1)[-1]))), None)
+    if not summary and named:
+        summary = next((text for p in soup.find_all("p") if len(text := " ".join(p.get_text(" ").split())) >= 80
+                        and named <= words(text, set())), None)
     return {"url": url, "image": urljoin(url, image) if image else None, "summary": shorten(summary) if summary else None}
+
+
+def names(want: set[str], got: set[str]) -> bool:
+    """Whether `got` has (nearly) all of a title's words: all of one or two, three in four of more."""
+    return bool(want) and len(want & got) >= (len(want) if len(want) <= 2 else -(-3 * len(want) // 4))
 
 
 def shorten(text: str, limit: int = SUMMARY) -> str:
@@ -277,7 +308,9 @@ class Finder:
         robots.parse(lines)
         maps = list(dict.fromkeys(urljoin(root, m) for m in re.findall(r"(?im)^\s*sitemap:\s*(\S+)", "\n".join(lines))))
         maps = maps or [root + "/sitemap.xml"]
-        prefix = urlparse(base).path.rstrip("/")
+        # Pages under the venue's own address (nus.edu.sg/museum), not under where it redirects:
+        # theartshouse.sg goes to artshousegroup.sg/tah, but its shows are at artshousegroup.sg/<show>.
+        prefix = urlparse(url).path.rstrip("/")
         urls, read = [], 0
         while maps and read < SITEMAP_FILES:
             m = maps.pop(0)
