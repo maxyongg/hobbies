@@ -9,6 +9,8 @@ from urllib.parse import unquote, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
+from ..http import Blocked, unreachable
+
 log = logging.getLogger(__name__)
 
 # Stand-in images sites show while loading or when a poster is missing.
@@ -116,13 +118,18 @@ def last_segment(url: str) -> str:
 
 def get_pages(http, urls: list[str]) -> list[tuple[str, str]]:
     """Fetch listing pages, tolerating some failing; raise only if all of them do."""
-    pages, errors = [], []
+    pages, errors, failures = [], [], []
     for url in urls:
         try:
             pages.append((url, http.get_text(url)))
+        except Blocked:
+            raise  # the other pages are behind the same bot check
         except Exception as e:  # noqa: BLE001
             log.info("%s failed: %s", url, e)
             errors.append(f"{url}: {e}")
+            failures.append(e)
     if not pages:
+        if all(unreachable(e) for e in failures):
+            raise failures[-1]  # the site didn't answer: say so, not that the scraper broke
         raise RuntimeError("; ".join(errors))
     return pages

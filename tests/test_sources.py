@@ -1,10 +1,15 @@
 from datetime import date, datetime, timezone
 
-from whatson.sources import afa, filmhouse
+import pytest
+import requests
+
+from conftest import FakeResponse
+from whatson.http import Blocked, Http, bot_check
+from whatson.sources import SourceError, afa, filmhouse
 from whatson.sources.afa import AsianFilmArchive, film_id
 from whatson.sources.filmhouse import Filmhouse
 from whatson.sources.gv import GoldenVillage
-from whatson.sources.html import harvest_links
+from whatson.sources.html import get_pages, harvest_links
 from whatson.sources.sfs import items_from_events
 from whatson.sources.shaw import Shaw, movie_id
 
@@ -62,6 +67,47 @@ def test_afa_falls_back_to_listing_pages(http):
       <a href="/about/">About</a>"""
     items = AsianFilmArchive().fetch(http)
     assert [(i.id, i.title, i.poster) for i in items] == [("hush-2016", "Hush", f"{base}/p.jpg")]
+
+
+# SiteGround's stand-in page, shaped like the one AFA served GitHub's servers on 2026-12-20.
+SG_CAPTCHA = ('<html><head><link rel="icon" href="data:;"><meta http-equiv="refresh" '
+              'content="0;/.well-known/sgcaptcha/?r=%2Fwp-json%2Fwp%2Fv2%2Fmep_events"></head></html>')
+
+
+def test_afa_stops_at_a_bot_check_instead_of_trying_its_other_pages(http):
+    base = "https://asianfilmarchive.org"
+    http.routes[f"{base}/wp-json/wp/v2/mep_events"] = FakeResponse(SG_CAPTCHA, url=f"{base}/wp-json/wp/v2/mep_events")
+    http.routes[f"{base}/whatson/"] = '<a href="/event-calendar/hush-2016/">Hush</a>'
+    with pytest.raises(SourceError) as e:
+        AsianFilmArchive().fetch(http)
+    assert e.value.kind == "blocked" and "bot check (SiteGround)" in str(e.value)
+    assert http.gets == [f"{base}/wp-json/wp/v2/mep_events"]  # the listing pages weren't asked
+
+
+def test_listing_pages_that_dont_answer_are_unreachable_not_broken(http):
+    def down(params):
+        raise requests.ConnectTimeout("timed out")
+
+    urls = ["https://a.example/1", "https://a.example/2"]
+    http.routes.update({u: down for u in urls})
+    with pytest.raises(requests.ConnectTimeout):
+        get_pages(http, urls)
+    http.routes[urls[1]] = "<p>fine</p>"
+    assert get_pages(http, urls) == [(urls[1], "<p>fine</p>")]
+
+
+def test_bot_checks_are_recognised():
+    class R:
+        def __init__(self, text="", url="https://x.example/", headers=None):
+            self.text, self.url, self.headers = text, url, headers or {}
+
+    assert bot_check(R(SG_CAPTCHA)) == "SiteGround"
+    assert bot_check(R(url="https://x.example/.well-known/sgcaptcha/?r=%2F")) == "SiteGround"
+    assert bot_check(R("<script src='/_Incapsula_Resource?x=1'></script>")) == "Incapsula"
+    assert bot_check(R(headers={"cf-mitigated": "challenge"})) == "Cloudflare"
+    assert bot_check(R("<html><body>Films</body></html>")) is None
+    with pytest.raises(Blocked):
+        Http.json(R(SG_CAPTCHA))
 
 
 def test_filmhouse_reads_film_cards_and_tags_coming_soon(http):

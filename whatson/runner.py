@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import showtimes as times
+from .http import Blocked, unreachable
 from .models import Item, now_sgt
 from .notify import Notifier, Sale
 from .sources import Source, SourceError
@@ -16,6 +17,21 @@ from .sources import Source, SourceError
 log = logging.getLogger(__name__)
 
 BROKEN_AFTER = 2  # consecutive failed/empty fetches before alerting that a source broke
+
+# What a failed check says in data/status.json (the app and site show it under the cinema) and in
+# the warning push. A bot check or a site that doesn't answer isn't a broken scraper: say which.
+SAYS = {
+    "blocked": "the site showed a bot check (captcha) instead of its listings",
+    "unreachable": "the site didn't answer",
+}
+WARNINGS = {
+    "blocked": ("cinema: the {name} site is blocking the check",
+                "It showed a bot check (captcha) instead of its listings on {n} runs in a row. "
+                "Its last listings stay up meanwhile."),
+    "unreachable": ("cinema: the {name} site isn't answering",
+                    "No answer on {n} runs in a row. Its last listings stay up meanwhile."),
+    "broken": ("cinema: {name} scraper may be broken", "{error} on {n} runs in a row."),
+}
 
 
 def site_url() -> str:
@@ -42,14 +58,18 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
 
     for src in sources:
         health = store.health(src.key)
+        kind = "broken"
         try:
             items = dedupe(src.fetch(http))
             error = None if items or getattr(src, "may_be_empty", False) else "returned 0 items"
-        except SourceError as e:
-            items, error = [], str(e)
         except Exception as e:  # noqa: BLE001 - one broken source must not stop the others
-            log.exception("%s failed", src.key)
-            items, error = [], f"{type(e).__name__}: {e}"
+            kind = failure_kind(e)
+            detail = str(e) if isinstance(e, SourceError) else f"{type(e).__name__}: {e}"
+            if kind == "broken" and not isinstance(e, SourceError):
+                log.exception("%s failed", src.key)
+            elif kind != "broken":
+                log.warning("%s: %s", src.key, detail)
+            items, error = [], SAYS.get(kind, detail)
         status["sources"][src.key] = {"name": src.name, "url": src.url, "alerts": src.alerts,
                                       "ok": not error, "count": len(items), "error": error}
         if found := times.collect(items, now):
@@ -63,8 +83,9 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
             health["last_error"] = error
             log.warning("%s: %s (failure %d)", src.key, error, health["consecutive_failures"])
             if health["consecutive_failures"] == BROKEN_AFTER and not dry_run:
-                notifier.problem(f"cinema: {src.name} scraper may be broken",
-                                 f"{error} on {BROKEN_AFTER} runs in a row.", run_url())
+                title, message = WARNINGS[kind]
+                notifier.problem(title.format(name=src.name),
+                                 message.format(error=error, n=BROKEN_AFTER), run_url())
             continue
 
         if health["consecutive_failures"]:
@@ -149,6 +170,15 @@ def when(item: Item, sessions: list[dict] | None) -> str:
             return ""
         return f"Opens {d:%a} {d.day} {d:%b}"
     return ""
+
+
+def failure_kind(e: Exception) -> str:
+    """"blocked" (a bot check), "unreachable" (no answer) or "broken" (anything else)."""
+    if isinstance(e, Blocked):
+        return "blocked"
+    if unreachable(e):
+        return "unreachable"
+    return getattr(e, "kind", "broken") if isinstance(e, SourceError) else "broken"
 
 
 def dedupe(items: list[Item]) -> list[Item]:
