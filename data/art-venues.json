@@ -1,14 +1,26 @@
 {
  "directory_checked": "2026-12-21T02:33:06+08:00",
  "shows": {
+  "artrabbit:alex-katz-springtime": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
   "artrabbit:an-chen-tunnels-and-candles": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
   "artrabbit:art-sg-2027": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:art-takes-2027": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
   "artrabbit:artscience-encounters-sounding-lines-by-stijn-demeulenaere": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:asean-unite-at-uob-plaza": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:byor-where-play-takes-shape": {
+   "checked": "2026-12-21T05:39:34+08:00"
   },
   "artrabbit:ceramics-from-the-alice-peter-tan-collection": {
    "checked": "2026-12-21T02:33:06+08:00"
@@ -16,11 +28,20 @@
   "artrabbit:david-attenboroughs-first-life": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:desire-lines-2026": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
   "artrabbit:fistful-of-colours-moments-of-chinese-cosmopolitanism": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
   "artrabbit:funtastical-world-of-fungi": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:huang-zhanwen-solo-exhibition-no-superhero": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:light-to-night-singapore-2027-pop-power-play": {
+   "checked": "2026-12-21T05:39:34+08:00"
   },
   "artrabbit:lost-found-sea-chanty-project": {
    "checked": "2026-12-21T02:33:06+08:00",
@@ -28,6 +49,12 @@
    "name": "Singapore Art Museum (SAM)",
    "summary": "Lost & Found: Sea Chanty Project is the first pillar of Lost & Found, a multi-phased curatorial project by the Singapore Art Museum",
    "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Lost-found-sea-chanty-project"
+  },
+  "artrabbit:maxx-forxxx-by-kelly-jin-mei": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:nava": {
+   "checked": "2026-12-21T05:39:34+08:00"
   },
   "artrabbit:preproom-the-hull-and-the-rig": {
    "checked": "2026-12-21T02:33:06+08:00"
@@ -38,11 +65,29 @@
   "artrabbit:rewind-france-singapore-a-reel-connection": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:rollie-pollie-art-park": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
   "artrabbit:sea-focus-2027-explores-the-theme-better-worlds-for-its-ninth-edition": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:silence-has-too-much-to-say": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
   "artrabbit:soft-power-clouds-durians-flowers-nail-salons-and-peranakan-tiles": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:teamlab-future-world": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:terence-tan-solo-exhibition-vulnerable": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:terrains-a-solo-exhibition-by-yong-wee-loon": {
+   "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:tunas-rindu": {
+   "checked": "2026-12-21T05:39:34+08:00"
   },
   "artrabbit:verse-2027": {
    "checked": "2026-12-21T02:33:06+08:00"
@@ -203,7 +248,9 @@
    "page": "https://sagg.info/venue/528"
   },
   "Baroque House Art Gallery": {
-   "page": "https://sagg.info/venue/558"
+   "checked": "2026-12-21T05:39:34+08:00",
+   "page": "https://sagg.info/venue/558",
+   "site": "https://baroquehaus.com"
   },
   "Basheer Graphic Books": {
    "page": "https://sagg.info/venue/69"
@@ -407,7 +454,9 @@
    "page": "https://sagg.info/venue/268"
   },
   "Gillman Barracks": {
-   "page": "https://sagg.info/venue/252"
+   "checked": "2026-12-21T05:39:34+08:00",
+   "page": "https://sagg.info/venue/252",
+   "site": null
   },
   "Glasgow School of Art": {
    "page": "https://sagg.info/venue/327"
@@ -482,7 +531,9 @@
    "page": "https://sagg.info/venue/545"
   },
   "INSTINC": {
-   "page": "https://sagg.info/venue/18"
+   "checked": "2026-12-21T05:39:34+08:00",
+   "page": "https://sagg.info/venue/18",
+   "site": "https://www.instinc.com"
   },
   "ION Art Gallery": {
    "page": "https://sagg.info/venue/219"
@@ -515,7 +566,9 @@
    "page": "https://sagg.info/venue/341"
   },
   "JW Projects": {
-   "page": "https://sagg.info/venue/535"
+   "checked": "2026-12-21T05:39:34+08:00",
+   "page": "https://sagg.info/venue/535",
+   "site": "https://jwprojects.art"
   },
   "Jalan Besar Salon": {
    "page": "https://sagg.info/venue/491"
@@ -587,7 +640,9 @@
    "page": "https://sagg.info/venue/158"
   },
   "Malay Heritage Centre": {
-   "page": "https://sagg.info/venue/122"
+   "checked": "2026-12-21T05:39:34+08:00",
+   "page": "https://sagg.info/venue/122",
+   "site": "https://www.malayheritage.org.sg"
   },
   "Marina Bay": {
    "page": "https://sagg.info/venue/210"
@@ -1118,7 +1173,10 @@
    "page": "https://sagg.info/venue/175"
   },
   "UOB": {
-   "page": "https://sagg.info/venue/328"
+   "checked": "2026-12-21T05:39:34+08:00",
+   "failed": "2026-12-21T05:39:34+08:00",
+   "page": "https://sagg.info/venue/328",
+   "site": "https://www.uobpoy.com/"
   },
   "UltraSuperNew": {
    "page": "https://sagg.info/venue/455"

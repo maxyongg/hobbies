@@ -1,9 +1,22 @@
+# Staged copy of .github/workflows/ci.yml. Claude can't write workflows, so Max pastes this over
+# that file on github.com. What changes: the run against the real sites (job `live`) used to run on
+# every push to a branch or tag, and on 2026-12-20 that was about ten runs in five hours, four of them in one
+# minute; from 18:12 UTC the Asian Film Archive showed GitHub's servers a captcha and Objectifs
+# stopped answering them. Now it runs only when a push changes the scrapers (whatson/,
+# scripts/probe.py, requirements.txt), never for tags, and on demand (Actions → ci → Run workflow,
+# which can also run probes by name).
 name: ci
 
 on:
   push:
+    branches: ["**"] # not tags: a release tag changes no scraper
   pull_request:
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "Probes to run after the dry run (scripts/probe.py names, e.g. 'afa showtimes'; empty: none)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -20,10 +33,33 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q
 
+  # Did this push change the scrapers? Only then is a run against the sites worth their time.
+  scrapers:
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="$BEFORE"
+          git cat-file -e "$base^{commit}" 2>/dev/null || base=$(git merge-base origin/main HEAD)
+          if git diff --name-only "$base" HEAD | grep -qE '^(whatson/|scripts/probe\.py$|requirements\.txt$)'; then
+            echo changed=true >> "$GITHUB_OUTPUT"
+          else
+            echo changed=false >> "$GITHUB_OUTPUT"
+          fi
+
   # Read-only run against the real sites, so scraper changes can be checked from the
   # job log (Claude cloud sessions can't reach the cinema sites). Not a gate: sites go down.
   live:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref != 'refs/heads/main')
+    needs: scrapers
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.scrapers.outputs.changed == 'true')
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 15
@@ -40,5 +76,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       - name: Probe (what each site exposes)
-        if: ${{ !cancelled() }}
-        run: python scripts/probe.py
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.probe != '' }}
+        env:
+          PROBE: ${{ inputs.probe }}
+        run: python scripts/probe.py $PROBE
