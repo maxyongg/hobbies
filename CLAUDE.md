@@ -89,7 +89,7 @@ Behaviour: "new" = `(source, id)` never seen, unless the same cinema lists that 
 
 ## Next steps
 
-1. **Max to paste `ios/ci/update.yml`** over `.github/workflows/update.yml` (staged 2026-12-21): keeps Chromium between runs instead of downloading it every time, drops the deleted `widget/` from the push trigger, fixes a comment. Nothing changes for him.
+1. **Max to paste `ios/ci/update.yml`** over `.github/workflows/update.yml` (staged 2026-12-21 on branch `claude/peaceful-bohr-khmsqb`): keeps Chromium between runs instead of downloading it every time, drops the deleted `widget/` from the push trigger, fixes a comment. Nothing changes for him. His first paste (2026-12-21) copied `main`'s old copy, since the new one was only on the branch: point him at the branch's file, or at `main`'s once the branch is merged.
 2. **The art beta's verdict.** Ask Max how 2.0 feels: too clunky → roll back (Releases). Also ask about the Films | Art switch, the landscape cards and the closing reminders. Aim: settled before Singapore Art Week (18–31 Jan 2027). Then phase 3 (the web app) from `docs/v2-plan.md`; games later. Offered: Max asks ArtRabbit for permission to show its pictures.
 3. **Retire ntfy** once the app's new-film pushes have proved reliable: Max deletes `NTFY_TOPIC` (and the unused `APNS_*` secrets). Tickets-on-sale pushes end with it (Decision 2). Then `notify.Multi` and the ntfy code can go.
 4. **Testers outside Max's team** need an external TestFlight group (Beta App Review on its first build); Max has the guides (2026-12-20). Offered, not built: an `ios.yml` step that adds each upload to the external group, and a privacy-policy page on the site if review asks for one.
