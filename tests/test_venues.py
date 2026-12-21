@@ -61,10 +61,11 @@ SITEMAP = """<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas
 <url><loc>https://elsewhere.example/learning-gallery</loc></url>
 </urlset>"""
 SHOW_PAGE = """<html><head><title>Lost &amp; Found: Sea Chanty Project | SAM</title>
+<meta property="og:title" content="Lost &amp; Found: Sea Chanty Project | Singapore Art Museum">
 <meta property="og:image" content="/-/media/SAM/WebSCP640x531.jpg">
 <meta property="og:description" content="Lost &amp; Found: Sea Chanty Project is the first pillar of Lost &amp; Found, a curatorial project by the Singapore Art Museum.">
 </head><body>15 Jun – 31 Dec 2026</body></html>"""
-CONTEST_PAGE = """<html><head><title>Present Tense | SAM</title>
+CONTEST_PAGE = """<html><head><title>Present Tense | SAM</title><meta property="og:title" content="Present Tense">
 <meta property="og:image" content="/-/media/SAM/LRD.jpg"><meta property="og:description" content="Illustrate your vision and stand a chance to win a gift voucher!">
 </head><body>Little Red Dot 2024</body></html>"""
 
@@ -158,6 +159,17 @@ def test_a_preview_left_over_from_another_page_is_not_used():
     got = venues.read_page(LEFTOVER_PREVIEW, url, verse, set(), link="VERSE 2027")
     assert got["image"] == "https://artshousegroup.sg/images/events/2027/verse/verse-desktop.png"  # named after the show
     assert got["summary"].startswith("Join us 15 Jan 2027 – 30 Jan 2027 VERSE 2027 transforms")  # not the group's blurb
+
+
+def test_a_page_without_a_preview_title_gives_its_text_not_the_sites_blurb():
+    # Shaped like sundaramtagore.com/exhibitions/what-lingers (2026-12-21).
+    page = """<html><head><title>What Lingers | Sundaram Tagore Gallery</title>
+    <meta name="description" content="Established in 2000 in New York, Sundaram Tagore Gallery represents established and emerging artists.">
+    </head><body><h1>What Lingers</h1><p>12 December 2026 – 31 January 2027</p>
+    <p>What Lingers brings together four artists who work with memory, residue and the traces that objects leave behind.</p></body></html>"""
+    lingers = show("artrabbit:what-lingers", "What Lingers", "Sundaram Tagore Gallery SG", opens="2026-12-12", closes="2027-01-31")
+    got = venues.read_page(page, "https://www.sundaramtagore.com/exhibitions/what-lingers", lingers, set())
+    assert got["summary"].startswith("What Lingers brings together") and got["image"] is None
 
 
 def test_lookups_find_store_and_publish(tmp_path):
@@ -260,8 +272,8 @@ def test_sites_without_a_sitemap_are_read_by_their_links():
         home: f'<a href="{listing}">Exhibitions</a><a href="{me}">ACM &amp; Me</a><a href="https://elsewhere.example/x">x</a>',
         listing: f'<a href="{sounds}"><h3>Elegant Sounds: Music, Craft, and the Literati</h3></a>',
         "https://www.acm.nhb.gov.sg/robots.txt": "User-agent: *\nDisallow:\n",
-        me: '<title>ACM &amp; Me</title><meta property="og:description" content="A gallery for families to explore Asian cultures together, open until 2027.">',
-        sounds: '<title>Elegant Sounds | ACM</title><meta property="og:image" content="/sounds.jpg">From 2026 to 2030',
+        me: '<title>ACM &amp; Me</title><meta property="og:title" content="ACM &amp; Me"><meta property="og:description" content="A gallery for families to explore Asian cultures together, open until 2027.">',
+        sounds: '<title>Elegant Sounds | ACM</title><meta property="og:title" content="Elegant Sounds: Music, Craft, and the Literati"><meta property="og:image" content="/sounds.jpg">From 2026 to 2030',
         "https://www.acm.nhb.gov.sg/sounds.jpg": Response("https://www.acm.nhb.gov.sg/sounds.jpg", b"\x89PNG", ctype="image/png"),
     })
     data = {}

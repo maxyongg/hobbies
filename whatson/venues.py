@@ -205,10 +205,11 @@ def read_page(page: str, url: str, show: dict, generic: set[str], link: str | No
     said = " ".join([soup.get_text(" "), url] + [m.get("content", "") for m in soup.select("meta[content]")])
     if not years(show) & set(re.findall(r"\b(20\d\d)\b", said)):
         return None
-    # The page's link preview, unless its preview title names something else: then the preview is
-    # left over from another page (artshousegroup.sg/verse-2027 says "GAC Artventure" and the group's blurb).
+    # The page's link preview, if its preview title names the show. Without one, or naming something
+    # else, the preview is the site's or another page's: artshousegroup.sg/verse-2027 says "GAC
+    # Artventure" and the group's blurb; sundaramtagore.com's show pages have the gallery's blurb.
     own = meta(soup, "og:title")
-    trusted = not own or names(want, words(own, set()))
+    trusted = bool(own) and names(want, words(own, set()))
     image = trusted and meta(soup, "og:image", "og:image:url", "twitter:image")
     summary = trusted and meta(soup, "og:description", "description", "twitter:description")
     if summary and (summary in generic or len(summary) < 40):
