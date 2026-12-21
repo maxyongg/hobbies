@@ -1,6 +1,16 @@
 {
  "directory_checked": "2026-12-21T02:33:06+08:00",
  "shows": {
+  "artrabbit:a-taste-of-home-digital-canvas-of-yesteryears-exhibition": {
+   "checked": "2026-12-21T13:43:11+08:00"
+  },
+  "artrabbit:acm-me": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://www.acm.nhb.gov.sg/api/media/ced8894c-1010-436b-906e-47364406deb2/CuriosityCnr_023.jpg",
+   "name": "Asian Civilisations Museum",
+   "summary": "Play, create, and celebrate what makes us unique!",
+   "url": "https://www.acm.nhb.gov.sg:443/whats-on/exhibitions/acm-and-me"
+  },
   "artrabbit:alex-katz-springtime": {
    "checked": "2026-12-21T05:39:34+08:00"
   },
@@ -18,6 +28,13 @@
   },
   "artrabbit:asean-unite-at-uob-plaza": {
    "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:between-the-lines-2026": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://edge.sitecorecloud.io/theesplanad5789-esplanade9e9b-prod2dbd-27bc/media/project/esplanade/images/whats-on/festival-and-series/2027/visual-arts/between-the-lines-01.jpg?h=1080&iar=0&w=1920",
+   "name": "Esplanade - Theatres on the Bay",
+   "summary": "Simple geometric structures become complex, shifting visual experiences in Fanbo Meng’s abstract works, made through traditional painting and digital fabrication.",
+   "url": "https://www.esplanade.com/whats-on/festivals-and-series/visual-arts/2027/between-the-lines"
   },
   "artrabbit:byor-where-play-takes-shape": {
    "checked": "2026-12-21T05:39:34+08:00"
@@ -37,11 +54,34 @@
   "artrabbit:funtastical-world-of-fungi": {
    "checked": "2026-12-21T02:33:06+08:00"
   },
+  "artrabbit:hope-as-a-chain-of-submission": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "name": "Kim Association",
+   "summary": "Hope as a Chain of Submission considers myth not as something inherited intact from the past, but as something continually manufactured in the present.",
+   "url": "https://kimassociation.org/2026/12/17/michael-ho-hope-as-a-chain-of-submission/"
+  },
   "artrabbit:huang-zhanwen-solo-exhibition-no-superhero": {
    "checked": "2026-12-21T05:39:34+08:00"
   },
+  "artrabbit:justin-loke-the-classification-of-bodies": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://static-assets.artlogic.net/w_1200,h_630,c_fill,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0486/usr/images/exhibitions/main_image_override/109/justin-loke-bed-1_-with-notes-from-opium-and-empire-2026-ink-on-250-gsm-100-cotton-acid-free-paper-43-56-cm-17-22-1_8-inches.jpeg",
+   "name": "Yeo Workshop",
+   "summary": "Yeo Workshop is pleased to present The Classification of Bodies , curated by iola Lenzi , a major solo exhibition by Singaporean artist Justin Loke and his first with the gallery. The exhibition unfolds through a series of seductive provocations: audiences are invited to recline upon an exquisitely gilded teakwood...",
+   "url": "https://www.yeoworkshop.com/exhibitions/109-justin-loke-the-classification-of-bodies-curated-by-iola-lenzi/overview/"
+  },
+  "artrabbit:learning-gallery-singapore-art-museum": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://www.singaporeartmuseum.sg/-/media/SAM/Images/Learning-Gallery/Exhibition/WebLG2640x531.jpg",
+   "name": "Singapore Art Museum (SAM)",
+   "summary": "Spark Curiosity. Rekindle Wonder. Explore contemporary art with the uninhibited spirit of a child and rediscover the joy of learning.",
+   "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Learning-Gallery"
+  },
   "artrabbit:light-to-night-singapore-2027-pop-power-play": {
    "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:lines-of-inquiry-a-university-collection-of-vietnamese-art": {
+   "checked": "2026-12-21T13:43:11+08:00"
   },
   "artrabbit:lost-found-sea-chanty-project": {
    "checked": "2026-12-21T02:33:06+08:00",
@@ -50,14 +90,37 @@
    "summary": "Lost & Found: Sea Chanty Project is the first pillar of Lost & Found, a multi-phased curatorial project by the Singapore Art Museum",
    "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Lost-found-sea-chanty-project"
   },
+  "artrabbit:marie-paccou-animated-garden-of-ombrellotropes": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://edge.sitecorecloud.io/theesplanad5789-esplanade9e9b-prod2dbd-27bc/media/project/esplanade/images/whats-on/festival-and-series/2027/visual-arts/animated-garden-of-ombrellotropes-01.jpg?h=1080&iar=0&w=1920",
+   "name": "Esplanade - Theatres on the Bay",
+   "summary": "Animated Garden of Ombrellotropes transforms hand-painted parasols inspired by Singapore’s flora into portable cinemas through circular animation.",
+   "url": "https://www.esplanade.com/whats-on/festivals-and-series/visual-arts/2027/marie-paccou-animated-garden-of-ombrellotropes"
+  },
   "artrabbit:maxx-forxxx-by-kelly-jin-mei": {
    "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:monsterfish-freshwater-behemoths-giants-and-titans": {
+   "checked": "2026-12-21T13:43:11+08:00"
+  },
+  "artrabbit:more-than-human-2026": {
+   "checked": "2026-12-21T13:43:11+08:00"
   },
   "artrabbit:nava": {
    "checked": "2026-12-21T05:39:34+08:00"
   },
+  "artrabbit:p-for-propositions": {
+   "checked": "2026-12-21T13:43:11+08:00"
+  },
   "artrabbit:preproom-the-hull-and-the-rig": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:present-tense-singapore": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://www.singaporeartmuseum.sg/-/media/SAM/Images/Little-Red-Dot/2026/WebPresentTense640x531.jpeg",
+   "name": "Singapore Art Museum (SAM)",
+   "summary": "Launching on 21 January 2027, the takeover will transform SIP at SAM with Tororo.aoi’s A Tidal Almanac. Visitors can also look forward to a special Present Tense merchandise collection developed in collaboration with all four illustrators, featuring their respective works.",
+   "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Present-Tense"
   },
   "artrabbit:radio-malaya-abridged-conversations-about-art": {
    "checked": "2026-12-21T02:33:06+08:00"
@@ -74,8 +137,18 @@
   "artrabbit:silence-has-too-much-to-say": {
    "checked": "2026-12-21T05:39:34+08:00"
   },
+  "artrabbit:singaporama-by-navin-rawanchaikul": {
+   "checked": "2026-12-21T13:43:11+08:00",
+   "image": "https://www.nationalgallery.sg/content/dam/whats-on/exhibitions/singaporama-by-naveen-rawanchaikul-/outbound-singaporama-desktop.png.thumb.800.480.png",
+   "name": "National Gallery Singapore",
+   "summary": "SINGAPORAMA is a site-specific and multimodal installation by Thai artist, Navin Rawanchaikul and Navin Production, presenting a panorama of diverse peoples and stories in Singapore.",
+   "url": "https://www.nationalgallery.sg/sg/en/exhibitions/Singaporama-by-Navin-Rawanchaikul.html"
+  },
   "artrabbit:soft-power-clouds-durians-flowers-nail-salons-and-peranakan-tiles": {
    "checked": "2026-12-21T02:33:06+08:00"
+  },
+  "artrabbit:taman心窗": {
+   "checked": "2026-12-21T13:43:11+08:00"
   },
   "artrabbit:teamlab-future-world": {
    "checked": "2026-12-21T05:39:34+08:00"
@@ -88,6 +161,9 @@
   },
   "artrabbit:tunas-rindu": {
    "checked": "2026-12-21T05:39:34+08:00"
+  },
+  "artrabbit:unfettered-brush-the-art-and-writings-of-tan-joo-jong-nus-museum": {
+   "checked": "2026-12-21T13:43:11+08:00"
   },
   "artrabbit:verse-2027": {
    "checked": "2026-12-21T02:33:06+08:00"
@@ -239,7 +315,9 @@
    "page": "https://sagg.info/venue/392"
   },
   "Asian Civilisations Museum (ACM)": {
-   "page": "https://sagg.info/venue/38"
+   "checked": "2026-12-21T13:43:11+08:00",
+   "page": "https://sagg.info/venue/38",
+   "site": "https://www.acm.org.sg"
   },
   "Association of Comic Artists (Singapore) - ACAS": {
    "page": "https://sagg.info/venue/208"
@@ -403,7 +481,9 @@
    "page": "https://sagg.info/venue/116"
   },
   "Esplanade": {
-   "page": "https://sagg.info/venue/88"
+   "checked": "2026-12-21T13:43:11+08:00",
+   "page": "https://sagg.info/venue/88",
+   "site": "https://www.esplanade.com"
   },
   "FOST Gallery": {
    "page": "https://sagg.info/venue/12"
@@ -589,7 +669,9 @@
    "page": "https://sagg.info/venue/214"
   },
   "Kim Association": {
-   "page": "https://sagg.info/venue/563"
+   "checked": "2026-12-21T13:43:11+08:00",
+   "page": "https://sagg.info/venue/563",
+   "site": "https://kimassociation.org"
   },
   "Kumari Nahappan": {
    "page": "https://sagg.info/venue/146"
@@ -711,13 +793,17 @@
    "page": "https://sagg.info/venue/16"
   },
   "NUS - Lee Kong Chian Natural History Museum": {
-   "page": "https://sagg.info/venue/386"
+   "checked": "2026-12-21T13:43:11+08:00",
+   "failed": "2026-12-21T13:43:11+08:00",
+   "page": "https://sagg.info/venue/386",
+   "site": "https://lkcnhm.nus.edu.sg"
   },
   "NUS Baba House": {
    "page": "https://sagg.info/venue/157"
   },
   "NUS Museum, NUS Centre For the Arts (CFA)": {
    "checked": "2026-12-21T02:33:06+08:00",
+   "failed": "2026-12-21T13:43:11+08:00",
    "page": "https://sagg.info/venue/37",
    "site": "https://museum.nus.edu.sg"
   },
@@ -734,7 +820,9 @@
    "page": "https://sagg.info/venue/263"
   },
   "National Gallery Singapore": {
-   "page": "https://sagg.info/venue/151"
+   "checked": "2026-12-21T13:43:11+08:00",
+   "page": "https://sagg.info/venue/151",
+   "site": "https://www.nationalgallery.sg"
   },
   "National Heritage Board (NHB)": {
    "page": "https://sagg.info/venue/184"
@@ -1224,7 +1312,9 @@
    "page": "https://sagg.info/venue/50"
   },
   "Yeo Workshop": {
-   "page": "https://sagg.info/venue/254"
+   "checked": "2026-12-21T13:43:11+08:00",
+   "page": "https://sagg.info/venue/254",
+   "site": "https://www.yeoworkshop.com"
   },
   "Zion Fine Arts": {
    "page": "https://sagg.info/venue/490"
