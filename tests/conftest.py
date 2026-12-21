@@ -6,6 +6,8 @@ import json
 
 import pytest
 
+from whatson.http import Http
+
 
 class FakeResponse:
     def __init__(self, body, status=200, url=None):
@@ -44,11 +46,13 @@ class FakeHttp:
 
     def get_text(self, url, **kw):
         r = self.get(url)
+        Http.check(r)
         r.raise_for_status()
         return r.text
 
     def get_json(self, url, **kw):
         r = self.get(url)
+        Http.check(r)
         r.raise_for_status()
         return r.json()
 

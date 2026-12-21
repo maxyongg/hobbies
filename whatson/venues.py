@@ -35,7 +35,7 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from .http import USER_AGENT
+from .http import USER_AGENT, Http
 from .titles import film_key
 
 log = logging.getLogger(__name__)
@@ -219,6 +219,7 @@ class Finder:
 
     def get(self, url: str):
         r = self.http.get(url, timeout=TIMEOUT)
+        Http.check(r)  # a bot check (NUS Museum's Incapsula): say so, and leave the site for a week
         r.raise_for_status()
         return r
 

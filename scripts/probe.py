@@ -347,5 +347,7 @@ if __name__ == "__main__":
     if not wanted:
         # CI runs this with no arguments. While debugging a source on a branch, default `wanted` to its probe.
         print("usage: probe.py " + " | ".join(names) + "  (set a default list here while debugging)")
+    if unknown := [n for n in wanted if n not in names]:
+        sys.exit("unknown probe: " + ", ".join(unknown) + " (one of: " + ", ".join(names) + ")")
     for name in wanted:
         globals()[name]()

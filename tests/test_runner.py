@@ -1,6 +1,9 @@
 import json
 from datetime import datetime
 
+import pytest
+import requests
+
 from whatson import runner
 from whatson.models import Item, screening
 from whatson.notify import Ntfy, Notifier
@@ -83,6 +86,23 @@ def test_broken_source_alerts_once_after_threshold(tmp_path, http):
     assert statuses[2]["sources"]["fh"]["error"] == "returned 0 items"
     store = Store(tmp_path / "items.json")
     assert store.sources["fh"] == {"consecutive_failures": 0, "last_error": None}
+
+
+@pytest.mark.parametrize("failure, says, title", [
+    (SourceError("from_rest: asianfilmarchive.org answered with a bot check (SiteGround)", kind="blocked"),
+     "the site showed a bot check (captcha) instead of its listings", "cinema: the Fh site is blocking the check"),
+    (requests.ConnectTimeout("Connection to fh.example timed out"),
+     "the site didn't answer", "cinema: the Fh site isn't answering"),
+    (SourceError("from_api: 0 items"), "from_api: 0 items", "cinema: Fh scraper may be broken"),
+])
+def test_warnings_say_whether_the_site_blocked_or_didnt_answer_or_the_scraper_broke(tmp_path, http, failure, says, title):
+    src = FakeSource("fh", [["a"], failure, failure])
+    ntfy = Ntfy(http, "t")
+    statuses = [run_once(tmp_path, src, ntfy, http)[1] for _ in range(3)]
+    assert statuses[2]["sources"]["fh"]["error"] == says  # the app and site show this under the cinema
+    [warning] = [p[1]["json"] for p in http.posts if p[1]["json"]["tags"] == ["warning"]]
+    assert warning["title"] == title and "2 runs in a row" in warning["message"]
+    assert Store(tmp_path / "items.json").items[("fh", "a")].listed  # its last listings stay up
 
 
 def test_failing_source_does_not_seed_or_block_others(tmp_path, http):
