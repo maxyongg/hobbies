@@ -8,10 +8,68 @@
   "sagg": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_new": "2026-12-21T23:21:54+08:00"
+   "last_new": "2026-12-22T08:36:40+08:00"
   }
  },
  "items": [
+  {
+   "source": "sagg",
+   "id": "1-x-1-x-1-the-foster-emporium",
+   "title": "1 x 1 x 1 | The Foster Emporium",
+   "url": "https://sagg.info/event/1-x-1-x-1-the-foster-emporium/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2026/12/fost1.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "now",
+   "on_sale": null,
+   "first_seen": "2026-12-22T08:36:40+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2026-11-21",
+   "closes": "2026-12-30",
+   "venue": null,
+   "organiser": "FOST Gallery",
+   "address": "FOST Gallery, 1 Lock Road, #01-02, Gillman Barracks, Singapore 108932",
+   "hours": null,
+   "opening": null,
+   "summary": "Artists: Jason Lim | Shane Ng | Ong Si Hui | Jodi Tan | Wyn-Lyn Tan | Ian Woo",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/12/fost1-224x300.jpg",
+   "kind": "gallery",
+   "details": true
+  },
+  {
+   "source": "sagg",
+   "id": "berenika-drazewska",
+   "title": "Berenika Drazewska",
+   "url": "https://sagg.info/event/berenika-drazewska/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2026/12/berenika.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "now",
+   "on_sale": null,
+   "first_seen": "2026-12-22T08:36:40+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2026-10-02",
+   "closes": "2027-01-08",
+   "venue": null,
+   "organiser": "Fiidaa Art",
+   "address": "Overlap @ The Working Capitol, 1 Keong Saik Road⁠, Singapore",
+   "hours": null,
+   "opening": null,
+   "summary": "Berenika Drazewska brings her watercolour practice to The Working Capitol this October with a new solo exhibition.⁠",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/12/berenika-300x298.jpg",
+   "kind": "gallery",
+   "details": true
+  },
   {
    "source": "sagg",
    "id": "christmas-collection",
