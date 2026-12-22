@@ -28,6 +28,61 @@
  },
  "items": [
   {
+   "source": "gv",
+   "id": "8497",
+   "title": "King",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/8497",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img8497.jpg",
+   "release_date": null,
+   "tags": [
+    "Hindi",
+    "NC16"
+   ],
+   "showing": "now",
+   "on_sale": true,
+   "first_seen": "2026-12-22T22:00:22+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "sfs",
+   "id": "6b29dea3847d7bbd19bd4cae",
+   "title": "The Kid from the Big Apple",
+   "url": "https://events.singaporefilmsociety.com/films/6b29dea3847d7bbd19bd4cae",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/affc91de6b9536bf019b9bced4752179.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-22T22:00:22+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "sfs",
+   "id": "6b2a457e1fdbb5330d90eca9",
+   "title": "Swallowtail Butterfly",
+   "url": "https://events.singaporefilmsociety.com/films/6b2a457e1fdbb5330d90eca9",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/b4c36c65d1c79aa4d87c448ab010d6a5.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-22T22:00:22+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
    "source": "afa",
    "id": "4-short-films-by-le-bao",
    "title": "4 Short Films by Lê Bảo + Q&A Session",
@@ -570,7 +625,7 @@
     "English",
     "PG"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-11T23:06:53+08:00",
    "listed": true,
@@ -589,7 +644,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-11T06:44:01+08:00",
    "listed": true,
@@ -608,7 +663,7 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-11T06:44:01+08:00",
    "listed": true,
@@ -1011,7 +1066,7 @@
     "Japanese",
     "Advisory"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-30T16:22:50+08:00",
    "listed": true,
@@ -1396,7 +1451,7 @@
     "Japanese",
     "General"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T05:42:27+08:00",
    "listed": true,
@@ -1791,7 +1846,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T04:38:09+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -3170,7 +3225,7 @@
     "Korean",
     "General"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-03T22:15:30+08:00",
    "listed": true,
@@ -3909,12 +3964,12 @@
     "English",
     "PG13"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
    "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",

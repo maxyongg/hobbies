@@ -194,6 +194,7 @@
   "gv:8494": "1510775",
   "gv:8495": "1475768",
   "gv:8496": "1489396",
+  "gv:8497": "1145110",
   "sfs:6a3b67dd0b8768e9faee26f9": "1254808",
   "sfs:6a4cab8ec8cc1458a4729d29": "1432596",
   "sfs:6a5042c675bd49357a05f4c2": "1679026",
@@ -237,6 +238,8 @@
   "sfs:6b0e2cc31cdd8b116551eb99": "575089",
   "sfs:6b1febe28512314d53250a4e": "1088548",
   "sfs:6b21f172007344e44c9955b5": "535",
+  "sfs:6b29dea3847d7bbd19bd4cae": "401798",
+  "sfs:6b2a457e1fdbb5330d90eca9": "8426",
   "shaw:1062": "1084728",
   "shaw:1347": "1425859",
   "shaw:1363": "1117898",
@@ -560,6 +563,16 @@
    "imdb": 7.0,
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/the-towering-inferno/"
+  },
+  "8426": {
+   "title": "Swallowtail Butterfly",
+   "year": 1996,
+   "imdb_id": "tt0117797",
+   "runtime": 148,
+   "overview": "The struggles of a group of outcasts living in \"Yentown\", in an alternate-future Japan.",
+   "imdb": 7.5,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "9297": {
    "title": "Monster House",
@@ -910,6 +923,16 @@
    "imdb": 7.4,
    "letterboxd": 4.2,
    "letterboxd_url": "https://letterboxd.com/film/moonlight-2016/"
+  },
+  "401798": {
+   "title": "The Kid from the Big Apple",
+   "year": 2016,
+   "imdb_id": "tt4253116",
+   "runtime": 120,
+   "overview": "Sarah, raised in New York, visits Malaysia for the first time and learns why her grandfather, Gen, and mother, Sophia, have not seen each other since she was born, and why they care so much about their cultural traditions.",
+   "imdb": 7.1,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "426902": {
    "title": "The Songs We Sang",
@@ -1335,6 +1358,16 @@
    "letterboxd_url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/",
    "runtime": 108,
    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever."
+  },
+  "1145110": {
+   "title": "King",
+   "year": 2026,
+   "imdb_id": "tt28228084",
+   "runtime": 197,
+   "overview": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "1147572": {
    "title": "Narnia: The Magician's Nephew",
@@ -3104,6 +3137,10 @@
    "tmdb": 1517333,
    "checked": "2026-12-03"
   },
+  "king": {
+   "tmdb": 1145110,
+   "checked": "2026-12-22"
+  },
   "king of hawkers": {
    "tmdb": 1248437,
    "checked": "2026-11-10"
@@ -3480,6 +3517,10 @@
    "tmdb": 286237,
    "checked": "2026-10-30"
   },
+  "swallowtail butterfly": {
+   "tmdb": 8426,
+   "checked": "2026-12-22"
+  },
   "takluk 2 op daulat": {
    "tmdb": 1316347,
    "checked": "2026-11-18"
@@ -3575,6 +3616,10 @@
   "the invite": {
    "tmdb": 950028,
    "checked": "2026-10-30"
+  },
+  "the kid from the big apple": {
+   "tmdb": 401798,
+   "checked": "2026-12-22"
   },
   "the land of sometimes": {
    "tmdb": 467914,

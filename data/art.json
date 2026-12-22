@@ -8,10 +8,39 @@
   "sagg": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_new": "2026-12-22T08:36:40+08:00"
+   "last_new": "2026-12-22T22:00:58+08:00"
   }
  },
  "items": [
+  {
+   "source": "sagg",
+   "id": "tumbuh-beras",
+   "title": "Tumbuh Beras by Khairulddin Wahab and Secret Rice Society",
+   "url": "https://sagg.info/event/tumbuh-beras/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2026/12/tumbuh-beras.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "now",
+   "on_sale": null,
+   "first_seen": "2026-12-22T22:00:58+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2026-11-21",
+   "closes": "2026-12-26",
+   "venue": null,
+   "organiser": "I_S_L_A_N_D_S",
+   "address": "I_S_L_A_N_D_S, Excelsior Shopping Centre, B1-07B, Singapore 179805",
+   "hours": "10am - 10pm",
+   "opening": null,
+   "summary": "The two practices meet in an exchange of sorts; Secret Rice Society brings its observations of rice growing and local weather records, while Khairulddin responds with month-by-month paintings on handmade paper, using natural dyes to reflect the colours and nuances of changing conditions. Part record and part response, with just a little room for serendipity.",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/12/tumbuh-beras-239x300.jpg",
+   "kind": "gallery",
+   "details": true
+  },
   {
    "source": "sagg",
    "id": "1-x-1-x-1-the-foster-emporium",
