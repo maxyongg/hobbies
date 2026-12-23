@@ -8,10 +8,39 @@
   "sagg": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_new": "2026-12-23T07:07:16+08:00"
+   "last_new": "2026-12-23T21:49:33+08:00"
   }
  },
  "items": [
+  {
+   "source": "sagg",
+   "id": "pop-up-in-the-museum-the-peoples-tokusatsu",
+   "title": "Pop-Up In The Museum: The People’s Tokusatsu",
+   "url": "https://sagg.info/event/pop-up-in-the-museum-the-peoples-tokusatsu/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2025/01/mint1-1.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "now",
+   "on_sale": null,
+   "first_seen": "2026-12-23T21:49:33+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2026-10-27",
+   "closes": "2027-01-31",
+   "venue": null,
+   "organiser": "MINT Museum of Toys",
+   "address": null,
+   "hours": null,
+   "opening": null,
+   "summary": "This time, the community becomes part of the exhibition, with selected fan-owned toys and original custom creations displayed alongside MINT’s vintage exhibits. Venue: MINT Museum of Toys, 26 Seah Street, Singapore 188382",
+   "thumb": "https://sagg.info/wp-content/uploads/2025/01/mint1-1-226x300.jpg",
+   "kind": "gallery",
+   "details": true
+  },
   {
    "source": "sagg",
    "id": "hope-as-a-chain-of-submission",
