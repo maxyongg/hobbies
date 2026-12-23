@@ -865,7 +865,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-04T15:56:10+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1327,7 +1327,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T16:22:34+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1902,7 +1902,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T04:38:09+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -2056,7 +2056,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-18T15:28:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -3852,7 +3852,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -4437,7 +4437,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -6509,8 +6509,6 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1363-Poster-1781593990362",
    "release_date": null,
    "tags": [
-    "Now Showing",
-    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -6569,6 +6567,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -7039,9 +7038,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1869-Poster-1792987808702",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
@@ -7170,8 +7169,6 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1894-Poster-1790324051116",
    "release_date": null,
    "tags": [
-    "Now Showing",
-    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",
@@ -7378,6 +7375,7 @@
    "release_date": null,
    "tags": [
     "Now Showing",
+    "Ending Soon",
     "Top Movies"
    ],
    "showing": "now",

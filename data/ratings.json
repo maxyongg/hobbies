@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:hearing-2026": "1662776",
@@ -1178,7 +1178,7 @@
    "title": "We Are All Strangers",
    "year": 2026,
    "imdb_id": "tt13848364",
-   "imdb": 7.0,
+   "imdb": 6.9,
    "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/we-are-all-strangers/",
    "runtime": 157,
@@ -1261,7 +1261,7 @@
    "title": "Avengers: Doomsday",
    "year": 2026,
    "imdb_id": "tt21357150",
-   "imdb": 6.8,
+   "imdb": 6.7,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/avengers-doomsday/",
    "runtime": 152,
@@ -1656,7 +1656,7 @@
    "title": "The Angry Birds Movie 3",
    "year": 2026,
    "imdb_id": "tt32557122",
-   "imdb": null,
+   "imdb": 5.4,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/the-angry-birds-movie-3/",
    "runtime": 96,
@@ -3176,7 +3176,7 @@
   },
   "larc en ciel 35th lanniversary tour live viewing": {
    "tmdb": null,
-   "checked": "2026-12-17"
+   "checked": "2026-12-24"
   },
   "les miserables": {
    "tmdb": 1241803,
@@ -3280,7 +3280,7 @@
   },
   "nausicaa of the valley of the wind": {
    "tmdb": null,
-   "checked": "2026-12-17"
+   "checked": "2026-12-24"
   },
   "nayyi navelli": {
    "tmdb": 1654581,
