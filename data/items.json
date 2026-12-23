@@ -29,6 +29,24 @@
  "items": [
   {
    "source": "gv",
+   "id": "1498",
+   "title": "Artificial",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1498",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1498.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-23T14:00:10+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
    "id": "8497",
    "title": "King",
    "url": "https://www.gv.com.sg/GVMovieDetails#/movie/8497",
