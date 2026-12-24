@@ -9,8 +9,8 @@
    "last_error": null
   },
   "gv": {
-   "consecutive_failures": 1,
-   "last_error": "the site showed a bot check (captcha) instead of its listings"
+   "consecutive_failures": 0,
+   "last_error": null
   },
   "objectifs": {
    "consecutive_failures": 0,
@@ -27,6 +27,134 @@
   }
  },
  "items": [
+  {
+   "source": "gv",
+   "id": "1500",
+   "title": "Narnia: The Magician’s Nephew",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1500",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1500.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "1501",
+   "title": "How To Train Your Dragon 2",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1501",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1501.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "1502",
+   "title": "Sonic The Hedgehog 4",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/1502",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img1502.jpg",
+   "release_date": null,
+   "tags": [
+    "English"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "4530",
+   "title": "Love And War",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/4530",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img4530.jpg",
+   "release_date": null,
+   "tags": [
+    "Hindi"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "gv",
+   "id": "7542",
+   "title": "Maydayland: Encore Of Yesterday (五月天5525 大电影：昨日重现)",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7542",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7542.jpg",
+   "release_date": null,
+   "tags": [
+    "Mandarin",
+    "PG"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "7543",
+   "title": "Fans’ Screening: Expelled from Paradise: Resonance",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7543",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7543.jpg",
+   "release_date": null,
+   "tags": [
+    "Japanese",
+    "PG13"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "gv",
+   "id": "7544",
+   "title": "NCT WISH 2nd CONCERT TOUR 'INTO THE WISH : Face Our WISH' IN CINEMAS",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/7544",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img7544.jpg",
+   "release_date": null,
+   "tags": [
+    "Korean"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-24T21:53:15+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
   {
    "source": "gv",
    "id": "1498",

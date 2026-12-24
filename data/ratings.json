@@ -132,6 +132,9 @@
   "gv:1495": "1497464",
   "gv:1496": "1520592",
   "gv:1498": "1492198",
+  "gv:1500": "1147572",
+  "gv:1501": "1458319",
+  "gv:1502": "1401586",
   "gv:2475": "822653",
   "gv:2476": "1196901",
   "gv:2477": "1411529",
@@ -171,6 +174,7 @@
   "gv:4527": "1710024",
   "gv:4528": "1630206",
   "gv:4529": "1480276",
+  "gv:4530": "1721519",
   "gv:7490": "1586876",
   "gv:7491": "1586876",
   "gv:7509": "1591675",
@@ -187,6 +191,7 @@
   "gv:7537": "1170608",
   "gv:7538": "1300968",
   "gv:7540": "1553200",
+  "gv:7542": "1858633",
   "gv:8489": "1269325",
   "gv:8490": "1375156",
   "gv:8491": "1081010",
@@ -2052,6 +2057,16 @@
    "letterboxd_url": "https://letterboxd.com/film/the-further-mis-adventures-of-cliff-booth/",
    "runtime": 141
   },
+  "1458319": {
+   "title": "How to Train Your Dragon 2",
+   "year": 2027,
+   "imdb_id": "tt36416299",
+   "runtime": null,
+   "overview": "Two years after Hiccup, Toothless, Astrid, and their friends united Vikings and dragons, harmony reigns on the island of Berk. Chief Stoick the Vast is now beginning to prepare Hiccup to lead, even if Hiccup himself isn’t quite sure about that plan. He would much rather be traveling the wider world with Toothless, helping to resolve human-dragon conflicts beyond Berk, and that goal will lead him to a life-changing discovery. However, a new threat is brewing. A vengeful warlord, who harbors a simmering rage toward Hiccup’s family, is building an army powerful enough to destroy the peace that Hiccup and his friends fought to create. Now, all of Berk must bring together everything they know about dragons and justice to protect the people, and dragons, they most love.",
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1465063": {
    "title": "Forgotten Island",
    "year": 2026,
@@ -2534,6 +2549,16 @@
    "runtime": null,
    "overview": "While preparing for a revolutionary space launch, Joe, an introverted rocket mechanic, and Fran, a brilliant astro-botanist, spark an unexpected romance—only for three runaway aliens to crash-land in Joe’s home, looking for a ride back to the stars."
   },
+  "1721519": {
+   "title": "Love And War",
+   "year": null,
+   "imdb_id": "tt39151040",
+   "runtime": null,
+   "overview": null,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1731816": {
    "title": "Kudrat 1968: High Council",
    "year": 2026,
@@ -2587,6 +2612,16 @@
    "letterboxd": 3.1,
    "letterboxd_url": "https://letterboxd.com/film/detective-conan-the-counterfeit-case-of-ultra/",
    "runtime": 93
+  },
+  "1858633": {
+   "title": "MAYDAYLAND: Encore of Yesterday",
+   "year": 2026,
+   "imdb_id": null,
+   "runtime": 106,
+   "overview": null,
+   "imdb": null,
+   "letterboxd": null,
+   "letterboxd_url": null
   }
  },
  "matches": {
@@ -2978,6 +3013,10 @@
    "tmdb": null,
    "checked": "2026-11-06"
   },
+  "expelled from paradise resonance": {
+   "tmdb": null,
+   "checked": "2026-12-24"
+  },
   "family day disneys hexed": {
    "tmdb": null,
    "checked": "2026-11-28"
@@ -3098,6 +3137,10 @@
    "tmdb": 1437511,
    "checked": "2026-10-30"
   },
+  "how to train your dragon 2": {
+   "tmdb": 1458319,
+   "checked": "2026-12-24"
+  },
   "i play rocky": {
    "tmdb": 1286656,
    "checked": "2026-10-30"
@@ -3194,6 +3237,10 @@
    "tmdb": 1591675,
    "checked": "2026-10-30"
   },
+  "love and war": {
+   "tmdb": 1721519,
+   "checked": "2026-12-24"
+  },
   "love letter": {
    "tmdb": 47002,
    "checked": "2026-10-30"
@@ -3217,6 +3264,10 @@
   "mayan": {
    "tmdb": null,
    "checked": "2026-12-10"
+  },
+  "maydayland encore of yesterday": {
+   "tmdb": 1858633,
+   "checked": "2026-12-24"
   },
   "merry christmas mr lawrence": {
    "tmdb": 11948,
@@ -3285,6 +3336,10 @@
   "nayyi navelli": {
    "tmdb": 1654581,
    "checked": "2026-10-30"
+  },
+  "nct wish 2nd concert tour into the wish face our wish in cinemas": {
+   "tmdb": null,
+   "checked": "2026-12-24"
   },
   "never after dark": {
    "tmdb": 1629051,
