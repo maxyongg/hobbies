@@ -2321,7 +2321,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-17T15:55:38+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
