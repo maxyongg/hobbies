@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "items": {
   "afa:darah-ku-my-blood-1963": "249504",
   "afa:hearing-2026": "1662776",
@@ -1183,7 +1183,7 @@
    "title": "We Are All Strangers",
    "year": 2026,
    "imdb_id": "tt13848364",
-   "imdb": 7.0,
+   "imdb": 6.9,
    "letterboxd": 3.3,
    "letterboxd_url": "https://letterboxd.com/film/we-are-all-strangers/",
    "runtime": 157,
@@ -1266,7 +1266,7 @@
    "title": "Avengers: Doomsday",
    "year": 2026,
    "imdb_id": "tt21357150",
-   "imdb": 6.7,
+   "imdb": 6.6,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/avengers-doomsday/",
    "runtime": 152,
@@ -1359,7 +1359,7 @@
    "title": "The Cat in the Hat",
    "year": 2026,
    "imdb_id": "tt2321555",
-   "imdb": 6.4,
+   "imdb": 6.3,
    "letterboxd": 3.0,
    "letterboxd_url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/",
    "runtime": 108,
@@ -1371,7 +1371,7 @@
    "imdb_id": "tt28228084",
    "runtime": 197,
    "overview": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-   "imdb": null,
+   "imdb": 5.9,
    "letterboxd": null,
    "letterboxd_url": null
   },
@@ -1588,7 +1588,7 @@
    "title": "Jumanji: Open World",
    "year": 2026,
    "imdb_id": "tt26735127",
-   "imdb": 6.2,
+   "imdb": 6.3,
    "letterboxd": null,
    "letterboxd_url": "https://letterboxd.com/film/jumanji-open-world/",
    "runtime": 121,
@@ -2525,7 +2525,7 @@
    "year": 2026,
    "imdb_id": "tt10098420",
    "runtime": 129,
-   "imdb": 7.0,
+   "imdb": 6.9,
    "letterboxd": 2.9,
    "letterboxd_url": "https://letterboxd.com/film/drummer-boy/",
    "overview": "As America’s fight for independence begins, a young drummer boy, an enslaved woman, and a divided family search for freedom. Through battle and loss, music carries hope in a deeply human story of faith and forgiveness."
@@ -3683,7 +3683,7 @@
   },
   "the last sunset by dawn ng": {
    "tmdb": null,
-   "checked": "2026-12-20"
+   "checked": "2026-12-27"
   },
   "the lord of the rings the fellowship of the ring": {
    "tmdb": 120,

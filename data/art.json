@@ -316,7 +316,7 @@
    "showing": "now",
    "on_sale": null,
    "first_seen": "2026-12-22T22:00:58+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": null,
    "opens": "2026-11-21",
