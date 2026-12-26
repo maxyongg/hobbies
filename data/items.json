@@ -1,8 +1,8 @@
 {
  "sources": {
   "afa": {
-   "consecutive_failures": 0,
-   "last_error": null
+   "consecutive_failures": 1,
+   "last_error": "the site showed a bot check (captcha) instead of its listings"
   },
   "filmhouse": {
    "consecutive_failures": 0,
@@ -13,8 +13,8 @@
    "last_error": null
   },
   "objectifs": {
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "the site didn't answer",
    "started": true
   },
   "sfs": {
@@ -203,7 +203,7 @@
    "tags": [
     "SFS Somerset"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-22T22:00:22+08:00",
    "listed": true,
@@ -1653,7 +1653,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-24T17:55:12+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -2502,7 +2502,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-14T03:42:20+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
