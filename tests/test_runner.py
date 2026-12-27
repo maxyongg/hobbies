@@ -88,21 +88,46 @@ def test_broken_source_alerts_once_after_threshold(tmp_path, http):
     assert store.sources["fh"] == {"consecutive_failures": 0, "last_error": None}
 
 
-@pytest.mark.parametrize("failure, says, title", [
-    (SourceError("from_rest: asianfilmarchive.org answered with a bot check (SiteGround)", kind="blocked"),
-     "the site showed a bot check (captcha) instead of its listings", "cinema: the Fh site is blocking the check"),
-    (requests.ConnectTimeout("Connection to fh.example timed out"),
-     "the site didn't answer", "cinema: the Fh site isn't answering"),
-    (SourceError("from_api: 0 items"), "from_api: 0 items", "cinema: Fh scraper may be broken"),
+def warnings(http):
+    return [p[1]["json"] for p in http.posts if p[1]["json"]["tags"] == ["warning"]]
+
+
+BLOCKED = SourceError("from_rest: asianfilmarchive.org answered with a bot check (SiteGround)", kind="blocked")
+SILENT = requests.ConnectTimeout("Connection to fh.example timed out")
+
+
+@pytest.mark.parametrize("failure, says, title, after", [
+    (BLOCKED, "the site showed a bot check (captcha) instead of its listings",
+     "cinema: the Fh site is blocking the check", 6),
+    (SILENT, "the site didn't answer", "cinema: the Fh site isn't answering", 6),
+    (SourceError("from_api: 0 items"), "from_api: 0 items", "cinema: Fh scraper may be broken", 2),
 ])
-def test_warnings_say_whether_the_site_blocked_or_didnt_answer_or_the_scraper_broke(tmp_path, http, failure, says, title):
-    src = FakeSource("fh", [["a"], failure, failure])
+def test_warnings_say_whether_the_site_blocked_or_didnt_answer_or_the_scraper_broke(
+        tmp_path, http, failure, says, title, after):
+    src = FakeSource("fh", [["a"]] + [failure] * (after + 2))
     ntfy = Ntfy(http, "t")
-    statuses = [run_once(tmp_path, src, ntfy, http)[1] for _ in range(3)]
-    assert statuses[2]["sources"]["fh"]["error"] == says  # the app and site show this under the cinema
-    [warning] = [p[1]["json"] for p in http.posts if p[1]["json"]["tags"] == ["warning"]]
-    assert warning["title"] == title and "2 runs in a row" in warning["message"]
+    for _ in range(after):  # the good run, then one failure short of a warning
+        status = run_once(tmp_path, src, ntfy, http)[1]
+    assert status["sources"]["fh"]["error"] == says  # the app and site show this under the cinema
+    assert not warnings(http)
+    for _ in range(3):  # the warning, once
+        run_once(tmp_path, src, ntfy, http)
+    [warning] = warnings(http)
+    assert warning["title"] == title and f"{after} runs in a row" in warning["message"]
     assert Store(tmp_path / "items.json").items[("fh", "a")].listed  # its last listings stay up
+
+
+def test_scraper_that_breaks_during_a_run_of_no_answers_still_warns(tmp_path, http):
+    src = FakeSource("fh", [["a"], SILENT, SILENT, SILENT, [], ["a"], SILENT, SILENT])
+    ntfy = Ntfy(http, "t")
+    for _ in range(4):
+        run_once(tmp_path, src, ntfy, http)
+    assert not warnings(http)
+    for _ in range(4):  # empty listings: broken, not silent; then a good run starts the count again
+        run_once(tmp_path, src, ntfy, http)
+    [warning] = warnings(http)
+    assert warning["title"] == "cinema: Fh scraper may be broken" and "4 runs in a row" in warning["message"]
+    assert Store(tmp_path / "items.json").sources["fh"]["consecutive_failures"] == 2
 
 
 def test_failing_source_does_not_seed_or_block_others(tmp_path, http):
