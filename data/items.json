@@ -1,8 +1,8 @@
 {
  "sources": {
   "afa": {
-   "consecutive_failures": 1,
-   "last_error": "the site showed a bot check (captcha) instead of its listings"
+   "consecutive_failures": 0,
+   "last_error": null
   },
   "filmhouse": {
    "consecutive_failures": 0,
@@ -13,7 +13,7 @@
    "last_error": null
   },
   "objectifs": {
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "last_error": "the site didn't answer",
    "started": true
   },
@@ -27,6 +27,24 @@
   }
  },
  "items": [
+  {
+   "source": "sfs",
+   "id": "6b29e1d802f5872d35bc5716",
+   "title": "American Doctor",
+   "url": "https://events.singaporefilmsociety.com/films/6b29e1d802f5872d35bc5716",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/4338a35f61e2961df2cf1a0f118bf0fc.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Showcase #63"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-27T21:16:57+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
   {
    "source": "gv",
    "id": "1500",
@@ -1733,7 +1751,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-24T17:55:12+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -6322,7 +6340,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },

@@ -245,6 +245,7 @@
   "sfs:6b1febe28512314d53250a4e": "1088548",
   "sfs:6b21f172007344e44c9955b5": "535",
   "sfs:6b29dea3847d7bbd19bd4cae": "401798",
+  "sfs:6b29e1d802f5872d35bc5716": "1596332",
   "sfs:6b2a457e1fdbb5330d90eca9": "8426",
   "shaw:1062": "1084728",
   "shaw:1347": "1425859",
@@ -2394,6 +2395,16 @@
    "runtime": 100,
    "overview": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as jealousy transforms when Fujino realizes their shared passion for drawing."
   },
+  "1596332": {
+   "title": "American Doctor",
+   "year": 2026,
+   "imdb_id": "tt39149951",
+   "runtime": 90,
+   "overview": "United by a shared oath to save lives, three American doctors—Palestinian, Jewish, and Zoroastrian—work in a besieged hospital in Gaza in the middle of a genocide comitted by Israel, and return to the United States to fight for the patients and colleagues they left behind.",
+   "imdb": 8.2,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1598766": {
    "title": "Crayon Shinchan the Movie: Spooky! My Yokai Vacation",
    "year": 2026,
@@ -2700,6 +2711,10 @@
   "amelie": {
    "tmdb": 194,
    "checked": "2026-10-30"
+  },
+  "american doctor": {
+   "tmdb": 1596332,
+   "checked": "2026-12-27"
   },
   "amores perros": {
    "tmdb": 55,
