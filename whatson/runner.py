@@ -16,7 +16,11 @@ from .sources import Source, SourceError
 
 log = logging.getLogger(__name__)
 
-BROKEN_AFTER = 2  # consecutive failed/empty fetches before alerting that a source broke
+# Consecutive failed/empty fetches before a warning push. A few sites refuse the Amazon machines that
+# GitHub runs some checks on (Dec 2026: AFA and Objectifs, 6 of 6 such runs), so a bot check or no
+# answer only counts after about two days of runs; the app and site show it under the cinema meanwhile.
+BROKEN_AFTER = 2
+WARN_AFTER = {"blocked": 6, "unreachable": 6}
 
 # What a failed check says in data/status.json (the app and site show it under the cinema) and in
 # the warning push. A bot check or a site that doesn't answer isn't a broken scraper: say which.
@@ -30,7 +34,7 @@ WARNINGS = {
                 "Its last listings stay up meanwhile."),
     "unreachable": ("cinema: the {name} site isn't answering",
                     "No answer on {n} runs in a row. Its last listings stay up meanwhile."),
-    "broken": ("cinema: {name} scraper may be broken", "{error} on {n} runs in a row."),
+    "broken": ("cinema: {name} scraper may be broken", "{error}. No good check on {n} runs in a row."),
 }
 
 
@@ -82,16 +86,18 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
             health["consecutive_failures"] += 1
             health["last_error"] = error
             log.warning("%s: %s (failure %d)", src.key, error, health["consecutive_failures"])
-            if health["consecutive_failures"] == BROKEN_AFTER and not dry_run:
+            failures = health["consecutive_failures"]
+            if failures >= WARN_AFTER.get(kind, BROKEN_AFTER) and not health.get("warned") and not dry_run:
                 title, message = WARNINGS[kind]
-                notifier.problem(title.format(name=src.name),
-                                 message.format(error=error, n=BROKEN_AFTER), run_url())
+                notifier.problem(title.format(name=src.name), message.format(error=error, n=failures), run_url())
+                health["warned"] = True  # once per streak
             continue
 
         if health["consecutive_failures"]:
             log.info("%s recovered after %d failures", src.key, health["consecutive_failures"])
         health["consecutive_failures"] = 0
         health["last_error"] = None
+        health.pop("warned", None)
 
         # The first good run records what's listed without alerting. A source that listed nothing
         # then (may_be_empty) has started all the same: its first listing later is news.
