@@ -25,6 +25,13 @@ struct Film: Identifiable, Hashable {
         WantFilm(title: title, poster: posters.first?.absoluteString, url: items.first?.url)
     }
 
+    /// Whether Letterboxd's box has something to show: people have seen the film. Before it opens
+    /// anywhere the box is only a logo.
+    var hasRatings: Bool {
+        guard let film = rating?.film else { return false }
+        return showing == .now || film.imdb != nil || film.letterboxd != nil
+    }
+
     func items(at source: String) -> [Item] { items.filter { $0.source == source } }
 
     func nextSession(after now: String = SGT.stamp()) -> Session? { sessions.first { $0.start > now } }

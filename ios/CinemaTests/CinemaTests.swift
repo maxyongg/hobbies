@@ -97,6 +97,26 @@ final class CatalogTests: XCTestCase {
                        "https://letterboxd.com/film/avengers-doomsday/")
     }
 
+    func testLetterboxdBox() throws {
+        let films = try catalog().films
+        let matrix = try XCTUnwrap(films.first { $0.rating?.tmdbID == "603" })
+        XCTAssertTrue(matrix.hasRatings)
+        XCTAssertEqual(try XCTUnwrap(matrix.rating).letterboxdBox(light: false)?.absoluteString,
+                       "https://embed.letterboxd.com/tmdb/603/embed-histogram/?notitle=true&nobackground=true&theme=dark")
+        XCTAssertEqual(try XCTUnwrap(matrix.rating).letterboxdBox(light: true)?.query()?.hasSuffix("theme=light"), true)
+        XCTAssertNil(Rating(tmdbID: "603\"><b>", film: try XCTUnwrap(matrix.rating).film).letterboxdBox(light: true))
+
+        // Not out yet and rated by nobody: no box. Showing, it has one even before IMDb has a rating.
+        var unreleased = try XCTUnwrap(films.first { $0.rating?.tmdbID == "1003596" })
+        XCTAssertNil(unreleased.rating?.film.imdb)
+        XCTAssertTrue(unreleased.hasRatings)
+        unreleased.showing = .soon
+        XCTAssertFalse(unreleased.hasRatings)
+        unreleased.rating = nil
+        unreleased.showing = .now
+        XCTAssertFalse(unreleased.hasRatings, "no TMDb match, nothing to look up")
+    }
+
     func testReadsWhatItCached() throws {
         let folder = try tempFolder()
         try fixture("live-sample").write(to: folder.appending(path: "live.json"))
