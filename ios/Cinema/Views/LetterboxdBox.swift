@@ -67,7 +67,7 @@ private struct EmbedView: UIViewRepresentable {
             <!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
             <style>html, body { margin: 0; background: transparent } iframe { display: block; border: 0; width: 100% }</style>
             <iframe src="\(source)" height="\(Int(height))" frameborder="0" scrolling="no"></iframe>
-            """, baseURL: Catalog.site)
+            """, baseURL: API.site)
     }
 
     @MainActor
