@@ -13,8 +13,8 @@
    "last_error": null
   },
   "objectifs": {
-   "consecutive_failures": 1,
-   "last_error": "the site didn't answer",
+   "consecutive_failures": 0,
+   "last_error": null,
    "started": true
   },
   "sfs": {

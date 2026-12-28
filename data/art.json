@@ -8,10 +8,39 @@
   "sagg": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_new": "2026-12-29T00:39:47+08:00"
+   "last_new": "2026-12-29T06:29:21+08:00"
   }
  },
  "items": [
+  {
+   "source": "sagg",
+   "id": "terrains-by-yong-wee-loon",
+   "title": "TERRAINS by Yong Wee Loon",
+   "url": "https://sagg.info/event/terrains-by-yong-wee-loon/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2026/10/terrains.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "now",
+   "on_sale": null,
+   "first_seen": "2026-12-29T06:29:21+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2026-11-13",
+   "closes": "2027-01-31",
+   "venue": null,
+   "organiser": "NAFA",
+   "address": "House of Tan Yeok Nee, Heritage Gallery, 101 Penang Road, Singapore",
+   "hours": "10am - 10pm",
+   "opening": null,
+   "summary": "Built in the 1880s and restored by the Karim Family Foundation, the House of Tan Yeok Nee, a 140-year-old National Monument, serves as a living heritage space featuring an immersive Heritage Gallery, a photography exhibition, guided tours, the Jing Studio tea chamber, and the fine-dining restaurant Loca Niru.",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/10/terrains-300x199.jpg",
+   "kind": "gallery",
+   "details": true
+  },
   {
    "source": "sagg",
    "id": "a-taste-of-home-digital-canvas-of-yesteryears-exhibition",
@@ -262,7 +291,7 @@
    "alert": "quiet",
    "sale_alert": null,
    "opens": "2024-12-02",
-   "closes": "2026-12-31",
+   "closes": "2029-12-31",
    "venue": null,
    "organiser": "National Gallery Singapore",
    "address": "National Gallery Singapore",
