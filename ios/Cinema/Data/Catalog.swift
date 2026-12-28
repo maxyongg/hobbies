@@ -4,10 +4,10 @@ import Observation
 enum API {
     /// The cinema web app on GitHub Pages; the scheduled run publishes data/ there.
     static let site = URL(string: "https://maxyongg.github.io/hobbies/")!
-    static let files = ["live.json", "status.json", "showtimes.json"]
+    static let files = ["live.json", "status.json", "showtimes.json", "lido.json"]
 }
 
-/// What's showing: data/live.json, status.json and showtimes.json from the site, kept on the
+/// What's showing: data/live.json, status.json, showtimes.json and lido.json from the site, kept on the
 /// phone so the app opens instantly (and offline) with the last listings, then refreshed.
 @MainActor @Observable
 final class Catalog {
@@ -25,6 +25,11 @@ final class Catalog {
 
     private var ratings: RatingsData?
     private var showtimes: [String: [Screening]] = [:]
+    /// Lido's times by film key, for the film page only: too many a day for the cards, "Next
+    /// Screening" or Want to See notifications, so they're kept out of `Film.sessions`.
+    private var lido: [String: [Screening]] = [:]
+    /// When the scheduled run last read them.
+    private(set) var lidoChecked: Date?
     // filmKey and cleanTitle use several regular expressions: work them out once per title.
     private var keys: [String: String] = [:]
     private var cleans: [String: String] = [:]
@@ -142,6 +147,15 @@ final class Catalog {
         return unique(all.filter { $0.start > now }).sorted { $0.start != $1.start ? $0.start < $1.start : $0.source < $1.source }
     }
 
+    /// The film's times at Lido still to come, soonest first.
+    func lidoSessions(for key: String, after now: String = SGT.stamp()) -> [Session] {
+        (lido[key] ?? []).filter { $0.start > now }.map {
+            Session(start: $0.start, url: $0.url, venue: $0.venue, note: $0.note, source: "shaw",
+                    night: $0.night, title: $0.title)
+        }
+        .sorted { $0.start < $1.start }
+    }
+
     // MARK: Loading
 
     /// The listings saved on the phone at the last refresh.
@@ -164,7 +178,9 @@ final class Catalog {
         async let live = Self.download("live.json")
         async let runs = Self.download("status.json")
         async let times = Self.download("showtimes.json")
-        let results = await [live, runs, times]
+        // Missing after a run that couldn't read them: the last copy stays.
+        async let atLido = Self.download("lido.json")
+        let results = await [live, runs, times, atLido]
         var failed = false
         for (name, result) in zip(API.files, results) {
             if case .success(let data) = result, ingest(name, data) {
@@ -206,6 +222,10 @@ final class Catalog {
                 newDays = live.newDays ?? 30
             case "status.json":
                 status = try decoder.decode(RunStatus.self, from: data)
+            case "lido.json":
+                let times = try decoder.decode(Showtimes.self, from: data)
+                lido = times.items ?? [:]
+                lidoChecked = times.updated.flatMap(SGT.date(fromISO:))
             default:
                 showtimes = try decoder.decode(Showtimes.self, from: data).items ?? [:]
             }

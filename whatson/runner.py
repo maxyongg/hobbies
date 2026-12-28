@@ -53,7 +53,8 @@ def run_url() -> str | None:
 
 
 def run(sources: list[Source], store, notifier: Notifier, http, status_path: Path | None = None,
-        dry_run: bool = False, showtimes_path: Path | None = None, enrich=None) -> dict:
+        dry_run: bool = False, showtimes_path: Path | None = None, enrich=None,
+        lido_path: Path | None = None) -> dict:
     """`enrich(store)` runs after every source is merged and before alerts (ratings: runtimes)."""
     now = now_sgt()
     status = {"checked": now, "sources": {}}
@@ -127,6 +128,8 @@ def run(sources: list[Source], store, notifier: Notifier, http, status_path: Pat
             status_path.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         if showtimes_path:
             times.write(showtimes_path, showtimes)
+        if lido_path and (lido := next((s.lido for s in sources if getattr(s, "lido", None)), None)):
+            times.write(lido_path, times.upcoming(lido, now))
     return status
 
 

@@ -53,6 +53,8 @@ struct TimeChip: View {
     let session: Session
     /// The cinema or hall, when a film's times are at several.
     var caption: String?
+    /// Fills its column, in a grid of times.
+    var fills = false
 
     var body: some View {
         let time = SGT.time(session.start)
@@ -64,13 +66,15 @@ struct TimeChip: View {
                     .font(.callout.weight(.semibold))
                     .monospacedDigit()
                     .strikethrough(session.soldOut)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 if let caption, !caption.isEmpty {
                     Text(caption).font(.caption2).lineLimit(1)
                 }
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, fills ? 6 : 14)
             .padding(.vertical, 4)
-            .frame(minHeight: 44)
+            .frame(maxWidth: fills ? .infinity : nil, minHeight: 44)
             .foregroundStyle(session.soldOut ? Theme.soldOut : Theme.amberText)
             .background {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
@@ -79,7 +83,8 @@ struct TimeChip: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(session.soldOut ? "\(time), sold out" : "Book \(time)")
+        .accessibilityLabel((session.soldOut ? "\(time), sold out" : "Book \(time)")
+                            + (session.night == nil ? "" : ", after midnight"))
     }
 }
 

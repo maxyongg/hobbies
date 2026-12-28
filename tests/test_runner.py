@@ -211,6 +211,26 @@ def test_showtimes_go_to_their_own_file_not_the_store(tmp_path, http):
     assert "sessions" not in (tmp_path / "items.json").read_text(encoding="utf-8")
 
 
+def test_lido_times_go_to_a_file_of_their_own(tmp_path, http):
+    src = FakeSource("shaw", [["a"], ["a"]])
+    path = tmp_path / "lido.json"
+
+    def go(lido, dry_run=False):
+        src.lido = lido
+        store = Store(tmp_path / "items.json")
+        runner.run([FakeSource("fh", [["x"]]), src], store, Notifier(), http, dry_run=dry_run,
+                   showtimes_path=tmp_path / "showtimes.json", lido_path=path)
+
+    go(None)  # not read this run: no file, and the app keeps its last copy
+    assert not path.exists()
+    late = screening(datetime(2099, 1, 2, 0, 45), "u", "IMAX") | {"night": "2099-01-01"}
+    go({"dune": [late, screening(datetime(2099, 1, 1, 10, 0), "u"), screening(datetime(2099, 1, 1, 10, 0), "u", "IMAX")],
+        "gone": [screening(datetime(2000, 1, 1, 10, 0), "u")]})
+    assert json.loads(path.read_text(encoding="utf-8"))["items"] == {"dune": [
+        {"start": "2099-01-01T10:00", "url": "u"}, {"start": "2099-01-01T10:00", "url": "u", "venue": "IMAX"}, late]}
+    assert json.loads((tmp_path / "showtimes.json").read_text(encoding="utf-8"))["items"] == {}
+
+
 class SaleSource(FakeSource):
     """Each batch: {id: (showing, on_sale)}."""
 

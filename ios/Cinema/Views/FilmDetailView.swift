@@ -30,6 +30,7 @@ private struct FilmDetail: View {
 
     var body: some View {
         let sessions = film.sessions.filter { $0.start > SGT.stamp() }
+        let lido = catalog.lidoSessions(for: film.key)
         let tickets = personal.upcoming(for: film.key)
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -47,10 +48,12 @@ private struct FilmDetail: View {
                     if !tickets.isEmpty {
                         yourTickets(tickets).padding(.top, 30)
                     }
-                    if !sessions.isEmpty {
+                    if !lido.isEmpty {
+                        screeningsByCinema(sessions, lido).padding(.top, 30)
+                    } else if !sessions.isEmpty {
                         screenings(sessions).padding(.top, 30)
                     }
-                    whereToWatch(timed: Set(sessions.map(\.source))).padding(.top, 30)
+                    whereToWatch(timed: Set(sessions.map(\.source)), lido: !lido.isEmpty).padding(.top, 30)
                 }
                 .padding(.horizontal)
                 .padding(.top, -44)
@@ -147,15 +150,7 @@ private struct FilmDetail: View {
         let venues = unique(sessions.map { $0.venue ?? "" })
         return VStack(alignment: .leading, spacing: 12) {
             SectionTitle(cinemas.count == 1 ? catalog.name(cinemas[0]) : "Screenings")
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(days) { group in
-                        DayChip(day: group.day, selected: group.day == shown.day) { day = group.day }
-                    }
-                }
-            }
-            .scrollClipDisabled()
-            .sensoryFeedback(.selection, trigger: day)
+            dayChips(days.map(\.day), shown.day)
             FlowLayout(spacing: 8, lineSpacing: 8) {
                 ForEach(shown.entries) { session in
                     let caption = [cinemas.count > 1 ? catalog.shortName(session.source) : nil,
@@ -171,6 +166,67 @@ private struct FilmDetail: View {
         }
     }
 
+    private func dayChips(_ days: [String], _ shown: String) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(days, id: \.self) { each in
+                    DayChip(day: each, selected: each == shown) { day = each }
+                }
+            }
+        }
+        .scrollClipDisabled()
+        .sensoryFeedback(.selection, trigger: day)
+    }
+
+    /// A film at Lido, which can show it a dozen times a day: days to pick, then a card per cinema
+    /// with that day's times, Lido's by kind of hall.
+    private func screeningsByCinema(_ sessions: [Session], _ lido: [Session]) -> some View {
+        let days = unique((sessions + lido).map(\.day)).sorted()
+        let shown = days.first { $0 == day } ?? days[0]
+        let others = sessions.filter { $0.day == shown }
+        let halls = HallTimes.groups(lido.filter { $0.day == shown })
+        return VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("Screenings")
+            dayChips(days, shown)
+            ForEach(unique(others.map(\.source)), id: \.self) { source in
+                TimesCard(name: catalog.name(source), color: Cinemas.color(source)) {
+                    FlowLayout(spacing: 8, lineSpacing: 8) {
+                        ForEach(others.filter { $0.source == source }) { session in
+                            TimeChip(session: session, caption: [session.venue, session.soldOut ? nil : session.note]
+                                .compactMap { $0 }.joined(separator: " · "))
+                        }
+                    }
+                }
+            }
+            if !halls.isEmpty {
+                TimesCard(name: "Lido", note: catalog.name("shaw"), color: Cinemas.color("shaw")) {
+                    ForEach(halls) { hall in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(hall.label)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Theme.secondary)
+                                .accessibilityAddTraits(.isHeader)
+                            TimesGrid(sessions: hall.sessions)
+                        }
+                    }
+                }
+            }
+            Text(lidoFooter(soldOut: (sessions + lido).contains(where: \.soldOut)))
+                .font(.footnote)
+                .foregroundStyle(Theme.secondary)
+        }
+    }
+
+    /// Lido's times are as of the scheduled run, about twice a day, so say when that was.
+    private func lidoFooter(soldOut: Bool) -> String {
+        var parts = ["Tap a time to open the cinema's page."]
+        if soldOut { parts.append("Struck-through times are sold out.") }
+        if let checked = catalog.lidoChecked {
+            parts.append("Lido last checked: \(SGT.pastDay(SGT.day(checked))), \(SGT.time(SGT.stamp(checked))).")
+        }
+        return parts.joined(separator: " ")
+    }
+
     private func footer(_ sessions: [Session], _ venues: [String]) -> String {
         var parts: [String] = []
         if venues.count == 1, let venue = venues.first, !venue.isEmpty { parts.append("At \(venue).") }
@@ -180,7 +236,7 @@ private struct FilmDetail: View {
     }
 
     /// Each cinema listing it: opens its page there (times and seats for the chains).
-    private func whereToWatch(timed: Set<String>) -> some View {
+    private func whereToWatch(timed: Set<String>, lido: Bool) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionTitle("Where to Watch")
             ForEach(film.sources, id: \.self) { source in
@@ -193,8 +249,11 @@ private struct FilmDetail: View {
                         Circle().fill(Cinemas.color(source)).frame(width: 10, height: 10)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(catalog.name(source)).font(.body.weight(.semibold)).foregroundStyle(Theme.ink)
+                            let site = lido && source == "shaw"
+                                ? "Lido's times are above, other branches on Shaw's site"
+                                : "Times and seats on \(catalog.shortName(source))'s site"
                             let note = labels.isEmpty
-                                ? (timed.contains(source) ? nil : "Times and seats on \(catalog.shortName(source))'s site")
+                                ? (timed.contains(source) ? nil : site)
                                 : labels.joined(separator: " · ")
                             if let note {
                                 Text(note).font(.caption).foregroundStyle(Theme.secondary)
@@ -215,6 +274,51 @@ private struct FilmDetail: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Opens the film at \(catalog.name(source))")
+            }
+        }
+    }
+}
+
+/// One cinema's times on the picked day.
+private struct TimesCard<Times: View>: View {
+    let name: String
+    var note: String?
+    let color: Color
+    @ViewBuilder var times: Times
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                Circle().fill(color).frame(width: 10, height: 10)
+                Text(name)
+                    .font(.display(19, relativeTo: .title3))
+                    .foregroundStyle(Theme.ink)
+                Spacer(minLength: 8)
+                if let note {
+                    Text(note).font(.footnote).foregroundStyle(Theme.secondary)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            times
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// Times in even columns (three on a phone); one after midnight says which day that is.
+private struct TimesGrid: View {
+    let sessions: [Session]
+    @ScaledMetric(relativeTo: .callout) private var width: CGFloat = 96
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: 8)], alignment: .leading, spacing: 8) {
+            ForEach(sessions) { session in
+                TimeChip(session: session,
+                         caption: session.night == nil ? nil : Theme.dayParts(session.start).weekday.capitalized,
+                         fills: true)
             }
         }
     }
