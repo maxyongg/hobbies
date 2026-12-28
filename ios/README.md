@@ -80,7 +80,11 @@ Restore from a Backup… and pick that file. Backups also go the other way.
 - Letterboxd: since 15 Dec 2026 Letterboxd answers the scheduled run with HTTP 403 (its terms
   forbid scraping), so films matched since have no Letterboxd rating. The film page always has
   a Letterboxd button (`RatingButtons`): the rating when there is one, else ↗, opening the film
-  in the Letterboxd app or Safari.
+  in the Letterboxd app or Safari. Under it (2.0.3, `LetterboxdBox`) is Letterboxd's own ratings
+  box, its official embed (https://embed.letterboxd.com/about/embed-our-ratings/) in a web view,
+  for films that are showing or have a rating; the button then drops its number, which may be old.
+  If the box doesn't load, it goes and the number is back. Never read the rating out of the box:
+  Letterboxd's terms forbid it, so it can't feed the cards, the widget or sorting.
 - Notifications (1.3, through Firebase since 1.3.1): the scheduled run (`whatson/notify.py`
   `Fcm`) sends to Firebase Cloud Messaging topics, and every copy of the app subscribes itself
   (`Data/Push.swift`) to the ones switched on in ... → Notifications: `films` (new films, on),

@@ -116,6 +116,13 @@ struct Rating: Hashable {
     var imdbURL: URL? { film.imdbID.flatMap { URL(string: "https://www.imdb.com/title/\($0)/") } }
     /// The film's Letterboxd page (letterboxd.com/tmdb/<id>/ redirects there), rated or not.
     var letterboxdURL: URL? { URL(string: film.letterboxdURL ?? "https://letterboxd.com/tmdb/\(tmdbID)/") }
+    /// Letterboxd's own ratings box for the film (its official embed; see `LetterboxdBox`). The
+    /// parameters are lowercase: `noTitle`, as its guide spells it, is ignored.
+    func letterboxdBox(light: Bool) -> URL? {
+        guard Int(tmdbID) != nil else { return nil }
+        return URL(string: "https://embed.letterboxd.com/tmdb/\(tmdbID)/embed-histogram/"
+                   + "?notitle=true&nobackground=true&theme=\(light ? "light" : "dark")")
+    }
     /// For "Top rated": IMDb out of 10, else Letterboxd out of 5 scaled to 10; unrated last.
     var score: Double { film.imdb ?? film.letterboxd.map { $0 * 2 } ?? -1 }
 }

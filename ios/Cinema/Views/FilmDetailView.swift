@@ -25,6 +25,8 @@ private struct FilmDetail: View {
     @Environment(Router.self) private var router
     /// The day picked above the screening times.
     @State private var day: String?
+    /// Letterboxd's box didn't load: show the last rating we have instead.
+    @State private var boxFailed = false
 
     var body: some View {
         let sessions = film.sessions.filter { $0.start > SGT.stamp() }
@@ -75,10 +77,13 @@ private struct FilmDetail: View {
                 .font(.subheadline)
                 .foregroundStyle(Theme.secondary)
                 .padding(.top, 6)
-            RatingButtons(rating: film.rating).padding(.top, 12)
+            RatingButtons(rating: film.rating, showsLetterboxd: !film.hasRatings || boxFailed).padding(.top, 12)
             if !film.onSale.isEmpty {
                 OnSaleLabel(cinemas: film.sources.count > 1 ? film.onSale.map(catalog.shortName) : [])
                     .padding(.top, 10)
+            }
+            if film.hasRatings, let rating = film.rating {
+                LetterboxdBox(rating: rating, failed: $boxFailed).padding(.top, 14)
             }
         }
     }

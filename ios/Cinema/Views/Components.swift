@@ -162,6 +162,8 @@ struct NextUp: View {
 
 struct RatingButtons: View {
     let rating: Rating?
+    /// Off when Letterboxd's own box is under the buttons: its rating is live, ours may be old.
+    var showsLetterboxd = true
 
     var body: some View {
         if let rating {
@@ -169,7 +171,7 @@ struct RatingButtons: View {
                 if let value = rating.film.imdb, let url = rating.imdbURL { pill("IMDb", value, url) }
                 // Letterboxd's rating, or (since it blocked the scheduled run on 15 Dec 2026) a link
                 // to the film there: opens the Letterboxd app if it's installed, else Safari.
-                if let url = rating.letterboxdURL { pill("Letterboxd", rating.film.letterboxd, url) }
+                if let url = rating.letterboxdURL { pill("Letterboxd", showsLetterboxd ? rating.film.letterboxd : nil, url) }
             }
         }
     }
