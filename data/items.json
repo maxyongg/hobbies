@@ -13,8 +13,8 @@
    "last_error": null
   },
   "objectifs": {
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "the site didn't answer",
    "started": true
   },
   "sfs": {
@@ -634,7 +634,7 @@
   {
    "source": "afa",
    "id": "the-cockpit-2015",
-   "title": "The Cockpit (2015)",
+   "title": "The Cockpit (2015) + beatmaking workshop with mattgnaw",
    "url": "https://asianfilmarchive.org/event-calendar/the-cockpit-2015/",
    "type": "film",
    "poster": "https://asianfilmarchive.org/wp-content/uploads/2026/12/THECOCKPIT_still1.png",
@@ -2094,13 +2094,13 @@
    "title": "The Violinist: An Exclusive TEDxSingapore Community Screening + Q&A",
    "url": "https://filmhouse.sg/film/221/the-violinist-an-exclusive-tedxsingapore-community-screening-qa",
    "type": "film",
-   "poster": "https://cdn.taposapp.com/poster/600x900/LPtED4tqy1WkWqHi6VuOBkK4plkjjzFAHUt4AIWUGzE.jpg",
+   "poster": "https://cdn.taposapp.com/poster/600x900/P43E4gdg_3KeK5hF4c3Bv1Kyqnnl1b6tSRChTmWTTjM.jpg",
    "release_date": null,
    "tags": [],
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-19T15:27:50+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -3477,9 +3477,9 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2096-Poster-1793676191707",
    "release_date": null,
    "tags": [
-    "Advance Sales"
+    "Now Showing"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-03T22:15:30+08:00",
    "listed": true,

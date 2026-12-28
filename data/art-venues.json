@@ -49,19 +49,23 @@
    "checked": "2026-12-28T14:33:45+08:00"
   },
   "artrabbit:elegant-sounds-music-craft-and-the-literati": {
-   "checked": "2026-12-21T23:21:54+08:00"
+   "checked": "2026-12-29T00:39:47+08:00",
+   "image": "https://www.acm.nhb.gov.sg/api/media/1ac1ac90-faf6-46e7-a900-f975a2947bba/Guqin_thumbnail_1440x1080.jpg",
+   "name": "Asian Civilisations Museum",
+   "summary": "This exhibition explores the evolution, symbolism, and role of the qin in Chinese culture through objects dating from the Han dynasty to the 20th century. Recordings by Dr Kee Chee Koon bring the qin to life, and a video by master craftsman Ning Qunhui reveals how the unique voice of each instrument is created.",
+   "url": "https://www.acm.nhb.gov.sg:443/whats-on/exhibitions/elegant-sounds"
   },
   "artrabbit:fistful-of-colours-moments-of-chinese-cosmopolitanism": {
    "checked": "2026-12-28T06:17:20+08:00"
   },
   "artrabbit:francis-poon-solo-exhibition-some-things-dont-change": {
-   "checked": "2026-12-21T23:21:54+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:funtastical-world-of-fungi": {
    "checked": "2026-12-28T06:17:20+08:00"
   },
   "artrabbit:held-structures-by-the-pierre-lorinet-collection": {
-   "checked": "2026-12-21T23:21:54+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:hope-as-a-chain-of-submission": {
    "checked": "2026-12-21T13:43:11+08:00",
@@ -90,7 +94,7 @@
    "checked": "2026-12-28T14:33:45+08:00"
   },
   "artrabbit:lines-of-inquiry-a-university-collection-of-vietnamese-art": {
-   "checked": "2026-12-21T13:43:11+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:lost-found-sea-chanty-project": {
    "checked": "2026-12-21T02:33:06+08:00",
@@ -110,10 +114,10 @@
    "checked": "2026-12-28T14:33:45+08:00"
   },
   "artrabbit:monsterfish-freshwater-behemoths-giants-and-titans": {
-   "checked": "2026-12-21T13:43:11+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:more-than-human-2026": {
-   "checked": "2026-12-21T13:43:11+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:nava": {
    "checked": "2026-12-28T14:33:45+08:00"
@@ -135,7 +139,7 @@
    "checked": "2026-12-28T06:17:20+08:00"
   },
   "artrabbit:refrain-reframe-baba-house-displaced": {
-   "checked": "2026-12-21T23:21:54+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:rewind-france-singapore-a-reel-connection": {
    "checked": "2026-12-28T06:17:20+08:00"
@@ -186,13 +190,13 @@
    "checked": "2026-12-28T14:33:45+08:00"
   },
   "artrabbit:the-albatross-file-singapores-independence-declassified": {
-   "checked": "2026-12-21T23:21:54+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:tunas-rindu": {
    "checked": "2026-12-28T14:33:45+08:00"
   },
   "artrabbit:unfettered-brush-the-art-and-writings-of-tan-joo-jong-nus-museum": {
-   "checked": "2026-12-21T13:43:11+08:00"
+   "checked": "2026-12-29T00:39:47+08:00"
   },
   "artrabbit:verse-2027": {
    "checked": "2026-12-28T06:17:20+08:00",
@@ -832,7 +836,7 @@
   },
   "NUS - Lee Kong Chian Natural History Museum": {
    "checked": "2026-12-21T13:43:11+08:00",
-   "failed": "2026-12-21T13:43:11+08:00",
+   "failed": "2026-12-29T00:39:47+08:00",
    "page": "https://sagg.info/venue/386",
    "site": "https://lkcnhm.nus.edu.sg"
   },
@@ -841,7 +845,7 @@
   },
   "NUS Museum, NUS Centre For the Arts (CFA)": {
    "checked": "2026-12-21T02:33:06+08:00",
-   "failed": "2026-12-21T13:43:11+08:00",
+   "failed": "2026-12-29T00:39:47+08:00",
    "page": "https://sagg.info/venue/37",
    "site": "https://museum.nus.edu.sg"
   },
