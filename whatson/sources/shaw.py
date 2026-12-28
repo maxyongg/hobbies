@@ -4,18 +4,26 @@ The page loads each tab from shaw.sg/internal/get_{now_showing,advance_sale,top,
 coming_soon}_movies, but those return 404 to plain requests (verified 2026-10-29),
 so render /movie in headless Chromium (Playwright), click each tab, and read the
 /movie-details/<id> cards from the DOM (title from the card's <h3>).
+
+Lido's screening times (for the iPhone app's film page) come from the /showtimes page, a day at a
+time: see lido_times.
 """
 
 from __future__ import annotations
 
 import base64
+import logging
 import re
+from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
 from ..http import USER_AGENT
-from ..models import Item
+from ..models import SGT, Item, screening
+from ..titles import film_key
 from .base import Source, SourceError
 from .html import harvest_links, slug_id
+
+log = logging.getLogger(__name__)
 
 BASE = "https://shaw.sg"
 TABS = ["Now Showing", "Ending Soon", "Advance Sales", "Top Movies", "Coming Soon"]
@@ -24,6 +32,8 @@ MOVIE_PATH = r"^/movie-details/\d+"
 # Posters come through Shaw's gumlet image proxy, which answers 403 to pages on other sites;
 # the Azure CDN behind it serves the same image to anyone.
 GUMLET = re.compile(r"^https://[^/]+\.gumlet\.io/fetch/(https?://[^?]+)")
+LIDO = 1  # Shaw's locationId
+LIDO_DAYS = 8  # today and the week ahead
 PIXEL = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
 
 
@@ -40,8 +50,11 @@ class Shaw(Source):
     key = "shaw"
     name = "Shaw Theatres"
     url = BASE + "/movie"
+    # Lido's screenings by film key, from this run's fetch. None: not read (see lido_times).
+    lido: dict[str, list[dict]] | None = None
 
     def fetch(self, http) -> list[Item]:
+        self.lido = None
         return self.first_working(http, self.from_browser)
 
     def items_from_html(self, page_html: str, found: dict[str, Item], tag: str | None = None) -> None:
@@ -87,6 +100,8 @@ class Shaw(Source):
                         continue
                     settle(page)
                     self.items_from_html(page.content(), found, tag=tab)
+                if found:
+                    self.lido = lido_times(page, found)
             finally:
                 browser.close()
         return list(found.values())
@@ -100,3 +115,70 @@ def settle(page) -> None:
     page.wait_for_timeout(1_500)
 
 
+def lido_times(page, found: dict[str, Item]) -> dict[str, list[dict]] | None:
+    """Lido's screenings for the coming days, by film key. The /showtimes page is opened for each
+    day and the reply it loads for itself is read (~2 s a day). None if any day couldn't be read, so
+    the app keeps its last copy rather than showing a gap; the film listings don't depend on it."""
+    today = datetime.now(SGT).date()
+    films: dict[str, list[dict]] = {}
+    try:
+        for n in range(LIDO_DAYS):
+            day = today + timedelta(days=n)
+            reply = showtimes_page(page, day)
+            if not reply:
+                break  # nothing posted that far ahead
+            for key, sessions in lido_day(reply, day, found).items():
+                films.setdefault(key, []).extend(sessions)
+            page.wait_for_timeout(1_000)
+    except Exception as e:  # noqa: BLE001
+        log.warning("shaw: Lido times not read: %s: %s", type(e).__name__, str(e).splitlines()[0][:200])
+        return None
+    log.info("shaw: Lido: %d screenings of %d films over %d days", sum(map(len, films.values())), len(films), n + 1)
+    return films
+
+
+def showtimes_page(page, day: date) -> list[dict]:
+    """What /showtimes loads for a day: films, each with its screenings at every Shaw cinema."""
+    wanted = f"/internal/get_show_times?date={day}"
+    for attempt in (1, 2):
+        try:
+            with page.expect_response(lambda r: wanted in r.url, timeout=20_000) as reply:
+                page.goto(f"{BASE}/showtimes?date={day}&movie=&location=", wait_until="commit", timeout=30_000)
+            return reply.value.json()
+        except Exception:  # noqa: BLE001 - slow once in a while: one more try
+            if attempt == 2:
+                raise
+            page.wait_for_timeout(2_000)
+    return []
+
+
+def lido_day(reply: list[dict], day: date, found: dict[str, Item]) -> dict[str, list[dict]]:
+    """A day's Lido screenings by film key, each a screening() with its hall ("IMAX", "Premiere"; none
+    for the ordinary halls), linked to Shaw's page of that film's times at Lido that day. Shows after
+    midnight carry the next day's date and get `night`, the day they're listed under. A film's times
+    can be under another release id than its listing, hence film keys; `title` is kept when it says
+    which version it is ("V [CANTO]")."""
+    out: dict[str, list[dict]] = {}
+    for film in reply:
+        for s in film.get("showTimes") or []:
+            if s.get("locationId") != LIDO:
+                continue
+            listed = found.get(str(s.get("movieReleaseId")))
+            title = " ".join((listed.title if listed else film.get("primaryTitle") or "").split())
+            start = datetime.strptime(f"{s['displayDate']} {s['displayTime']}", "%Y-%m-%d %I:%M %p")
+            d = screening(start, f"{BASE}/showtimes?date={day}&movie={film['movieId']}&location={LIDO}",
+                          hall(s.get("locationVenueName") or ""), "Sold out" if s.get("seatingStatus") == "SO" else None)
+            if start.date() != day:
+                d["night"] = day.isoformat()
+            if re.search(r"[\[(]", title):
+                d["title"] = title
+            out.setdefault(film_key(title), []).append(d)
+    return out
+
+
+def hall(venue: str) -> str | None:
+    """"Lido IMAX" -> "IMAX", "Lido premiere 2" -> "Premiere", "Lido Hall 5" -> None."""
+    name = re.sub(r"^Lido\s+|\s+\d+$", "", venue.strip(), flags=re.I).strip()
+    if not name or name.lower() in ("hall", "lido"):
+        return None
+    return name[0].upper() + name[1:]

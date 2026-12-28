@@ -79,7 +79,8 @@ struct SourceStatus: Codable {
     var error: String?
 }
 
-/// data/showtimes.json: upcoming screenings at Filmhouse, AFA and SFS.
+/// data/showtimes.json: upcoming screenings at Filmhouse, AFA and SFS. data/lido.json: Lido's, by
+/// film key rather than by listing.
 struct Showtimes: Codable {
     var updated: String?
     var items: [String: [Screening]]?
@@ -91,6 +92,10 @@ struct Screening: Codable, Hashable {
     var url: String
     var venue: String?
     var note: String?
+    /// Lido, after midnight: the day it's listed under ("2026-10-30" for 12:45 AM on the 31st).
+    var night: String?
+    /// Lido: the listing's title when it names a version ("V [CANTO]").
+    var title: String?
 }
 
 /// A screening of a film, with the cinema it's at.
@@ -100,10 +105,35 @@ struct Session: Hashable, Identifiable {
     var venue: String?
     var note: String?
     var source: String
+    /// See `Screening`.
+    var night: String?
+    var title: String?
 
-    var id: String { "\(source)|\(start)|\(url)" }
-    var day: String { String(start.prefix(10)) }
+    var id: String { "\(source)|\(start)|\(venue ?? "")|\(url)" }
+    /// The day it's listed under: the night before, for a Lido show after midnight.
+    var day: String { night ?? String(start.prefix(10)) }
     var soldOut: Bool { note?.range(of: "sold out", options: .caseInsensitive) != nil }
+}
+
+/// Lido's times on a day in one kind of hall: "IMAX", "Halls", "Premiere · CANTO".
+struct HallTimes: Identifiable, Equatable {
+    let label: String
+    let sessions: [Session]
+    var id: String { label }
+
+    /// The big screens first, then the ordinary halls (no name), Premiere and the family hall.
+    private static let order = ["IMAX", "Lumiere Grand", "", "Premiere", "Dreamers"]
+
+    static func groups(_ sessions: [Session]) -> [HallTimes] {
+        let rank = { (hall: String) in order.firstIndex(of: hall) ?? order.count }
+        let label = { (s: Session) -> String in
+            let hall = s.venue ?? ""
+            return ([hall.isEmpty ? "Halls" : hall] + FilmKey.variants(s.title ?? "")).joined(separator: " · ")
+        }
+        return Dictionary(grouping: sessions, by: label)
+            .map { HallTimes(label: $0.key, sessions: $0.value.sorted { $0.start < $1.start }) }
+            .sorted { (rank($0.sessions[0].venue ?? ""), $0.label) < (rank($1.sessions[0].venue ?? ""), $1.label) }
+    }
 }
 
 /// A film's ratings, with its TMDb id (for the Letterboxd fallback link).

@@ -70,6 +70,7 @@ def run_films(args, sources, notifier, http) -> int:
     # Ratings run before alerts, so a new film's push can give its runtime.
     status = runner.run(sources, store, notifier, http, status_path=args.status, dry_run=args.dry_run,
                         showtimes_path=args.data.with_name("showtimes.json"),
+                        lido_path=args.data.with_name("lido.json"),
                         enrich=lambda s: ratings.update(s, http, args.data.with_name("ratings.json"),
                                                         dry_run=args.dry_run))
     if not args.dry_run:

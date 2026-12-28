@@ -85,6 +85,13 @@ Restore from a Backup… and pick that file. Backups also go the other way.
   for films that are showing or have a rating; the button then drops its number, which may be old.
   If the box doesn't load, it goes and the number is back. Never read the rating out of the box:
   Letterboxd's terms forbid it, so it can't feed the cards, the widget or sorting.
+- Lido's times (2.1): when a film is at Lido, the film page has a card per cinema under the day
+  chips (`screeningsByCinema`, `TimesCard`), Lido's times grouped by kind of hall (`HallTimes`).
+  They come from the site's `lido.json` (the scheduled run, about twice a day; the footnote says
+  when), kept apart from `Film.sessions` so they aren't on the cards, in Next Screening or in Want
+  to See notifications. Films not at Lido keep the simpler `screenings`. A show after midnight is
+  under the evening before, marked with its own weekday. GV has no times here: see
+  `docs/sources.md`.
 - Notifications (1.3, through Firebase since 1.3.1): the scheduled run (`whatson/notify.py`
   `Fcm`) sends to Firebase Cloud Messaging topics, and every copy of the app subscribes itself
   (`Data/Push.swift`) to the ones switched on in ... → Notifications: `films` (new films, on),

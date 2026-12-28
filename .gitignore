@@ -19,6 +19,7 @@ node_modules/
 # cinema run output that is published but not committed
 data/status.json
 data/showtimes.json
+data/lido.json
 data/live.json
 # the art beta (whatson/art.py): data/art.json is committed, this one is published
 data/art-live.json

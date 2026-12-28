@@ -68,6 +68,35 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(film.sessions.first?.source, "filmhouse")
     }
 
+    /// Lido's times (data/lido.json) are for the film page only, by night and kind of hall.
+    func testLidoTimes() throws {
+        let catalog = try catalog()
+        XCTAssertTrue(catalog.lidoSessions(for: "avengers doomsday").isEmpty)
+        let lido = """
+        {"updated": "2026-12-28T14:32:05+08:00", "items": {"avengers doomsday": [
+          {"start": "2001-01-01T10:00", "url": "https://shaw.sg/old"},
+          {"start": "2099-01-02T12:30", "url": "https://shaw.sg/a", "venue": "Premiere", "note": "Sold out"},
+          {"start": "2099-01-02T12:30", "url": "https://shaw.sg/a"},
+          {"start": "2099-01-02T20:00", "url": "https://shaw.sg/a", "title": "Avengers: Doomsday (2D | INFINITY VISION)"},
+          {"start": "2099-01-02T19:40", "url": "https://shaw.sg/a", "venue": "IMAX"},
+          {"start": "2099-01-03T00:45", "url": "https://shaw.sg/a", "venue": "IMAX", "night": "2099-01-02"},
+          {"start": "2099-01-03T10:00", "url": "https://shaw.sg/b", "venue": "Dreamers"}]}}
+        """
+        XCTAssertTrue(catalog.ingest("lido.json", Data(lido.utf8)))
+        catalog.rebuild()
+        let sessions = catalog.lidoSessions(for: "avengers doomsday")
+        XCTAssertEqual(sessions.count, 6, "past ones dropped")
+        XCTAssertEqual(Set(sessions.map(\.id)).count, 6, "two halls can start it at the same minute")
+        XCTAssertEqual(unique(sessions.map(\.day)), ["2099-01-02", "2099-01-03"])
+        let halls = HallTimes.groups(sessions.filter { $0.day == "2099-01-02" })
+        XCTAssertEqual(halls.map(\.label), ["IMAX", "Halls", "Halls · 2D | INFINITY VISION", "Premiere"])
+        XCTAssertEqual(halls[0].sessions.map(\.start), ["2099-01-02T19:40", "2099-01-03T00:45"])
+        XCTAssertTrue(halls[3].sessions[0].soldOut)
+        XCTAssertEqual(catalog.lidoChecked.map(SGT.stamp), "2026-12-28T14:32")
+        // Not on the cards, Next Screening or Want to See notifications.
+        XCTAssertEqual(catalog.byKey["avengers doomsday"]?.sessions, [])
+    }
+
     func testUnlistedFilmsAreOnlyInNew() throws {
         let catalog = try catalog()
         XCTAssertNil(catalog.byKey["dune part two"])

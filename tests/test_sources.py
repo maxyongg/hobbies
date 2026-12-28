@@ -5,13 +5,14 @@ import requests
 
 from conftest import FakeResponse
 from whatson.http import Blocked, Http, bot_check
+from whatson.models import SGT, Item
 from whatson.sources import SourceError, afa, filmhouse
 from whatson.sources.afa import AsianFilmArchive, film_id
 from whatson.sources.filmhouse import Filmhouse
 from whatson.sources.gv import GoldenVillage
 from whatson.sources.html import get_pages, harvest_links
 from whatson.sources.sfs import items_from_events
-from whatson.sources.shaw import Shaw, movie_id
+from whatson.sources.shaw import Shaw, hall, lido_day, lido_times, movie_id
 
 def test_afa_film_id_strips_repeat_suffix_but_keeps_year():
     assert film_id("hush-2016") == "hush-2016"
@@ -404,3 +405,81 @@ def test_objectifs_reads_screening_dates_from_the_post_text(http, monkeypatch):
     assert Objectifs.may_be_empty and not Objectifs.alerts
     # A date without a year takes the year of the nearest one that has it.
     assert [d.year for d, _ in dates_in("14 Jul to 11 Sep 2022\nWed 20 Jul, 7.30pm", date(2025, 9, 23))] == [2022] * 3
+
+
+def shaw_show(release, day, time, venue, location=1, status="AV"):
+    return {"movieReleaseId": release, "displayDate": day, "displayTime": time, "locationId": location,
+            "locationVenueName": venue, "seatingStatus": status}
+
+
+def test_shaw_lido_times():
+    # Field names as in the reply /showtimes loads for itself.
+    reply = [
+        {"movieId": 1231, "movieReleaseId": 1778, "primaryTitle": "Dune: Part Three", "showTimes": [
+            shaw_show(1778, "2026-12-30", "7:40 AM", "Lido IMAX"),
+            shaw_show(1778, "2026-12-30", "12:30 PM", "Lido premiere 2", status="SO"),
+            shaw_show(1778, "2026-12-30", "5:15 PM", "Lido Hall 5", status="SF"),
+            shaw_show(1778, "2026-12-31", "12:45 AM", "Lido IMAX"),
+            shaw_show(1778, "2026-12-30", "9:00 PM", "Balestier Hall 1", location=3)]},
+        {"movieId": 9, "movieReleaseId": 50, "primaryTitle": "V", "showTimes": [
+            shaw_show(50, "2026-12-30", "1:00 PM", "Lido Hall 2")]},
+        {"movieId": 10, "movieReleaseId": 51, "primaryTitle": "Elsewhere", "showTimes": [
+            shaw_show(51, "2026-12-30", "1:00 PM", "Jewel Hall 2", location=9)]},
+    ]
+    found = {"1835": Item(source="shaw", id="1835", title="Dune: Part Three", url="u"),
+             "50": Item(source="shaw", id="50", title="V  [CANTO]", url="u")}
+    url = "https://shaw.sg/showtimes?date=2026-12-30&movie=1231&location=1"
+    assert lido_day(reply, date(2026, 12, 30), found) == {
+        "dune part three": [  # listed under another release id
+            {"start": "2026-12-30T07:40", "url": url, "venue": "IMAX"},
+            {"start": "2026-12-30T12:30", "url": url, "venue": "Premiere", "note": "Sold out"},
+            {"start": "2026-12-30T17:15", "url": url},
+            {"start": "2026-12-31T00:45", "url": url, "venue": "IMAX", "night": "2026-12-30"}],
+        "v": [{"start": "2026-12-30T13:00", "url": "https://shaw.sg/showtimes?date=2026-12-30&movie=9&location=1",
+               "title": "V [CANTO]"}],
+    }
+    assert [hall(v) for v in ("Lido Hall 11", "Lido Lumiere Grand", "Lido Dreamers", "Lido premiere 1", "")] == [
+        None, "Lumiere Grand", "Dreamers", "Premiere", None]
+
+
+class ShawPage:
+    """The /showtimes page: `replies` per day opened, an exception where it doesn't load."""
+
+    def __init__(self, replies):
+        self.replies, self.opened = replies, []
+
+    def goto(self, url, **_):
+        self.opened.append(url)
+
+    def wait_for_timeout(self, ms):
+        pass
+
+    def expect_response(self, wanted, **_):
+        page = self
+
+        class Expect:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            @property
+            def value(self):
+                body = page.replies[len(set(page.opened)) - 1]
+                if isinstance(body, Exception):
+                    raise body
+                return FakeResponse(body)
+        return Expect()
+
+
+def test_shaw_lido_times_stop_at_an_empty_day_and_give_up_on_a_failed_one():
+    today = datetime.now(SGT).date().isoformat()
+    day = [{"movieId": 1, "movieReleaseId": 1, "primaryTitle": "A", "showTimes": [
+        shaw_show(1, today, "11:59 PM", "Lido Hall 1")]}]
+    page = ShawPage([day, []])
+    assert list(lido_times(page, {})) == ["a"]
+    assert len(page.opened) == 2
+    page = ShawPage([day, RuntimeError("timeout")])
+    assert lido_times(page, {}) is None
+    assert len(page.opened) == 3  # the second day tried twice
