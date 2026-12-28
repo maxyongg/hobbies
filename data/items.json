@@ -13,8 +13,8 @@
    "last_error": null
   },
   "objectifs": {
-   "consecutive_failures": 2,
-   "last_error": "the site didn't answer",
+   "consecutive_failures": 0,
+   "last_error": null,
    "started": true
   },
   "sfs": {
@@ -27,6 +27,42 @@
   }
  },
  "items": [
+  {
+   "source": "shaw",
+   "id": "2129",
+   "title": "Children Of Blood And Bone",
+   "url": "https://shaw.sg/movie-details/2129",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2119-Poster-1798430444162",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-28T14:33:12+08:00",
+   "listed": true,
+   "alert": "repeat",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "2130",
+   "title": "Twice :This Is For… You",
+   "url": "https://shaw.sg/movie-details/2130",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2130-Poster-1798431042898",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-28T14:33:12+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
   {
    "source": "sfs",
    "id": "6b29e1d802f5872d35bc5716",
@@ -299,7 +335,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-21T05:37:31+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "repeat",
    "sale_alert": "skip"
   },
@@ -792,7 +828,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-11T23:06:53+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -811,7 +847,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-11T06:44:01+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -830,7 +866,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-11T06:44:01+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -902,7 +938,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": null
   },
@@ -1195,7 +1231,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-02T10:29:36+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1233,7 +1269,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-30T16:22:50+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -1618,7 +1654,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-26T05:42:27+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -6660,7 +6696,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -7148,7 +7184,8 @@
    "release_date": null,
    "tags": [
     "Now Showing",
-    "Ending Soon"
+    "Ending Soon",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -7184,7 +7221,8 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1869-Poster-1792987808702",
    "release_date": null,
    "tags": [
-    "Now Showing"
+    "Now Showing",
+    "Top Movies"
    ],
    "showing": "now",
    "on_sale": true,
@@ -7260,14 +7298,14 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1882-Poster-1796021630901",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Advance Sales"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "shaw",
@@ -7320,7 +7358,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
