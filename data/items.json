@@ -28,6 +28,42 @@
  },
  "items": [
   {
+   "source": "shaw",
+   "id": "2129",
+   "title": "Children Of Blood And Bone",
+   "url": "https://shaw.sg/movie-details/2129",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2119-Poster-1798430444162",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-28T14:33:12+08:00",
+   "listed": true,
+   "alert": "repeat",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "2130",
+   "title": "Twice :This Is For… You",
+   "url": "https://shaw.sg/movie-details/2130",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2130-Poster-1798431042898",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-28T14:33:12+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "sfs",
    "id": "6b29e1d802f5872d35bc5716",
    "title": "American Doctor",
@@ -902,7 +938,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-09T19:22:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": null
   },
@@ -7262,14 +7298,14 @@
    "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/1882-Poster-1796021630901",
    "release_date": null,
    "tags": [
-    "Coming Soon"
+    "Advance Sales"
    ],
    "showing": "soon",
-   "on_sale": false,
+   "on_sale": true,
    "first_seen": "2026-10-29T21:51:51+08:00",
    "listed": true,
    "alert": "seed",
-   "sale_alert": null
+   "sale_alert": "sent"
   },
   {
    "source": "shaw",
