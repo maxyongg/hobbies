@@ -28,6 +28,60 @@
  },
  "items": [
   {
+   "source": "gv",
+   "id": "4531",
+   "title": "Teen Cop",
+   "url": "https://www.gv.com.sg/GVMovieDetails#/movie/4531",
+   "type": "film",
+   "poster": "https://media.gv.com.sg/imagesresize/img4531.jpg",
+   "release_date": null,
+   "tags": [
+    "Korean"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-30T03:58:00+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "2102",
+   "title": "Mum, I'm Alien Pregnant",
+   "url": "https://shaw.sg/movie-details/2102",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2102-Poster-1798535075672",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-30T03:58:00+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
+   "source": "shaw",
+   "id": "2107",
+   "title": "Tender Loving Care",
+   "url": "https://shaw.sg/movie-details/2107",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2107-Poster-1798529805781",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-30T03:58:00+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "sfs",
    "id": "6b3329227b27512924952b2a",
    "title": "The Curse",
@@ -201,7 +255,7 @@
     "Mandarin",
     "PG"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-24T21:53:15+08:00",
    "listed": true,
@@ -1156,12 +1210,12 @@
     "English",
     "PG"
    ],
-   "showing": "soon",
-   "on_sale": false,
+   "showing": "now",
+   "on_sale": true,
    "first_seen": "2026-12-03T15:20:37+08:00",
    "listed": true,
    "alert": "quiet",
-   "sale_alert": null
+   "sale_alert": "skip"
   },
   {
    "source": "gv",
@@ -3518,7 +3572,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-03T22:15:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },

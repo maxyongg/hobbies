@@ -1,17 +1,75 @@
 {
  "sources": {
   "artrabbit": {
-   "consecutive_failures": 1,
-   "last_error": "RetryError: HTTPSConnectionPool(host='www.artrabbit.com', port=443): Max retries exceeded with url: /all-shows/singapore/current (Caused by ResponseError('too many 503 error responses'))",
+   "consecutive_failures": 0,
+   "last_error": null,
    "last_new": "2026-12-24T06:57:15+08:00"
   },
   "sagg": {
    "consecutive_failures": 0,
    "last_error": null,
-   "last_new": "2026-12-29T06:29:21+08:00"
+   "last_new": "2026-12-30T03:58:54+08:00"
   }
  },
  "items": [
+  {
+   "source": "sagg",
+   "id": "ancestral-sisters",
+   "title": "Ancestral Sisters",
+   "url": "https://sagg.info/event/ancestral-sisters/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2026/12/ancestral-sisters.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "soon",
+   "on_sale": null,
+   "first_seen": "2026-12-30T03:58:54+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2027-01-13",
+   "closes": "2027-03-07",
+   "venue": null,
+   "organiser": "Objectifs",
+   "address": "Objectifs Chapel Gallery, 155 Middle Road, Singapore 188977",
+   "hours": null,
+   "opening": null,
+   "summary": "Ancestral Sisters brings together rare vernacular photography belonging to and depicting gender-diverse communities in Singapore and Penang, 1950s to 1990s, alongside documentary video works responding to these collections. These are photographs made for private purposes, shadow archives of a history left unrecorded, seldom told in their own words. Drawing on personal albums and conversation, the exhibition traces a community’s own record of itself, kept and passed down.",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/12/ancestral-sisters-300x169.jpg",
+   "kind": "gallery",
+   "details": true
+  },
+  {
+   "source": "sagg",
+   "id": "loss-indices",
+   "title": "Loss Indices",
+   "url": "https://sagg.info/event/loss-indices/",
+   "type": "exhibition",
+   "poster": "https://sagg.info/wp-content/uploads/2026/12/loss-indices.jpg",
+   "release_date": null,
+   "tags": [
+    "Exhibition"
+   ],
+   "showing": "soon",
+   "on_sale": null,
+   "first_seen": "2026-12-30T03:58:54+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": null,
+   "opens": "2027-01-13",
+   "closes": "2027-03-07",
+   "venue": null,
+   "organiser": "Objectifs",
+   "address": "Objectifs Lower Gallery, 155 Middle Road, Singapore 188977",
+   "hours": null,
+   "opening": null,
+   "summary": "In Luca E. Lum’s solo exhibition, Loss Indices, time is an operative agent and material. Through moving image, photography, sculpture, drawing, and writing, Loss Indices explores chronopolitics, chronopoetics, and the subtle agents and architectures of anticipation and catastrophe, recovery and preservation. Image, object, and sound unpeel the frontiers of memory, loss, and futurity amid eschatological anxieties of an entangled past and present.",
+   "thumb": "https://sagg.info/wp-content/uploads/2026/12/loss-indices-300x147.jpg",
+   "kind": "gallery",
+   "details": true
+  },
   {
    "source": "sagg",
    "id": "terrains-by-yong-wee-loon",
@@ -896,7 +954,7 @@
    "showing": "now",
    "on_sale": null,
    "first_seen": "2026-12-21T01:05:25+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": null,
    "opens": "2026-08-16",
@@ -1911,7 +1969,7 @@
    "showing": "now",
    "on_sale": null,
    "first_seen": "2026-12-21T01:05:25+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": null,
    "opens": "2026-10-24",
@@ -3477,7 +3535,7 @@
    "showing": "now",
    "on_sale": null,
    "first_seen": "2026-12-21T01:05:25+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": null,
    "opens": "2026-10-24",
@@ -3593,7 +3651,7 @@
    "showing": "now",
    "on_sale": null,
    "first_seen": "2026-12-21T01:05:25+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": null,
    "opens": "2026-08-15",
@@ -4840,7 +4898,7 @@
    "showing": "now",
    "on_sale": null,
    "first_seen": "2026-12-21T01:05:25+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": null,
    "opens": "2026-10-29",
