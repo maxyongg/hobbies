@@ -246,6 +246,7 @@
   "sfs:6b29dea3847d7bbd19bd4cae": "401798",
   "sfs:6b29e1d802f5872d35bc5716": "1596332",
   "sfs:6b2a457e1fdbb5330d90eca9": "8426",
+  "sfs:6b3329227b27512924952b2a": "1395839",
   "shaw:1062": "1084728",
   "shaw:1347": "1425859",
   "shaw:1363": "1117898",
@@ -342,6 +343,7 @@
   "shaw:2128": "535",
   "shaw:2129": "621304",
   "shaw:2130": "1821892",
+  "shaw:2134": "1473784",
   "shaw:2135": "1480503",
   "shaw:2136": "1517333",
   "shaw:2137": "1297467",
@@ -1807,6 +1809,16 @@
    "letterboxd_url": "https://letterboxd.com/film/once-upon-a-time-in-the-middle-east/",
    "runtime": 141
   },
+  "1395839": {
+   "title": "The Curse",
+   "year": 2026,
+   "imdb_id": "tt38348232",
+   "runtime": 95,
+   "overview": "After seeing her friend’s disturbing social media posts, Riko tries to intervene to help her but fails to prevent her from dying a mysterious, violent death. Convinced there is more to the story than a suicide, Riko dives into a world of memes, influencers, and posting for attention. As the pile of bodies grows, and Riko faces her own possible curse, she and her friends travel to Taiwan to find the source of this demonic social media killer.",
+   "imdb": 5.0,
+   "letterboxd": null,
+   "letterboxd_url": null
+  },
   "1400336": {
    "title": "Focker-in-Law",
    "year": 2026,
@@ -1898,7 +1910,8 @@
    "imdb": 7.0,
    "letterboxd": 3.5,
    "letterboxd_url": "https://letterboxd.com/film/blood-ties-2025-3/",
-   "runtime": 119
+   "runtime": 119,
+   "overview": "A former martial arts athlete must face a network of loan sharks to save her younger brother, who is trapped in online gambling debt and risking their family’s safety."
   },
   "1421967": {
    "title": "Violette",
@@ -2066,6 +2079,16 @@
    "imdb": 7.5,
    "letterboxd": 3.9,
    "letterboxd_url": "https://letterboxd.com/film/forgotten-island-2026/"
+  },
+  "1473784": {
+   "title": "Bunker",
+   "year": 2026,
+   "imdb_id": "tt36770512",
+   "runtime": 118,
+   "overview": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+   "imdb": 6.3,
+   "letterboxd": null,
+   "letterboxd_url": null
   },
   "1475768": {
    "title": "Maatrubhumi:  May War Rest in Peace",
@@ -2820,6 +2843,10 @@
   "bts world tour arirang in sao paulo live viewing": {
    "tmdb": null,
    "checked": "2026-10-30"
+  },
+  "bunker": {
+   "tmdb": 1473784,
+   "checked": "2026-12-29"
   },
   "california schemin": {
    "tmdb": 1193550,
@@ -3652,6 +3679,10 @@
   "the colour of pomegranates": {
    "tmdb": 26302,
    "checked": "2026-11-14"
+  },
+  "the curse": {
+   "tmdb": 1395839,
+   "checked": "2026-12-29"
   },
   "the dune trilogy": {
    "tmdb": null,

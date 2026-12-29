@@ -28,6 +28,42 @@
  },
  "items": [
   {
+   "source": "sfs",
+   "id": "6b3329227b27512924952b2a",
+   "title": "The Curse",
+   "url": "https://events.singaporefilmsociety.com/films/6b3329227b27512924952b2a",
+   "type": "film",
+   "poster": "https://static-a.eventive.org/652be6e8274ffa895b3cd43e80e97ff0.jpg?w=300",
+   "release_date": null,
+   "tags": [
+    "SFS Somerset"
+   ],
+   "showing": "soon",
+   "on_sale": true,
+   "first_seen": "2026-12-29T15:07:14+08:00",
+   "listed": true,
+   "alert": "quiet",
+   "sale_alert": "skip"
+  },
+  {
+   "source": "shaw",
+   "id": "2134",
+   "title": "Bunker",
+   "url": "https://shaw.sg/movie-details/2134",
+   "type": "film",
+   "poster": "https://snow-shaw-cdn.azureedge.net/prd/content/images/movie/default/en-sg/2134-Poster-1798511776283",
+   "release_date": null,
+   "tags": [
+    "Coming Soon"
+   ],
+   "showing": "soon",
+   "on_sale": false,
+   "first_seen": "2026-12-29T15:07:14+08:00",
+   "listed": true,
+   "alert": "sent",
+   "sale_alert": null
+  },
+  {
    "source": "shaw",
    "id": "2129",
    "title": "Children Of Blood And Bone",
@@ -2065,7 +2101,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T04:38:09+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -5234,13 +5270,12 @@
    "poster": "https://static-a.eventive.org/5b7657b33fd1a2cf66573b00efc91315.jpg?w=300",
    "release_date": null,
    "tags": [
-    "SFS Preview",
     "SFS Somerset"
    ],
-   "showing": "now",
+   "showing": "soon",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": false,
+   "listed": true,
    "alert": "seed",
    "sale_alert": "skip"
   },
