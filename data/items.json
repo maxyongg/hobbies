@@ -3331,7 +3331,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-05T03:46:51+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -3518,7 +3518,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-03T22:15:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "quiet",
    "sale_alert": "skip"
   },
@@ -4405,7 +4405,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
@@ -4671,7 +4671,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
