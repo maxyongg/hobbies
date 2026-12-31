@@ -39,9 +39,6 @@
   "artrabbit:ceramics-from-the-alice-peter-tan-collection": {
    "checked": "2026-12-28T06:17:20+08:00"
   },
-  "artrabbit:david-attenboroughs-first-life": {
-   "checked": "2026-12-28T06:17:20+08:00"
-  },
   "artrabbit:delia-prvački-the-unbuilt-museum-of-two-curtains": {
    "checked": "2026-12-31T14:22:56+08:00"
   },
@@ -54,9 +51,6 @@
    "name": "Asian Civilisations Museum",
    "summary": "This exhibition explores the evolution, symbolism, and role of the qin in Chinese culture through objects dating from the Han dynasty to the 20th century. Recordings by Dr Kee Chee Koon bring the qin to life, and a video by master craftsman Ning Qunhui reveals how the unique voice of each instrument is created.",
    "url": "https://www.acm.nhb.gov.sg:443/whats-on/exhibitions/elegant-sounds"
-  },
-  "artrabbit:fistful-of-colours-moments-of-chinese-cosmopolitanism": {
-   "checked": "2026-12-28T06:17:20+08:00"
   },
   "artrabbit:francis-poon-solo-exhibition-some-things-dont-change": {
    "checked": "2026-12-29T00:39:47+08:00"
@@ -96,12 +90,12 @@
   "artrabbit:lines-of-inquiry-a-university-collection-of-vietnamese-art": {
    "checked": "2026-12-29T00:39:47+08:00"
   },
-  "artrabbit:lost-found-sea-chanty-project": {
-   "checked": "2026-12-21T02:33:06+08:00",
-   "image": "https://www.singaporeartmuseum.sg/-/media/SAM/Images/Lost-and-found/WebSCP640x531.jpg",
-   "name": "Singapore Art Museum (SAM)",
-   "summary": "Lost & Found: Sea Chanty Project is the first pillar of Lost & Found, a multi-phased curatorial project by the Singapore Art Museum",
-   "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Lost-found-sea-chanty-project"
+  "artrabbit:listening-to-architecture-the-gallerys-histories-and-transformations": {
+   "checked": "2027-01-01T03:52:59+08:00",
+   "image": "https://www.nationalgallery.sg/content/dam/whats-on/exhibitions/listening-to-architecture/2024-listening-to-architecture-og.webp.thumb.800.480.png",
+   "name": "National Gallery Singapore",
+   "summary": "Trace the dramatic transformation of the City Hall and former Supreme Court buildings into National Gallery Singapore.",
+   "url": "https://www.nationalgallery.sg/sg/en/exhibitions/listening-to-architecture-the-gallerys-histories-and-transformations.html"
   },
   "artrabbit:marie-paccou-animated-garden-of-ombrellotropes": {
    "checked": "2026-12-21T13:43:11+08:00",
@@ -134,9 +128,6 @@
    "name": "Singapore Art Museum (SAM)",
    "summary": "Launching on 21 January 2027, the takeover will transform SIP at SAM with Tororo.aoi’s A Tidal Almanac. Visitors can also look forward to a special Present Tense merchandise collection developed in collaboration with all four illustrators, featuring their respective works.",
    "url": "https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Present-Tense"
-  },
-  "artrabbit:radio-malaya-abridged-conversations-about-art": {
-   "checked": "2026-12-28T06:17:20+08:00"
   },
   "artrabbit:refrain-reframe-baba-house-displaced": {
    "checked": "2026-12-29T00:39:47+08:00"
@@ -204,12 +195,6 @@
    "name": "The Arts House",
    "summary": "VERSE 2027 transforms The Arts House at the Old Parliament into a vibrant literary playground where Singapore literature comes alive beyond the page.",
    "url": "https://artshousegroup.sg/verse-2027"
-  },
-  "artrabbit:what-lingers": {
-   "checked": "2026-12-28T06:17:20+08:00",
-   "name": "Sundaram Tagore Gallery SG",
-   "summary": "Bringing together paintings, sculptures, and photographs by gallery artists, What Lingers considers how form, light, color, material, and gesture can evoke powerful reactions that continue to reverberate in memory long after the moment of encounter.",
-   "url": "https://www.sundaramtagore.com/exhibitions/what-lingers"
   }
  },
  "venues": {

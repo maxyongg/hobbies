@@ -9,7 +9,7 @@
    "last_error": null
   },
   "gv": {
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "last_error": "the site showed a bot check (captcha) instead of its listings"
   },
   "objectifs": {
@@ -443,7 +443,7 @@
    "showing": "soon",
    "on_sale": false,
    "first_seen": "2026-12-18T20:45:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": null
   },
@@ -2117,7 +2117,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-11-20T15:16:30+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "sent",
    "sale_alert": "skip"
   },
@@ -5257,7 +5257,7 @@
    "showing": "now",
    "on_sale": true,
    "first_seen": "2026-10-29T22:30:28+08:00",
-   "listed": true,
+   "listed": false,
    "alert": "seed",
    "sale_alert": "skip"
   },
