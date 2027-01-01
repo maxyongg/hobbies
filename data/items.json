@@ -1,20 +1,20 @@
 {
  "sources": {
   "afa": {
-   "consecutive_failures": 0,
-   "last_error": null
+   "consecutive_failures": 1,
+   "last_error": "the site showed a bot check (captcha) instead of its listings"
   },
   "filmhouse": {
    "consecutive_failures": 0,
    "last_error": null
   },
   "gv": {
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "last_error": "the site showed a bot check (captcha) instead of its listings"
   },
   "objectifs": {
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "the site didn't answer",
    "started": true
   },
   "sfs": {
