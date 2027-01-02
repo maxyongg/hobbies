@@ -9,7 +9,7 @@
    "last_error": null
   },
   "gv": {
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "the site showed a bot check (captcha) instead of its listings"
   },
   "objectifs": {
@@ -518,8 +518,8 @@
   {
    "source": "filmhouse",
    "id": "279",
-   "title": "Blade Runner",
-   "url": "https://filmhouse.sg/film/279/blade-runner",
+   "title": "Blade Runner: The Final Cut",
+   "url": "https://filmhouse.sg/film/279/blade-runner-the-final-cut",
    "type": "film",
    "poster": "https://cdn.taposapp.com/poster/600x900/icP24cm5Wqr7sk8NGDMZN7AJFVMhvphblyy0LjSaQGU.jpg",
    "release_date": null,
@@ -752,7 +752,7 @@
     "Screening",
     "Everyday soundscapes"
    ],
-   "showing": "soon",
+   "showing": "now",
    "on_sale": true,
    "first_seen": "2026-12-15T21:56:33+08:00",
    "listed": true,

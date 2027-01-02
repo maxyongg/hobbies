@@ -76,7 +76,6 @@
   "filmhouse:276": "603",
   "filmhouse:277": "149870",
   "filmhouse:278": "743208",
-  "filmhouse:279": "78",
   "filmhouse:280": "335984",
   "filmhouse:281": "3082",
   "filmhouse:282": "264660",
@@ -370,16 +369,6 @@
    "imdb": 8.1,
    "letterboxd": 4.3,
    "letterboxd_url": "https://letterboxd.com/film/before-sunrise/"
-  },
-  "78": {
-   "title": "Blade Runner",
-   "year": 1982,
-   "imdb_id": "tt0083658",
-   "runtime": 118,
-   "imdb": 8.1,
-   "letterboxd": null,
-   "letterboxd_url": null,
-   "overview": "In the smog-choked dystopian Los Angeles of 2019, blade runner Rick Deckard is called out of retirement to terminate a quartet of replicants who have escaped to Earth seeking their creator for a way to extend their short life spans."
   },
   "120": {
    "title": "The Lord of the Rings: The Fellowship of the Ring",
@@ -2852,6 +2841,10 @@
   "blade runner 2049": {
    "tmdb": 335984,
    "checked": "2026-12-18"
+  },
+  "blade runner the final cut": {
+   "tmdb": null,
+   "checked": "2027-01-02"
   },
   "blue lock": {
    "tmdb": 1623376,
