@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 import requests
@@ -443,13 +443,14 @@ def test_shaw_lido_times():
 
 
 class ShawPage:
-    """The /showtimes page: `replies` per day opened, an exception where it doesn't load."""
+    """The /showtimes page: `posted` replies by day, an exception where it doesn't load. Opened for a
+    day with nothing posted, it shows the next day that has something, or else the last."""
 
-    def __init__(self, replies):
-        self.replies, self.opened = replies, []
+    def __init__(self, posted):
+        self.posted, self.opened = posted, []
 
     def goto(self, url, **_):
-        self.opened.append(url)
+        self.opened.append(url.split("date=")[1][:10])
 
     def wait_for_timeout(self, ms):
         pass
@@ -466,20 +467,30 @@ class ShawPage:
 
             @property
             def value(self):
-                body = page.replies[len(set(page.opened)) - 1]
-                if isinstance(body, Exception):
-                    raise body
-                return FakeResponse(body)
+                shown = next((d for d in sorted(page.posted) if d >= page.opened[-1]), max(page.posted))
+                if isinstance(page.posted[shown], Exception):
+                    raise page.posted[shown]
+                reply = FakeResponse(page.posted[shown])
+                reply.url = f"https://shaw.sg/internal/get_show_times?date={shown}&movieId=0&locationId=0"
+                assert wanted(reply)
+                return reply
         return Expect()
 
 
-def test_shaw_lido_times_stop_at_an_empty_day_and_give_up_on_a_failed_one():
-    today = datetime.now(SGT).date().isoformat()
-    day = [{"movieId": 1, "movieReleaseId": 1, "primaryTitle": "A", "showTimes": [
-        shaw_show(1, today, "11:59 PM", "Lido Hall 1")]}]
-    page = ShawPage([day, []])
+def test_shaw_lido_times_skip_days_not_posted_and_give_up_on_a_failed_one():
+    today = datetime.now(SGT).date()
+    days = [(today + timedelta(days=n)).isoformat() for n in range(12)]
+    film = lambda key, day: [{"movieId": 1, "movieReleaseId": 1, "primaryTitle": key, "showTimes": [  # noqa: E731
+        shaw_show(1, day, "11:59 PM", "Lido Hall 1")]}]
+    # Nothing on the 3rd to 5th days: the page goes on to the 6th, and past that stays there.
+    page = ShawPage({days[0]: film("A", days[0]), days[1]: film("A", days[1]), days[5]: film("B", days[5])})
+    got = lido_times(page, {})
+    assert {k: [s["start"][:10] for s in v] for k, v in got.items()} == {"a": days[:2], "b": [days[5]]}
+    assert all(f"date={days[5]}" in s["url"] for s in got["b"])  # links to its own day
+    assert page.opened == [days[0], days[1], days[2], days[6]]
+    # The next one posted is beyond the week ahead: left out.
+    page = ShawPage({days[0]: film("A", days[0]), days[9]: film("B", days[9])})
     assert list(lido_times(page, {})) == ["a"]
-    assert len(page.opened) == 2
-    page = ShawPage([day, RuntimeError("timeout")])
+    page = ShawPage({days[0]: film("A", days[0]), days[1]: RuntimeError("timeout")})
     assert lido_times(page, {}) is None
-    assert len(page.opened) == 3  # the second day tried twice
+    assert page.opened == [days[0], days[1], days[1]]  # the second day tried twice

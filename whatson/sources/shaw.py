@@ -34,6 +34,7 @@ MOVIE_PATH = r"^/movie-details/\d+"
 GUMLET = re.compile(r"^https://[^/]+\.gumlet\.io/fetch/(https?://[^?]+)")
 LIDO = 1  # Shaw's locationId
 LIDO_DAYS = 8  # today and the week ahead
+SHOW_TIMES = re.compile(r"/internal/get_show_times\?date=(\d{4}-\d\d-\d\d)")
 PIXEL = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
 
 
@@ -119,37 +120,41 @@ def lido_times(page, found: dict[str, Item]) -> dict[str, list[dict]] | None:
     """Lido's screenings for the coming days, by film key. The /showtimes page is opened for each
     day and the reply it loads for itself is read (~2 s a day). None if any day couldn't be read, so
     the app keeps its last copy rather than showing a gap; the film listings don't depend on it."""
-    today = datetime.now(SGT).date()
+    day = datetime.now(SGT).date()
+    last = day + timedelta(days=LIDO_DAYS - 1)
     films: dict[str, list[dict]] = {}
+    days = 0
     try:
-        for n in range(LIDO_DAYS):
-            day = today + timedelta(days=n)
-            reply = showtimes_page(page, day)
-            if not reply:
-                break  # nothing posted that far ahead
-            for key, sessions in lido_day(reply, day, found).items():
+        while day <= last:
+            shown, reply = showtimes_page(page, day)
+            if not day <= shown <= last:
+                break  # nothing more posted for these days
+            for key, sessions in lido_day(reply, shown, found).items():
                 films.setdefault(key, []).extend(sessions)
+            days += 1
+            day = shown + timedelta(days=1)
             page.wait_for_timeout(1_000)
     except Exception as e:  # noqa: BLE001
-        log.warning("shaw: Lido times not read: %s: %s", type(e).__name__, str(e).splitlines()[0][:200])
+        log.warning("shaw: Lido times not read: %s on %s: %s", type(e).__name__, day, str(e).splitlines()[0][:200])
         return None
-    log.info("shaw: Lido: %d screenings of %d films over %d days", sum(map(len, films.values())), len(films), n + 1)
+    log.info("shaw: Lido: %d screenings of %d films over %d days", sum(map(len, films.values())), len(films), days)
     return films
 
 
-def showtimes_page(page, day: date) -> list[dict]:
-    """What /showtimes loads for a day: films, each with its screenings at every Shaw cinema."""
-    wanted = f"/internal/get_show_times?date={day}"
+def showtimes_page(page, day: date) -> tuple[date, list[dict]]:
+    """What /showtimes loads when opened for a day: the day it shows, and that day's films, each
+    with its screenings at every Shaw cinema. For a day with nothing posted yet it shows the next
+    day that has something, or else the last."""
     for attempt in (1, 2):
         try:
-            with page.expect_response(lambda r: wanted in r.url, timeout=20_000) as reply:
+            with page.expect_response(lambda r: SHOW_TIMES.search(r.url), timeout=20_000) as reply:
                 page.goto(f"{BASE}/showtimes?date={day}&movie=&location=", wait_until="commit", timeout=30_000)
-            return reply.value.json()
+            shown = date.fromisoformat(SHOW_TIMES.search(reply.value.url).group(1))
+            return shown, reply.value.json()
         except Exception:  # noqa: BLE001 - slow once in a while: one more try
             if attempt == 2:
                 raise
             page.wait_for_timeout(2_000)
-    return []
 
 
 def lido_day(reply: list[dict], day: date, found: dict[str, Item]) -> dict[str, list[dict]]:
